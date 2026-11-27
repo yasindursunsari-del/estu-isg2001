@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>ISG 2001 · 4. Hafta İş Kazaları</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: notebook çalışma alanı — üst bar; masaüstünde Kaynaklar | Sohbet | Stüdyo üç paneli; dar ekranda üç sekme. Stüdyo öğeleri tam ekran görüntüleyicide açılır. */
+:root{
+  --bg:#eef1f4; --surface:#ffffff; --surface-2:#f3f5f8; --surface-3:#e6eaef; --ink:#1a2230; --muted:#5b6676; --line:#dbe0e7;
+  --accent:#1f5fae; --accent-soft:#e3edf9; --hazard:#f2b705; --hazard-ink:#1a2230; --signal:#c62828; --signal-soft:#fbe8e8; --safe:#1d7a4c; --safe-soft:#e3f3ea;
+  --t-audio:#2f6fd6; --t-slide:#c2417a; --t-video:#1f8a5b; --t-map:#7a4fd1; --t-report:#b0446e; --t-cards:#d9731f; --t-quiz:#2a7fb8; --t-info:#c8781a;
+  --f-display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,monospace;
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1318; --surface:#181d24; --surface-2:#1f252e; --surface-3:#2a313c; --ink:#e6eaf0; --muted:#9ba6b4; --line:#2e3642;
+  --accent:#78aef0; --accent-soft:#1d2b3e; --hazard:#f5c22b; --hazard-ink:#0f1318; --signal:#f07a7a; --signal-soft:#3a2023; --safe:#5cc993; --safe-soft:#16302a;
+  --t-audio:#7ea9f2; --t-slide:#ec7aab; --t-video:#5fcf98; --t-map:#ad8cf0; --t-report:#e07fa5; --t-cards:#f0a05c; --t-quiz:#6db6e6; --t-info:#efb060; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1318; --surface:#181d24; --surface-2:#1f252e; --surface-3:#2a313c; --ink:#e6eaf0; --muted:#9ba6b4; --line:#2e3642;
+  --accent:#78aef0; --accent-soft:#1d2b3e; --hazard:#f5c22b; --hazard-ink:#0f1318; --signal:#f07a7a; --signal-soft:#3a2023; --safe:#5cc993; --safe-soft:#16302a;
+  --t-audio:#7ea9f2; --t-slide:#ec7aab; --t-video:#5fcf98; --t-map:#ad8cf0; --t-report:#e07fa5; --t-cards:#f0a05c; --t-quiz:#6db6e6; --t-info:#efb060; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--f-body);overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0;font-weight:600}
+svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app{display:grid;grid-template-rows:auto auto 1fr;height:100%}
+/* üst bar */
+.top{display:flex;align-items:center;gap:12px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-width:0}
+.logo{width:34px;height:34px;border-radius:9px;flex:none;background:repeating-linear-gradient(-45deg,var(--hazard) 0 6px,var(--hazard-ink) 6px 12px);border:2px solid var(--hazard-ink)}
+.top h1{font-size:1.35rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.top .brand{font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.85rem;color:var(--muted);white-space:nowrap}
+.mtabs{display:none;gap:4px;margin:0 max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:var(--surface-3);border-radius:999px;padding:4px}
+.mtabs button{flex:1;border:0;background:none;border-radius:999px;padding:8px;font-weight:600;color:var(--muted)}
+.mtabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.panels{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr) minmax(300px,380px);gap:12px;min-height:0;padding-bottom:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.panels.src-c{grid-template-columns:56px minmax(0,1fr) minmax(300px,380px)}
+.panels.std-c{grid-template-columns:minmax(250px,300px) minmax(0,1fr) 56px}
+.panels.src-c.std-c{grid-template-columns:56px minmax(0,1fr) 56px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.ph h2{font-size:1.1rem}
+.pb{flex:1;overflow:auto;min-height:0;padding:12px 14px}
+.icon-btn{border:0;background:none;border-radius:8px;padding:6px;display:inline-grid;place-items:center;color:var(--muted)}
+.icon-btn:hover{background:var(--surface-2);color:var(--ink)}
+.panel.collapsed .pb,.panel.collapsed .ph h2,.panel.collapsed .pf{display:none}
+.panel.collapsed .ph{justify-content:center;border-bottom:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.9rem}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn.primary:hover{opacity:.9}
+.btn:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+/* kaynaklar */
+.src-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.src-actions .btn{width:100%}
+.selall{display:flex;justify-content:space-between;align-items:center;font-size:.88rem;color:var(--muted);padding:4px 2px 6px}
+.src-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.src-li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:8px 6px;border-radius:10px}
+.src-li:hover{background:var(--surface-2)}
+.src-li button.name{border:0;background:none;text-align:left;padding:0;font-weight:500;line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.src-ic{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.src-ic.law{background:var(--surface-3);color:var(--ink)}
+.src-ic.note{background:var(--hazard);color:var(--hazard-ink)}
+input[type=checkbox]{width:17px;height:17px;accent-color:var(--accent)}
+.sec-h{font:600 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:16px 2px 6px}
+/* sohbet */
+.chat{display:flex;flex-direction:column;min-height:0;flex:1}
+.chat-scroll{flex:1;overflow:auto;padding:20px clamp(14px,3vw,40px);min-height:0}
+.chat-inner{max-width:760px;margin:0 auto;display:grid;gap:18px}
+.ov-ic{width:52px;height:52px;border-radius:14px;background:repeating-linear-gradient(-45deg,var(--hazard) 0 8px,var(--hazard-ink) 8px 16px)}
+.ov h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-top:10px}
+.ov .meta{color:var(--muted);font-size:.9rem;margin:6px 0 10px}
+.ov p{margin:0 0 10px;max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:8px 12px;text-align:left;font-size:.92rem}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.msg{display:grid;gap:6px}
+.msg.user{justify-items:end}
+.msg.user .bubble{background:var(--surface-3);border-radius:18px 18px 4px 18px;padding:10px 14px;max-width:80%}
+.msg.ai .bubble{padding:2px 0}
+.bubble p{margin:0 0 8px}
+.bubble ul,.bubble ol{margin:0 0 8px;padding-left:1.3rem}
+.bubble h3{font-size:1.15rem;margin:10px 0 6px}
+.cite{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;margin:0 1px;border-radius:999px;border:0;background:var(--accent-soft);color:var(--accent);font:600 .72rem var(--f-mono);vertical-align:1px}
+.cite:hover{background:var(--accent);color:var(--surface)}
+.msg-tools{display:flex;gap:4px}
+.thinking{color:var(--muted);display:flex;gap:8px;align-items:center}
+.dots3{display:inline-flex;gap:3px}.dots3 i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:bl 1s infinite}
+.dots3 i:nth-child(2){animation-delay:.15s}.dots3 i:nth-child(3){animation-delay:.3s}
+@keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
+.pf{padding:10px clamp(14px,3vw,40px) 14px}
+.composer{max-width:760px;margin:0 auto;display:flex;align-items:flex-end;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:22px;padding:6px 6px 6px 16px}
+.composer textarea{flex:1;border:0;background:none;resize:none;outline:none;padding:8px 0;max-height:140px;min-height:24px}
+.composer .cnt{font-size:.8rem;color:var(--muted);white-space:nowrap;padding-bottom:10px}
+.send{width:38px;height:38px;border-radius:50%;border:0;background:var(--ink);color:var(--surface);display:grid;place-items:center}
+.send:disabled{opacity:.35}
+.ai-note{max-width:760px;margin:6px auto 0;text-align:center;font-size:.78rem;color:var(--muted)}
+/* stüdyo */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:10px;text-align:left;font-weight:600;font-size:.9rem;min-width:0}
+.tile:hover{background:var(--surface-3)}
+.tile span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .i{color:var(--c)}
+.items{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:2px}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:9px 8px;border-radius:10px;cursor:pointer}
+.item:hover{background:var(--surface-2)}
+.item .i{color:var(--c)}
+.item b{display:block;font-weight:600;line-height:1.3}
+.item small{color:var(--muted);font-size:.8rem}
+.play-mini{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center}
+/* görüntüleyici */
+.viewer{position:fixed;inset:0;z-index:20;background:rgba(10,14,20,.45);display:grid;place-items:center;padding:calc(env(safe-area-inset-top,0px) + 16px) max(16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 16px) max(16px,env(safe-area-inset-left,0px))}
+.vcard{background:var(--surface);border-radius:20px;width:min(1180px,100%);height:100%;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.vh{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.vh .i{color:var(--c)}
+.vh h3{font-size:1.25rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vh small{color:var(--muted);font-size:.82rem;display:block;font-family:var(--f-body)}
+.vb{flex:1;overflow:auto;min-height:0;padding:20px clamp(14px,3vw,36px)}
+.doc{max-width:760px;margin:0 auto}
+.doc h2{font-size:1.9rem;margin-bottom:6px}
+.doc h3{font-size:1.3rem;margin:24px 0 8px}
+.doc h4{font-size:1.05rem;margin:16px 0 6px}
+.doc p{margin:0 0 10px}
+.doc ol,.doc ul{padding-left:1.3rem;margin:0 0 10px}
+.doc li{margin-bottom:4px}
+.doc blockquote{margin:10px 0;padding:10px 14px;border-left:4px solid var(--hazard);background:var(--surface-2);border-radius:0 10px 10px 0}
+.doc table{border-collapse:collapse;width:100%;min-width:480px;font-size:.93rem}
+.doc th,.doc td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.doc th{background:var(--surface-2)}
+.tbl{overflow-x:auto;margin:10px 0}
+.topic-chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.guide{background:var(--accent-soft);border-radius:14px;padding:14px 16px;margin-bottom:18px}
+.src-text p{margin:0 0 10px}
+.src-text .law-ref{font:500 .8rem var(--f-mono);color:var(--accent)}
+/* medya oynatıcı */
+.player{max-width:820px;margin:0 auto;display:grid;gap:16px}
+.cover{border-radius:18px;padding:26px;min-height:190px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(135deg,#183a6b,#2f6fd6)}
+.cover::after{content:"";position:absolute;right:-30px;top:-30px;width:180px;height:180px;border-radius:50%;border:26px solid rgba(255,255,255,.12)}
+.cover h2{font-size:clamp(1.5rem,3.5vw,2.3rem);max-width:22ch}
+.cover small{font:500 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.wave{display:flex;gap:3px;align-items:center;height:34px}
+.wave i{width:4px;border-radius:2px;background:rgba(255,255,255,.85);height:30%}
+.playing .wave i{animation:wv 1s ease-in-out infinite}
+@keyframes wv{0%,100%{height:20%}50%{height:95%}}
+.ctl{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.big-play{width:56px;height:56px;border-radius:50%;border:0;background:var(--ink);color:var(--surface);display:grid;place-items:center}
+.big-play svg.i{width:26px;height:26px}
+.prog{flex:1 1 180px;display:grid;gap:4px}
+.prog .bar{height:6px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.prog .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.prog span{font:400 .78rem var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+select{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 10px}
+.status{font-size:.85rem;color:var(--muted)}
+.transcript{display:grid;gap:4px}
+.tline{display:grid;grid-template-columns:4.6rem 1fr;gap:10px;padding:8px 10px;border-radius:10px;border:0;background:none;text-align:left;width:100%}
+.tline:hover{background:var(--surface-2)}
+.tline.now{background:var(--accent-soft)}
+.tline .who{font:600 .8rem var(--f-mono);padding-top:2px}
+.who.A{color:var(--t-audio)}.who.B{color:var(--t-cards)}
+/* video & slayt sahnesi */
+.stage{position:relative;width:100%;aspect-ratio:16/9;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:var(--fs,16px);container-type:inline-size}
+.scene{position:absolute;inset:0;padding:5% 6%;display:flex;flex-direction:column;gap:.8em}
+.scene::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.55em;background:repeating-linear-gradient(-45deg,var(--hazard) 0 .6em,var(--hazard-ink) .6em 1.2em)}
+.scene .kick{font:500 .75em var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.scene h4{font-size:2.3em;font-weight:700}
+.scene .body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.scene.cover-s{background:var(--ink);color:var(--surface);justify-content:center}
+.scene.cover-s h4{font-size:3.4em}
+.scene.cover-s .kick{color:var(--hazard)}
+.fade-in{animation:fi .5s ease both}
+@keyframes fi{from{opacity:0;transform:translateY(.4em)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade-in,.playing .wave i,.dom.fall{animation:none!important}}
+.caption{position:absolute;left:8%;right:8%;bottom:4%;background:rgba(10,14,20,.78);color:#fff;border-radius:.5em;padding:.5em .8em;font-size:.95em;text-align:center}
+.chapters{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px}
+.chapters button{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 10px;text-align:left;font-size:.85rem}
+.chapters button.now{border-color:var(--t-video);background:var(--safe-soft)}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.thumbs button{flex:none;width:128px;border:2px solid var(--line);border-radius:8px;background:var(--surface-2);padding:6px;text-align:left;font-size:.72rem;line-height:1.25;height:72px;overflow:hidden}
+.thumbs button.now{border-color:var(--t-slide)}
+/* sahne görselleri (em tabanlı) */
+.v-two{display:grid;grid-template-columns:1fr 1fr;gap:1.2em;width:100%}
+.v-card{border:.12em solid var(--line);border-radius:.8em;padding:1em 1.2em;background:var(--surface-2)}
+.v-card .tag{font:600 .7em var(--f-mono);letter-spacing:.08em;color:var(--accent)}
+.v-card p{margin:.4em 0 0;font-size:1.05em;line-height:1.4}
+.v-five{display:grid;grid-template-columns:repeat(5,1fr);gap:.8em;width:100%}
+.v-five div{border-radius:.8em;padding:.9em .7em;background:var(--surface-2);border:.12em solid var(--line);text-align:center}
+.v-five b{display:grid;place-items:center;width:2em;height:2em;margin:0 auto .5em;border-radius:50%;background:var(--ink);color:var(--surface);font:600 1.1em var(--f-mono)}
+.v-five span{font-size:.92em;line-height:1.3;display:block}
+.v-tri{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;width:100%}
+.v-tri div{border-radius:.8em;padding:1em;border-top:.4em solid var(--c);background:var(--surface-2)}
+.v-tri h5{font:700 1.3em var(--f-display);margin:0 0 .3em}
+.v-tri p{margin:0;font-size:.95em;line-height:1.35}
+.v-bar{width:100%;display:grid;gap:.8em}
+.v-bar .track{display:flex;height:3.2em;border-radius:.6em;overflow:hidden;font:700 1.1em var(--f-display)}
+.v-bar .track div{display:grid;place-items:center;color:#fff}
+.grow{animation:gw 1.2s ease both;transform-origin:left}
+@keyframes gw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.v-legend{display:flex;gap:1.4em;flex-wrap:wrap;font-size:.95em}
+.v-legend i{display:inline-block;width:.9em;height:.9em;border-radius:.2em;margin-right:.35em;vertical-align:-.1em}
+.v-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;width:100%}
+.v-cols div{background:var(--surface-2);border-radius:.8em;padding:.9em 1em}
+.v-cols h5{font:700 1.15em var(--f-display);margin:0 0 .4em;color:var(--c)}
+.v-cols ul{margin:0;padding-left:1.1em;font-size:.92em;line-height:1.45}
+.v-tl{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:.8em;position:relative}
+.v-tl::before{content:"";position:absolute;left:4%;right:4%;top:1.1em;height:.25em;background:var(--line)}
+.v-tl div{position:relative;text-align:center}
+.v-tl b{display:grid;place-items:center;width:2.4em;height:2.4em;margin:0 auto .6em;border-radius:50%;background:var(--c);color:#fff;font:700 .95em var(--f-display)}
+.v-tl h5{font:700 1.15em var(--f-display);margin:0}
+.v-tl p{margin:.2em 0 0;font-size:.88em;line-height:1.35;color:var(--muted)}
+.v-form{display:grid;grid-template-columns:1fr 1fr;gap:1em;width:100%}
+.v-form div{background:var(--surface-2);border-radius:.8em;padding:1em}
+.v-form code{display:block;font:500 .95em var(--f-mono);margin:.4em 0;color:var(--accent)}
+.v-form .big{font:700 2.6em var(--f-display)}
+.v-list{font-size:1.25em;line-height:1.5;margin:0;padding-left:1.1em;display:grid;gap:.35em;align-self:center;width:100%}
+svg.dia{width:100%;height:100%;max-height:100%;overflow:visible}
+.dia text{font-family:var(--f-body);fill:var(--ink)}
+.dia .mut{fill:var(--muted)}
+.dia .st-line{stroke:var(--line)}
+.dia .f-ink{fill:var(--ink)}
+.dia .f-surf{fill:var(--surface)}
+.dia .f-s2{fill:var(--surface-2);stroke:var(--line);stroke-width:2}
+.dia .f-haz{fill:var(--hazard)}
+.dia .f-sig{fill:var(--signal)}
+.dia .f-or{fill:#e0702a}
+.dia .f-s3{fill:var(--surface-3)}
+.dia .ch{fill:var(--hazard);stroke:var(--hazard-ink);stroke-width:2}
+.dia .arrow{stroke:var(--signal);stroke-width:5;fill:none}
+.dia .f-sig-ar{fill:var(--signal)}
+.dom{transform-box:fill-box;transform-origin:100% 100%}
+.play .dom.fall{animation:fall .7s ease-in forwards}
+@keyframes fall{to{transform:rotate(24deg)}}
+.dom.gone{fill:none;stroke:var(--muted);stroke-dasharray:6 5;stroke-width:2}
+/* zihin haritası */
+.mm-wrap{position:relative;height:100%;min-height:420px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface-2);touch-action:none;cursor:grab}
+.mm-wrap:active{cursor:grabbing}
+.mm-wrap svg{width:100%;height:100%;display:block}
+.mm-tools{position:absolute;right:10px;top:10px;display:flex;gap:6px;flex-direction:column}
+.mm-tools button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font:600 1.1rem var(--f-body)}
+.mm-node rect{stroke-width:1.5}
+.mm-node text{font:500 13px var(--f-body);fill:var(--ink);pointer-events:none}
+.mm-node{cursor:pointer}
+.mm-node:hover rect{filter:brightness(.97)}
+.mm-link{fill:none;stroke-width:1.6;opacity:.7}
+.mm-tg circle{fill:var(--surface);stroke-width:1.5}
+.mm-tg text{font:700 12px var(--f-mono);pointer-events:none}
+.mm-hint{position:absolute;left:12px;bottom:10px;font-size:.8rem;color:var(--muted);background:var(--surface);border-radius:8px;padding:4px 8px;border:1px solid var(--line)}
+/* kartlar */
+.fc-wrap{max-width:640px;margin:0 auto;display:grid;gap:14px;justify-items:center}
+.fc{width:100%;aspect-ratio:3/2;max-height:56vh;perspective:1200px;border:0;background:none;padding:0}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:28px;text-align:center;gap:10px;overflow:auto}
+.fc-front{background:var(--ink);color:var(--surface)}
+.fc-front strong{font:700 clamp(1.4rem,4vw,2.2rem) var(--f-display)}
+.fc-front small,.fc-back small{font:500 .75rem var(--f-mono);letter-spacing:.06em;opacity:.7}
+.fc-back{background:var(--surface-2);border:2px solid var(--t-cards);transform:rotateY(180deg);font-size:1.12rem;line-height:1.5}
+@media (prefers-reduced-motion:reduce){.fc-in{transition:none}}
+.counter{font:500 .9rem var(--f-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+/* test */
+.qz{max-width:720px;margin:0 auto;display:grid;gap:14px}
+.qz-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.qz .bar{height:6px;border-radius:99px;background:var(--surface-3);overflow:hidden}
+.qz .bar i{display:block;height:100%;background:var(--t-quiz);transition:width .3s}
+.qz h3{font:600 1.35rem var(--f-display);line-height:1.3}
+.opt{display:grid;grid-template-columns:2rem 1fr;gap:8px;align-items:start;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 14px}
+.opt:hover:not(:disabled){border-color:var(--t-quiz)}
+.opt b{font-family:var(--f-mono)}
+.opt.ok{border-color:var(--safe);background:var(--safe-soft)}
+.opt.bad{border-color:var(--signal);background:var(--signal-soft)}
+.opt:disabled{cursor:default}
+.opt .why{grid-column:2;font-size:.9rem;color:var(--muted);margin-top:4px}
+.hint{background:var(--surface-2);border-radius:10px;padding:10px 12px;font-size:.92rem}
+.result{text-align:center;display:grid;gap:10px;justify-items:center}
+.result .score{font:700 3.4rem var(--f-display)}
+.rev{width:100%;text-align:left;display:grid;gap:6px}
+.rev div{border-radius:10px;padding:8px 12px;background:var(--surface-2);font-size:.92rem}
+.rev div.w{border-left:4px solid var(--signal)}
+.rev div.r{border-left:4px solid var(--safe)}
+/* infografik */
+.ig{max-width:980px;margin:0 auto;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.ig-head{background:var(--ink);color:var(--surface);padding:28px 28px 22px;position:relative}
+.ig-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-linear-gradient(-45deg,var(--hazard) 0 12px,var(--hazard-ink) 12px 24px)}
+.ig-head small{font:500 .75rem var(--f-mono);letter-spacing:.1em;color:var(--hazard);text-transform:uppercase}
+.ig-head h2{font-size:clamp(1.8rem,5vw,3rem);font-weight:700}
+.ig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--line)}
+.ig-cell{background:var(--surface);padding:20px;font-size:14px;min-width:0}
+.ig-cell h3{font-size:1.25rem;margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.ig-cell h3 b{font:700 .8rem var(--f-mono);background:var(--hazard);color:var(--hazard-ink);border-radius:6px;padding:2px 7px}
+.ig-big{font:700 3rem var(--f-display);line-height:1}
+.ig-cell .v-five{grid-template-columns:1fr;gap:6px;font-size:13px}
+.ig-cell .v-five div{display:grid;grid-template-columns:2.2em 1fr;align-items:center;text-align:left;padding:6px 8px}
+.ig-cell .v-five b{margin:0;width:1.8em;height:1.8em;font-size:.9em}
+.ig-foot{padding:14px 20px;font-size:.8rem;color:var(--muted);border-top:1px solid var(--line)}
+/* modal */
+.modal{position:fixed;inset:0;z-index:30;background:rgba(10,14,20,.45);display:grid;place-items:center;padding:16px}
+.mcard{background:var(--surface);border-radius:18px;width:min(560px,100%);padding:20px;display:grid;gap:12px;border:1px solid var(--line);max-height:90vh;overflow:auto}
+.mcard h3{font-size:1.3rem}
+.mcard input,.mcard textarea{width:100%;border:1px solid var(--line);background:var(--surface-2);border-radius:10px;padding:9px 11px}
+.rtypes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rtypes button{border:1px solid var(--line);background:var(--surface-2);border-radius:12px;padding:12px;text-align:left}
+.rtypes button b{display:block}
+.rtypes button small{color:var(--muted)}
+.rtypes button:hover{border-color:var(--t-report)}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:999px;z-index:40;font-size:.9rem}
+/* dar ekran */
+@media (max-width:1000px){
+  body{overflow:hidden}
+  .mtabs{display:flex}
+  .panels,.panels.src-c,.panels.std-c,.panels.src-c.std-c{grid-template-columns:minmax(0,1fr)}
+  .panels>.panel{display:none}
+  .panels[data-m="src"] #pSrc,.panels[data-m="chat"] #pChat,.panels[data-m="std"] #pStd{display:flex}
+  .collapse-btn{display:none!important}
+  .panel.collapsed .pb,.panel.collapsed .ph h2,.panel.collapsed .pf{display:revert}
+  .top .pill.hide-s{display:none}
+  .v-five{grid-template-columns:repeat(5,1fr)}
+}
+@media (max-width:560px){
+  .rtypes{grid-template-columns:1fr}
+  .vb{padding:14px}
+  .viewer{padding:calc(env(safe-area-inset-top,0px) + 6px) max(6px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 6px) max(6px,env(safe-area-inset-left,0px))}
+}
+
+/* ================= PORTAL ORTAK ÜST BAR, ROL & İSTATİSTİK STİLLERİ ================= */
+:root {
+  --hazard-soft: rgba(242, 183, 5, 0.16);
+  --warn: #d96218;
+  --warn-soft: rgba(217, 98, 24, 0.14);
+}
+.top-tools { display:flex; align-items:center; gap:7px; flex:none; }
+.pill-btn { cursor:pointer; transition:border-color .15s, background .15s; }
+.pill-btn:hover { border-color:var(--accent); color:var(--ink); background:var(--surface-2); }
+.prog-mini { width:42px; height:6px; border-radius:99px; background:var(--surface-3); overflow:hidden; display:inline-block; }
+.prog-mini i { display:block; height:100%; background:var(--safe); border-radius:99px; transition:width .35s ease; }
+.btn.sm { padding:5px 10px; font-size:.8rem; }
+.btn.danger { color:var(--signal); border-color:var(--signal); }
+.badge { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px; font-size:.75rem; font-weight:600; background:var(--surface-3); color:var(--muted); }
+.badge.safe { background:var(--safe-soft); color:var(--safe); }
+.badge.warn { background:var(--warn-soft); color:var(--warn); }
+.badge.accent { background:var(--accent-soft); color:var(--accent); }
+.done-dot { display:inline-grid; place-items:center; width:16px; height:16px; margin-left:6px; border-radius:50%; background:var(--safe-soft); color:var(--safe); font-size:.7rem; font-weight:700; vertical-align:1px; }
+
+.portal-back-btn {
+  display:inline-flex; align-items:center; gap:5px;
+  border:1px solid var(--line); background:var(--surface);
+  color:var(--ink); border-radius:999px; padding:6px 11px;
+  font-size:.82rem; font-weight:600; text-decoration:none;
+  white-space:nowrap; transition:all .15s ease; flex:none;
+}
+.portal-back-btn:hover {
+  border-color:var(--accent); color:var(--accent); background:var(--surface-2);
+}
+
+.stat-kpi-grid {
+  display:grid; grid-template-columns:repeat(auto-fit, minmax(125px, 1fr));
+  gap:10px; margin:12px 0 16px;
+}
+.stat-kpi {
+  background:var(--surface-2); border:1px solid var(--line);
+  border-radius:12px; padding:12px; text-align:center;
+  transition:transform .15s ease, border-color .15s ease;
+}
+.stat-kpi:hover { transform:translateY(-2px); border-color:var(--hazard); }
+.stat-kpi .val { font-size:1.45rem; font-weight:700; font-family:var(--f-mono); color:var(--ink); line-height:1.2; }
+.stat-kpi .lbl { font-size:0.75rem; color:var(--muted); margin-top:4px; }
+
+.stats-tbl-wrap {
+  overflow-x:auto; border-radius:10px; border:1px solid var(--line);
+  margin:12px 0; background:var(--surface); max-height:360px;
+}
+.stats-tbl { width:100%; border-collapse:collapse; font-size:0.83rem; text-align:left; }
+.stats-tbl th {
+  position:sticky; top:0; background:var(--surface-2); padding:9px 12px;
+  font-weight:600; color:var(--ink); border-bottom:1px solid var(--line);
+  white-space:nowrap; z-index:2;
+}
+.stats-tbl td { padding:8px 12px; border-bottom:1px solid var(--line); color:var(--ink); white-space:nowrap; }
+.stats-tbl tr:last-child td { border-bottom:none; }
+
+.share-card { display:grid; gap:12px; margin:12px 0; }
+.share-link-box { display:flex; gap:8px; align-items:center; }
+.share-link-input {
+  flex:1; background:var(--surface-2); border:1px solid var(--line);
+  border-radius:8px; padding:8px 12px; font-family:var(--f-mono);
+  font-size:0.8rem; color:var(--ink); user-select:all;
+}
+.share-actions-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:8px; }
+.btn-share-social {
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  padding:9px 12px; border-radius:8px; font-size:0.85rem; font-weight:600;
+  border:1px solid var(--line); background:var(--surface-2); color:var(--ink);
+  cursor:pointer; text-decoration:none; transition:all .15s ease;
+}
+.btn-share-social:hover { background:var(--surface-3); transform:translateY(-1px); }
+.btn-share-social.wa { color:#1da851; border-color:rgba(37,211,102,0.4); background:rgba(37,211,102,0.09); }
+.btn-share-social.mail { color:#0A84FF; border-color:rgba(10,132,255,0.35); background:rgba(10,132,255,0.08); }
+
+.report-preview-box {
+  background:var(--surface-2); border:1px solid var(--line); border-radius:9px;
+  padding:12px; font-family:var(--f-mono); font-size:0.8rem; line-height:1.5;
+  color:var(--ink); white-space:pre-wrap; max-height:150px; overflow-y:auto;
+}
+
+.role-badge-pill {
+  display:inline-flex; align-items:center; gap:4px; font-size:0.72rem;
+  font-weight:700; padding:4px 9px; border-radius:999px; cursor:pointer;
+  transition:all .15s ease; white-space:nowrap;
+}
+.role-badge-pill.teacher { background:var(--hazard-soft); color:var(--ink); border:1px solid var(--hazard); }
+.role-badge-pill.student { background:var(--surface-2); color:var(--ink); border:1px solid var(--line); }
+
+.cloud-pill-status {
+  display:inline-flex; align-items:center; gap:5px; font-size:0.72rem;
+  font-weight:600; padding:4px 9px; border-radius:999px; cursor:pointer; white-space:nowrap;
+}
+.cloud-pill-status.online { background:rgba(24,121,78,0.14); color:var(--safe); border:1px solid rgba(24,121,78,0.35); }
+.cloud-pill-status.offline { background:rgba(242,183,5,0.15); color:var(--muted); border:1px solid rgba(242,183,5,0.4); }
+
+.sub-tabs { display:flex; gap:6px; border-bottom:1px solid var(--line); margin-bottom:12px; padding-bottom:4px; flex-wrap:wrap; }
+.sub-tab-btn {
+  background:none; border:none; padding:6px 11px; font-size:0.83rem;
+  font-weight:600; color:var(--muted); cursor:pointer; border-radius:6px;
+}
+.sub-tab-btn.active { background:var(--surface-2); color:var(--ink); }
+
+@media (max-width: 900px) {
+  .hide-s { display:none !important; }
+  .portal-back-btn span { display:none; }
+}
+
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-audio" viewBox="0 0 24 24"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2"/></symbol>
+  <symbol id="i-slide" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="19" cy="19" r="2"/><path d="M7 12h10M7 12c5 0 5-7 10-7M7 12c5 0 5 7 10 7"/></symbol>
+  <symbol id="i-report" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="7" y="3" width="13" height="15" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h10"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17.5v.01"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M5 20V10M10 20V4M15 20v-7M20 20V8"/></symbol>
+  <symbol id="i-law" viewBox="0 0 24 24"><path d="M12 3v18M5 21h14M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></symbol>
+  <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.5 4-3.5M14 9.5C15 8 16 7 17 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 6 4 3H6l4-3zM12 13v8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v5h5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9 20v-6h6v6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="top">
+    <a class="portal-back-btn" id="portalBackBtn" href="../index.html" title="ISG 2001 Ders Portalına Dön">
+      <svg class="i" style="width:15px;height:15px"><use href="#i-home"/></svg>
+      <span>Portal</span>
+    </a>
+    <div class="logo" aria-hidden="true"></div>
+    <h1><span class="brand">ESTÜ İSG Notebook · ISG 2001</span>4. Hafta · İş Kazaları: Tanım ve Nedenler</h1>
+    <div class="top-tools">
+      <span class="role-badge-pill student" id="roleBadgeBtn" onclick="Auth.isTeacher()?Auth.logoutTeacher():Auth.promptLogin()">
+        <svg class="i" style="width:13px;height:13px"><use href="#i-user"/></svg> Öğrenci
+      </span>
+      <span class="cloud-pill-status offline hide-s" id="cloudPillStatus" onclick="Auth.isTeacher()?openStatsModal('cloud'):openStatsModal()">Cihaz Kaydı</span>
+      <button class="pill pill-btn" id="studentBtn" aria-label="Öğrenci Girişi" title="Öğrenci Girişi / Profil">
+        <svg class="i" style="width:13px;height:13px"><use href="#i-user"/></svg>
+        <span id="studentPillName">Öğrenci Girişi</span>
+      </button>
+      <button class="pill pill-btn" id="statsBtn" aria-label="Katılım ve İstatistikler" title="Ders Karnesi / Sınıf Masası">
+        <svg class="i" style="width:13px;height:13px"><use href="#i-chart"/></svg>
+        <span class="hide-s" id="statsBtnLabel">Ders Karnem</span>
+      </button>
+      <button class="pill pill-btn" id="progBtn" aria-label="Öğrenme ilerlemesi">
+        <span class="prog-mini" aria-hidden="true"><i id="progBar" style="width:0%"></i></span>
+        <span id="progPct">%0</span>
+      </button>
+      <button class="icon-btn" id="shareBtn" aria-label="Sayfayı Paylaş" title="Dersi ve Başarı Raporunu Paylaş">
+        <svg class="i"><use href="#i-share"/></svg>
+      </button>
+      <span class="pill hide-s" id="srcCountPill">6 kaynak</span>
+      <button class="icon-btn" id="themeBtn" aria-label="Temayı değiştir" title="Aydınlık / Karanlık tema"><svg class="i" id="themeIcon"><use href="#i-moon"/></svg></button>
+    </div>
+  </header>
+  <div class="mtabs" role="tablist" aria-label="Paneller">
+    <button role="tab" data-m="src" aria-selected="false">Kaynaklar</button>
+    <button role="tab" data-m="chat" aria-selected="true">Sohbet</button>
+    <button role="tab" data-m="std" aria-selected="false">Stüdyo</button>
+  </div>
+  <div class="panels" id="panels" data-m="chat">
+    <section class="panel" id="pSrc" aria-label="Kaynaklar">
+      <div class="ph"><h2>Kaynaklar</h2><button class="icon-btn collapse-btn" data-col="src" aria-label="Kaynaklar panelini daralt"><svg class="i"><use href="#i-panel"/></svg></button></div>
+      <div class="pb">
+        <div class="src-actions">
+          <button class="btn" id="addSrcBtn"><svg class="i"><use href="#i-plus"/></svg>Kaynak</button>
+          <button class="btn" id="addNoteBtn"><svg class="i"><use href="#i-plus"/></svg>Not</button>
+        </div>
+        <label class="selall"><span>Tümünü seç</span><input type="checkbox" id="selAll" checked></label>
+        <ul class="src-list" id="srcList"></ul>
+        <div class="sec-h" id="notesHead" hidden>Notlar</div>
+        <ul class="src-list" id="noteList"></ul>
+      </div>
+    </section>
+    <section class="panel" id="pChat" aria-label="Sohbet">
+      <div class="ph"><h2>Sohbet</h2><span class="small muted" id="aiState">Kaynaklara dayalı yanıtlar</span></div>
+      <div class="chat">
+        <div class="chat-scroll" id="chatScroll"><div class="chat-inner" id="chatInner"></div></div>
+        <div class="pf">
+          <form class="composer" id="composer">
+            <textarea id="q" rows="1" placeholder="Kaynaklara bir soru sorun…" aria-label="Soru"></textarea>
+            <span class="cnt" id="selCount">6 kaynak</span>
+            <button class="send" id="sendBtn" type="submit" aria-label="Gönder" disabled><svg class="i"><use href="#i-send"/></svg></button>
+          </form>
+          <div class="ai-note" id="aiNote">Yanıtlar seçili kaynaklara dayanır; yine de mevzuatın güncel metniyle kontrol edin.</div>
+        </div>
+      </div>
+    </section>
+    <section class="panel" id="pStd" aria-label="Stüdyo">
+      <div class="ph"><h2>Stüdyo</h2><button class="icon-btn collapse-btn" data-col="std" aria-label="Stüdyo panelini daralt"><svg class="i"><use href="#i-panel"/></svg></button></div>
+      <div class="pb">
+        <div class="tiles" id="tiles"></div>
+        <div class="sec-h">Oluşturulanlar</div>
+        <ul class="items" id="items"></ul>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="vcard">
+    <div class="vh" id="vHead"><svg class="i" id="vIcon"><use href="#i-doc"/></svg><h3 id="vTitle">—</h3><div class="row" id="vActions"></div><button class="icon-btn" id="vClose" aria-label="Kapat"><svg class="i"><use href="#i-close"/></svg></button></div>
+    <div class="vb" id="vBody"></div>
+  </div>
+</div>
+<div class="modal" id="modal" hidden><div class="mcard" id="mCard"></div></div>
+
+<script>
+/* ================= VERİ ================= */
+const TODAY="20 Kasım 2026";
+const SOURCES=[
+{id:1,kind:"law",title:"6331 sayılı İş Sağlığı ve Güvenliği Kanunu (md. 3, 14)",
+ guide:"Kanunun tanımlar maddesi iş kazasını, ramak kala olayı, tehlikeyi ve riski tanımlar. 14. madde işverenin kayıt, inceleme ve SGK'ya bildirim yükümlülüğünü ve sürelerini düzenler.",
+ topics:["İş kazası tanımı","Ramak kala olay","Tehlike ve risk","Kayıt ve inceleme","3 iş günü bildirimi"],
+ text:[
+ "<span class='law-ref'>Madde 3 – Tanımlar (seçme)</span>",
+ "İş kazası: İşyerinde veya işin yürütümü nedeniyle meydana gelen, ölüme sebebiyet veren veya vücut bütünlüğünü ruhen ya da bedenen engelli hâle getiren olay.",
+ "Meslek hastalığı: Mesleki risklere maruziyet sonucu ortaya çıkan hastalık.",
+ "Ramak kala olay: İşyerinde meydana gelen; çalışan, işyeri ya da iş ekipmanını zarara uğratma potansiyeli olduğu hâlde zarara uğratmayan olay.",
+ "Tehlike: İşyerinde var olan ya da dışarıdan gelebilecek, çalışanı veya işyerini etkileyebilecek zarar veya hasar verme potansiyeli.",
+ "Risk: Tehlikeden kaynaklanacak kayıp, yaralanma ya da başka zararlı sonuç meydana gelme ihtimali.",
+ "Önleme: İşyerinde yürütülen işlerin bütün safhalarında iş sağlığı ve güvenliği ile ilgili riskleri ortadan kaldırmak veya azaltmak için planlanan ve alınan tedbirlerin tümü.",
+ "<span class='law-ref'>Madde 14 – İş kazası ve meslek hastalıklarının kayıt ve bildirimi</span>",
+ "(1) İşveren; a) Bütün iş kazalarının ve meslek hastalıklarının kaydını tutar, gerekli incelemeleri yaparak bunlar ile ilgili raporları düzenler. b) İşyerinde meydana gelen ancak yaralanma veya ölüme neden olmadığı hâlde işyeri ya da iş ekipmanının zarara uğramasına yol açan veya çalışan, işyeri ya da iş ekipmanını zarara uğratma potansiyeli olan olayları inceleyerek bunlar ile ilgili raporları düzenler.",
+ "(2) İşveren, Sosyal Güvenlik Kurumuna; a) İş kazalarını kazadan sonraki üç iş günü içinde, b) Sağlık hizmet sunucuları veya işyeri hekimi tarafından kendisine bildirilen meslek hastalıklarını öğrendiği tarihten itibaren üç iş günü içinde bildirir.",
+ "(3) Sağlık hizmet sunucuları; kendilerine intikal eden iş kazalarını ve tespit edilen meslek hastalıklarını en geç on gün içinde Sosyal Güvenlik Kurumuna bildirir.",
+ "Not: İdari para cezaları 6331 md. 26'da düzenlenir; tutarlar her yıl yeniden değerleme oranıyla güncellenir."
+ ]},
+{id:2,kind:"law",title:"5510 sayılı Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu (md. 13, 21, 23)",
+ guide:"Sigorta hukukunun iş kazası tanımı beş hâli sayar. Kolluğa derhal, SGK'ya üç iş günü içinde bildirim zorunludur. 21. madde işverenin kusurunda SGK'nın rücu hakkını düzenler.",
+ topics:["5510 md. 13 beş hâl","İşveren taşıtı","Kolluğa derhal bildirim","Rücu (md. 21)","Bildirilmeyen sigortalı (md. 23)"],
+ text:[
+ "<span class='law-ref'>Madde 13 – İş kazasının tanımı ve bildirimi</span>",
+ "İş kazası; a) sigortalının işyerinde bulunduğu sırada, b) işveren tarafından yürütülmekte olan iş nedeniyle veya sigortalı kendi adına ve hesabına bağımsız çalışıyorsa yürütmekte olduğu iş nedeniyle, c) bir işverene bağlı olarak çalışan sigortalının, görevli olarak işyeri dışında başka bir yere gönderilmesi nedeniyle asıl işini yapmaksızın geçen zamanlarda, d) emziren kadın sigortalının, iş mevzuatı gereğince çocuğuna süt vermek için ayrılan zamanlarda, e) sigortalıların, işverence sağlanan bir taşıtla işin yapıldığı yere gidiş gelişi sırasında meydana gelen ve sigortalıyı hemen veya sonradan bedenen ya da ruhen engelli hâle getiren olaydır.",
+ "İş kazasının, işveren tarafından o yer yetkili kolluk kuvvetlerine derhal ve Kuruma da en geç kazadan sonraki üç iş günü içinde bildirilmesi zorunludur.",
+ "<span class='law-ref'>Madde 21 – İşverenin sorumluluğu (özet)</span>",
+ "İş kazası ve meslek hastalığı, işverenin kastı veya sigortalıların sağlığını koruma ve iş güvenliği mevzuatına aykırı bir hareketi sonucu meydana gelmişse, Kurumca sigortalıya yapılan veya ileride yapılması gereken her türlü masraflar ile bağlanan gelirin başladığı tarihteki ilk peşin sermaye değeri tutarı, sorumluluk hâline göre işverene ödettirilir (rücu).",
+ "<span class='law-ref'>Madde 23 – Bildirilmeyen sigortalı (özet)</span>",
+ "Kuruma bildirilmeden veya iş kazası ya da meslek hastalığından sonra bildirilen sigortalılar için yapılan yardımlar ve bağlanan gelirin ilk peşin sermaye değeri, kusur durumuna bakılmaksızın işverenden tahsil edilebilir."
+ ]},
+{id:3,kind:"doc",title:"İSG Mevzuatı 1. Bölüm – Ders notu",
+ guide:"İş kazası ve meslek hastalığının sosyal güvenlik hukukundaki yerini, sağlanan yardımları, işverenin hukuki ve cezai sorumluluğunu özetler.",
+ topics:["Kısa vadeli sigorta kolu","Prim şartı aranmaz","Rücu","Cezai sorumluluk","Taksir ve bilinçli taksir"],
+ text:[
+ "İş kazası ve meslek hastalıkları sosyal riskler arasında yer aldıkları için aynı zamanda sosyal güvenlik hukukunun konusudur. 5510 sayılı Yasa iş kazası ve meslek hastalıklarını kısa vadeli sigorta kolları arasında sayar; iş kazasını 13., meslek hastalığını 14. maddede tanımlar.",
+ "Sigortalıya sağlanan haklar arasında geçici iş göremezlik ödeneği, sürekli iş göremezlik geliri, ölen sigortalının hak sahiplerine gelir bağlanması ve cenaze ödeneği bulunur; tedavi hizmetleri genel sağlık sigortası hükümlerine göre verilir.",
+ "İş kazası ve meslek hastalığı sigortasından yararlanmak prim veya sigortalılık süresi koşuluna bağlı değildir. Sigortalılığı doğuran ilişkinin fiilen başlaması ve olayın Yasa'daki tanıma uyması yeterlidir.",
+ "5510 sayılı Yasa'nın 21. maddesine göre iş kazası, işverenin kastı veya iş güvenliği mevzuatına aykırı hareketi sonucu meydana gelmişse işveren, Kurumun sigortalıya sağladığı hakların bir kısmını geri öder. 23. maddeye göre bildirilmeden çalıştırılan sigortalı için yapılan yardımlar kusura bakılmaksızın işverenden istenebilir.",
+ "İş kazasına bağlı yaralanma ve ölümler ceza yasası açısından suç oluşturur. Cezai sorumluluğun temeli kusurdur. Tartışma çoğu zaman işverenin sorumluluğunun taksire mi bilinçli taksire mi dayandığı üzerinedir; doktrindeki bir görüşe göre işyerlerindeki birçok kaza işverence kolayca öngörülebilecek basit kazalardır."
+ ]},
+{id:4,kind:"book",title:"KOBİ'ler için İş Sağlığı ve Güvenliği (Bölüm 3.3.7, Tablo 3.12–3.14, Bölüm 5.3)",
+ guide:"İSG performansının reaktif (İKSH, İKAH) ve proaktif göstergelerle izlenmesini, olayların raporlanmasını ve kaza soruşturma yöntemlerini anlatır.",
+ topics:["İKSH","İKAH","Proaktif göstergeler","Ramak kala bildirimi","5 Neden ve Balık Kılçığı","İsviçre Peyniri Modeli"],
+ text:[
+ "Reaktif (lagging) göstergeler: İş Kazası Sıklık Hızı (İKSH) = (Kaza sayısı × 1.000.000) / Toplam çalışma saati; örnek hedef milyon saatte 8'in altı. İş Kazası Ağırlık Hızı (İKAH) = (Kayıp gün × 1.000.000) / Toplam çalışma saati; örnek hedef milyon saatte 200 günün altı. Ölümlü kaza sayısı için hedef sıfırdır.",
+ "Proaktif (leading) göstergeler: eğitim tamamlama oranı, denetim uyum oranı, KKD kullanım uyumu, ramak kala bildirim sayısı, Elmeri indeksi ve açık aksiyon oranı.",
+ "Reaktif göstergeler ancak kaza gerçekleştikten sonra ölçülebilir ve sistematik değişime gecikmeli işaret eder. Ramak kala bildirim sayısı 'yüksek olması iyi' mantığıyla okunmalıdır: sıfır bildirim, olayların yaşanmadığını değil, bildirme kültürünün henüz oluşmadığını yansıtır.",
+ "Olayların raporlanması ve soruşturulması (Adım 7): Bir olay meydana geldiğinde yeniden yaşanmasını önlemek için sistematik soruşturma yürütülmeli, çıkarılan dersler risk yönetimi prosedürlerine aktarılmalıdır. İş günü kaybı olan bütün kazalar kayda alınıp soruşturulmalı; ramak kala olaylarını da kapsayan bir sonraki aşama öğrenme potansiyelini büyük ölçüde artırır.",
+ "Kaza soruşturması anlık nedenleri değil sistemik kök nedenleri belirlemeyi hedeflemelidir. Reason'ın (1997) İsviçre Peyniri Modeli, kazaların örgütsel savunma katmanlarındaki deliklerin örtüşmesiyle ortaya çıktığını gösterir.",
+ "Soruşturma yöntemleri: 5 Neden (basit, tekil olaylar), Balık Kılçığı / Ishikawa (çok etkenli olaylar; 4M: makine, malzeme, metot, insan), Hata Ağacı Analizi (karmaşık, kritik olaylar), Olaylar ve Nedensel Faktörler (zaman çizelgeli analiz), STAMP/CAST (örgütsel faktörlerin belirleyici olduğu sistemik kazalar).",
+ "Lundberg ve arkadaşları (2009), 'kök neden' kavramının sorunlu olduğunu vurgular: karmaşık sistemlerde nedensellik tekil ve doğrusal değil, döngüsel ve çok boyutludur."
+ ]},
+{id:5,kind:"doc",title:"Kaza Nedenleri ve Kaza Teorileri – 4. hafta ders notu",
+ guide:"Kazanın doğrudan nedenlerini (güvensiz davranış, güvensiz durum), kök nedenleri ve Heinrich, Bird ve Reason modellerini karşılaştırır; kaza sonuçlarını sınıflandırır.",
+ topics:["Güvensiz davranış","Güvensiz durum","Kök neden","Domino Teorisi","Bird piramidi","Dolaylı maliyet"],
+ text:[
+ "Doğrudan nedenler: Güvensiz davranış (KKD kullanmamak, koruyucuyu devre dışı bırakmak, çalışan makineye bakım yapmak, yetkisiz ekipman kullanmak, acele etmek, yorgun çalışmak) ve güvensiz durum (koruyucusu sökülmüş makine, kaygan zemin, yetersiz aydınlatma, hatalı topraklama, düzensiz istif, kapalı kaçış yolu, gürültü ve zehirli gaz).",
+ "Kök nedenler: Eğitim programının olmaması, kilitleme-etiketleme (LOTO) prosedürünün bulunmaması, denetim ve bakım planı eksikliği, üretim baskısı, uzun mesai ve yetersiz personel. Güvensiz davranış çoğu zaman bu sistem eksikliklerinin sonucudur.",
+ "Heinrich (1931): İncelediği kazaların yaklaşık %88'inin güvensiz davranıştan, %10'unun güvensiz durumdan kaynaklandığını, %2'sinin önlenemez olduğunu ileri sürdü; buradan kazaların %98'inin önlenebilir olduğu sonucu çıkar. Oran, suçu çalışana yüklediği gerekçesiyle eleştirilmiştir.",
+ "Domino Teorisi: Beş taş sırayla devrilir: (1) sosyal çevre ve kalıtım, (2) kişisel kusur, (3) güvensiz davranış ve güvensiz durum, (4) kaza, (5) yaralanma. Üçüncü taş çekilirse zincir kırılır. Heinrich oranı: 1 ağır yaralanmaya karşılık 29 hafif yaralanma ve 300 yaralanmasız olay.",
+ "Bird: 1969'daki geniş çalışmasında 1 ciddi kazaya karşılık 10 hafif yaralanma, 30 maddi hasarlı olay ve 600 ramak kala buldu. Güncellenmiş domino modelinde (1974) ilk taşı 'yönetim kontrolünün eksikliği' olarak tanımladı.",
+ "Reason – İsviçre Peyniri Modeli: Yönetim kararları, prosedür ve denetim, eğitim, ekipman ve KKD gibi savunma katmanlarının her birinde delikler (aktif hatalar ve gizli koşullar) vardır. Delikler aynı hizaya geldiğinde tehlike tüm katmanları geçer ve kaza olur.",
+ "Kazanın sonuçları: insani (ölüm, sürekli iş göremezlik), ekonomik (doğrudan: tedavi, tazminat, prim; dolaylı: üretim kaybı, ekipman hasarı, yeni çalışan alımı ve eğitimi, itibar kaybı — buzdağının görünmeyen ve genellikle daha büyük kısmı), hukuki (idari para cezası, rücu, tazminat, TCK md. 85 taksirle öldürme ve md. 89 taksirle yaralama) ve sosyal.",
+ "Vaka – Pres hattı: Gece vardiyasında bir operatör sıkışan parçayı çıkarmak için pres makinesinin ışık bariyerini devre dışı bırakır, elini kalıba sokar; makine çevrim yapar ve iki parmağı kopar. Aynı hatta son üç ayda iki ramak kala yaşanmış ama kaydedilmemiştir; hat hedefin %20 üzerinde çalıştırılmaktadır."
+ ]},
+{id:6,kind:"doc",title:"İSG2001 Ders Planı – haftalık konular",
+ guide:"14 haftalık ders planında 4. hafta iş kazalarının tanımı ve nedenlerine, 5. hafta iş kazalarının önlenmesine ayrılmıştır.",
+ topics:["4. hafta: tanım ve nedenler","5. hafta: önleme","Meslek hastalıkları"],
+ text:[
+ "1. hafta: İş sağlığı ve güvenliğine giriş. 2. hafta: İSG'nin amacı, önemi ve temel kavramlar. 3. hafta: Güvenlik kültürü ve 6331 sayılı Kanunun genel çerçevesi.",
+ "4. hafta: İş kazaları (tanım ve nedenler) — iş kazasının tanımı, iş kazalarının nedenleri.",
+ "5. hafta: İş kazalarının önlenmesi — iş kazalarının sonuçları ve önlenmesi. 6–7. haftalar: Meslek hastalıkları ve korunma.",
+ "Sonraki haftalar: fiziksel, kimyasal, biyolojik, psikososyal ve ergonomik risk etmenleri; risk değerlendirme süreci ve kontrol yöntemleri; sağlık ve güvenlik işaretleri; kişisel koruyucu donanımlar."
+ ]}
+];
+
+const OVERVIEW={title:"İş Kazaları: Tanım ve Nedenler",
+ html:"Bu kaynaklar <b>iş kazasını</b> iki kanunun penceresinden tanımlar: 6331 sayılı Kanun önleme odaklı genel tanımı, 5510 sayılı Kanun ise sigorta hakları için <b>beş hâli</b> verir. Kaza, <b>ramak kala olay</b> ve meslek hastalığı birbirinden zaman ve sonuç ölçütüyle ayrılır. Kazaların doğrudan nedenleri <b>güvensiz davranış</b> ve <b>güvensiz durumdur</b>; asıl belirleyici olan ise eğitim, prosedür, denetim ve üretim baskısı gibi <b>kök nedenlerdir</b>. Heinrich, Bird ve Reason modelleri bu zinciri açıklar. Son olarak işverenin <b>3 iş günü</b> içindeki SGK bildirimi, kayıt yükümlülüğü ve İKSH/İKAH göstergeleri ele alınır."};
+
+const SUGGEST=[
+ {q:"5510'a göre hangi durumlar iş kazası sayılır?",a:"5510 sayılı Kanunun 13. maddesi iş kazasını beş hâlde meydana gelen ve sigortalıyı hemen veya sonradan bedenen ya da ruhen engelli hâle getiren olay olarak tanımlar [2]:\n- **a)** Sigortalının işyerinde bulunduğu sırada\n- **b)** İşveren tarafından yürütülen iş nedeniyle\n- **c)** Görevli olarak işyeri dışına gönderildiğinde, asıl işi yapmaksızın geçen zamanlarda\n- **d)** Emziren kadın sigortalının süt izni sırasında\n- **e)** İşverence sağlanan taşıtla işe gidiş gelişte\n\nÖrneğin şirket servisinde yaşanan kaza (e) bendine girer; çalışanın kendi aracıyla hafta sonu tatile giderken geçirdiği kaza ise hiçbir bende girmez [2][5]. Bu hâllerden yararlanmak için prim veya sigortalılık süresi şartı aranmaz [3]."},
+ {q:"Heinrich ve Bird piramitleri arasındaki fark nedir?",a:"İki piramit de ağır kazaların, tabanda biriken çok sayıda küçük olayın üzerine oturduğunu söyler [5].\n- **Heinrich (1931):** 1 ağır yaralanma : 29 hafif yaralanma : 300 yaralanmasız olay [5].\n- **Bird (1969):** 1 ciddi kaza : 10 hafif yaralanma : 30 maddi hasarlı olay : 600 ramak kala [5].\n\nBird piramidi maddi hasarı ve ramak kala olayları ayrı katman olarak gösterir. Bird ayrıca domino zincirinin ilk taşına bireyi değil **yönetim kontrolünün eksikliğini** koyar [5]. Uygulamadaki ders: ramak kala bildirimlerini artırmak ve incelemek tepedeki ölümlü kazayı önlemenin en ucuz yoludur; sıfır bildirim, bildirim kültürünün oluşmadığını gösterir [4]."},
+ {q:"Pres kazası vakasında kök nedenler neler?",a:"Vakada görünen neden operatörün ışık bariyerini devre dışı bırakmasıdır; bu bir **güvensiz davranıştır** [5]. Ama soruşturma anlık nedeni değil sistemik kök nedenleri bulmayı hedefler [4]:\n- **Ramak kala kaydı yok:** Son üç ayda iki ramak kala yaşanmış ama kayda geçmemiştir; 6331 md. 14 bu olayların incelenmesini ister [1][5].\n- **Üretim baskısı:** Hat hedefin %20 üzerinde çalıştırılmaktadır [5].\n- **Prosedür ve tasarım:** Sıkışan parçanın güvenli çıkarılması için kilitleme-etiketleme (LOTO) prosedürü ve atlatılamayan koruyucu yoktur [5].\n\nReason modeline göre yönetim kararları, denetim, eğitim ve ekipman katmanlarındaki delikler aynı hizaya gelmiştir [4][5]. Olay işyerinde olduğu için 5510 md. 13-a'ya göre iş kazasıdır ve işveren SGK'ya 3 iş günü içinde bildirmelidir [1][2]."}
+];
+
+const AUDIO=[
+["A","ISG 2001 sesli özetine hoş geldiniz. Ben Deniz."],
+["B","Ben de Can. Bugün dördüncü haftadayız: iş kazaları. Ne iş kazası sayılır, kazalar neden olur, kaza olunca ne yapılır?"],
+["A","Bir soruyla başlayalım. Öğle arasında fabrikanın yemekhanesinde kayıp düşen bir çalışan iş kazası mı geçirmiş olur?"],
+["B","İçgüdüm hayır diyor, çünkü o sırada çalışmıyor."],
+["A","Ama cevap evet. 6331 sayılı Kanun iş kazasını, işyerinde veya işin yürütümü nedeniyle meydana gelen, ölüme ya da ruhen veya bedenen engelliliğe yol açan olay olarak tanımlıyor. Kişi işyerinde. Bu kadar."],
+["B","Peki 5510 neden ayrı bir tanım yapıyor? Aynı şeyi iki kez mi söylüyoruz?"],
+["A","Hayır. 6331 önleme kanunu, işverene ne yapacağını söyler. 5510 ise sigorta kanunu. Çalışanın hangi durumda sigorta haklarından yararlanacağını belirler ve beş hâl sayar."],
+["B","Sayalım o zaman. Bir: işyerinde bulunduğu sırada."],
+["A","İki: işveren tarafından yürütülen iş nedeniyle. Mesela müşteri ziyaretine giden satış temsilcisi."],
+["B","Üç: görevle işyeri dışına gönderildiğinde, asıl işini yapmadığı zamanlar. Başka şehre gönderilen mühendis otelin merdiveninde düşerse bu da iş kazası."],
+["A","Dört: emziren kadın sigortalının süt izni. Beş: işverenin sağladığı taşıtla işe gidiş geliş."],
+["B","Yani servis kazası iş kazası, ama kendi arabamla hafta sonu tatile giderken yaşadığım kaza değil."],
+["A","Aynen. Bir de önemli bir ayrıntı var: bu haklar için prim günü ya da sigortalılık süresi şartı aranmıyor. İşe fiilen başlamış olmak yetiyor."],
+["B","Gelelim karışan kavramlara. Ramak kala nedir?"],
+["A","Zarar verme potansiyeli olduğu hâlde zarar vermeyen olay. Yukarıdan bir kalıp parçası düşüyor ama kimseye çarpmıyor. Kaza olmadı, ama kazanın bütün malzemesi oradaydı."],
+["B","Meslek hastalığından farkı da zaman."],
+["A","Evet. Kaza ani olur. Meslek hastalığı yıllarca gürültüye ya da toza maruz kalınca yavaş yavaş gelişir."],
+["B","Şimdi asıl soru: kazalar neden olur? Heinrich'in meşhur rakamıyla başlayalım."],
+["A","Heinrich 1931'de kazaların yüzde 88'inin güvensiz davranıştan, yüzde 10'unun güvensiz durumdan kaynaklandığını, sadece yüzde 2'sinin önlenemez olduğunu söyledi. Yani yüzde 98'i önlenebilir."],
+["B","Güvensiz davranışa örnek: baret takmamak, makinenin koruyucusunu sökmek. Güvensiz durum ise koruyucusu sökülmüş makinenin kendisi, kaygan zemin, kötü aydınlatma."],
+["A","Ama bu yüzde 88 çok eleştirildi. Çünkü kolay bir sonuca götürüyor: çalışan dikkatsizdi, konu kapandı."],
+["B","Oysa çalışanın koruyucuyu neden söktüğünü sorarsan?"],
+["A","Arkasından üretim baskısı, eksik eğitim, kilitleme-etiketleme prosedürünün olmaması çıkar. Bunlara kök neden diyoruz. Güvensiz davranış çoğu zaman sistemin ürünü."],
+["B","Heinrich'in domino teorisi bunu nasıl anlatıyor?"],
+["A","Beş taş düşün: sosyal çevre, kişisel kusur, güvensiz davranış ve durum, kaza, yaralanma. Üçüncü taşı çekersen zincir kırılır, kaza olmaz."],
+["B","Bird ise ilk taşı değiştirdi."],
+["A","Evet. İlk taşa yönetim kontrolünün eksikliğini koydu. Sorumluluğu bireyden sisteme taşıdı."],
+["B","Reason'ın İsviçre peyniri de aynı fikrin modern hâli."],
+["A","Her savunma katmanı bir peynir dilimi: yönetim kararları, prosedür ve denetim, eğitim, ekipman ve KKD. Her dilimde delikler var. Delikler aynı hizaya gelince tehlike hepsinin içinden geçiyor."],
+["B","Piramitleri de unutmayalım."],
+["A","Heinrich bir ağır yaralanmaya karşılık 29 hafif yaralanma ve 300 yaralanmasız olay buldu. Bird daha geniş veriyle 1, 10, 30 ve 600 ramak kala dedi. Mesaj aynı: tabandaki küçük olayları yakalarsan tepeye ulaşmazsın."],
+["B","Kaza olduğunda işverenin yükümlülükleri ne?"],
+["A","Kaza işyeri dışında olduysa kolluk kuvvetlerine derhal haber verir. SGK'ya ise kazadan sonraki 3 iş günü içinde bildirir. Hastane de 10 gün içinde bildirir. Ayrıca tüm kazaları ve ramak kala olayları kayda geçirip incelemek zorunda."],
+["B","Bildirmezse ya da kusurluysa?"],
+["A","İdari para cezası var. Kaza işverenin mevzuata aykırı davranışı yüzünden olduysa SGK yaptığı masrafları işverene rücu eder. Kayıt dışı çalıştırılan işçide bu, kusura bakılmaksızın istenebilir. Ölüm ya da yaralanma varsa taksirle öldürme veya yaralamadan ceza davası da gündeme gelir."],
+["B","Son olarak performansı nasıl ölçüyoruz?"],
+["A","Sıklık hızı ve ağırlık hızıyla. Sıklık hızı: kaza sayısı çarpı bir milyon, bölü toplam çalışma saati. 500 bin saatte 4 kaza varsa sonuç 8. Ama bunlar geriye bakan göstergeler."],
+["B","İleriye bakan gösterge de ramak kala bildirimi."],
+["A","Ve paradoks şu: ramak kala bildirimleri artıyorsa bu iyi haber. İnsanlar konuşuyor demek. Sıfır bildirim ise olay yok demek değil, kimse söylemiyor demek."],
+["B","Gelecek hafta kazaların önlenmesini konuşacağız. O zamana kadar ders notundaki pres kazasını düşünün: operatörü suçlamak neden yetmez?"],
+["A","Görüşmek üzere."]
+];
+
+const SCENES=[
+ {k:"cover",title:"İş Kazası Zinciri",kick:"Video özet · ISG 2001 · 4. hafta",n:"Bu videoda bir iş kazasının nasıl tanımlandığını, neden oluştuğunu ve zincirin nerede kırılabileceğini adım adım göreceğiz."},
+ {k:"defs",title:"İki kanun, iki tanım",kick:"Tanım",n:"6331 sayılı Kanun iş kazasını, işyerinde veya işin yürütümü nedeniyle meydana gelen ve ölüme ya da engelliliğe yol açan olay olarak tanımlar. Bu tanım önlemeye odaklanır. 5510 sayılı Kanun ise sigorta hakları açısından olayın hangi koşullarda iş kazası sayılacağını belirler."},
+ {k:"five",title:"5510 md. 13: Beş hâl",kick:"Kapsam",n:"Beş hâl şunlardır: işyerinde bulunma, işveren adına yürütülen iş, görevle işyeri dışına gönderilme, emziren annenin süt izni ve işverenin sağladığı taşıtla gidiş geliş. Şirket servisindeki kaza iş kazasıdır; hafta sonu tatil yolculuğu değildir."},
+ {k:"tri",title:"Kaza, ramak kala, meslek hastalığı",kick:"Kavramlar",n:"İş kazası ani gelişir ve zararla sonuçlanır. Ramak kala olayda zarar potansiyeli vardır ama zarar oluşmaz. Meslek hastalığı ise tekrarlanan maruziyetle zamanla ortaya çıkar."},
+ {k:"bar",title:"Yüzde 98 önlenebilir",kick:"Heinrich, 1931",n:"Heinrich'e göre kazaların yüzde seksen sekizi güvensiz davranıştan, yüzde onu güvensiz durumdan kaynaklanır; yalnızca yüzde ikisi önlenemez. Bu oran, suçu çalışana yüklediği için eleştirilmiştir."},
+ {k:"roots",title:"Görünen neden, kök neden",kick:"Nedenler",n:"Güvensiz davranış ve güvensiz durum görünen nedenlerdir. Arkalarında eğitim eksikliği, prosedürün olmaması, denetimsizlik ve üretim baskısı gibi kök nedenler vardır. Kalıcı çözüm kök nedende aranır."},
+ {k:"domino",title:"Domino zinciri",kick:"Heinrich ve Bird",n:"Domino teorisinde beş taş sırayla devrilir. Üçüncü taş, yani güvensiz davranış ve durum çekilirse kaza oluşmaz. Bird ise zincirin ilk taşına yönetim kontrolünün eksikliğini koyar."},
+ {k:"cheese",title:"İsviçre peyniri",kick:"Reason",n:"Reason'ın modelinde her savunma katmanında delikler vardır. Yönetim kararları, prosedürler, eğitim ve ekipmandaki delikler aynı hizaya geldiğinde tehlike tüm katmanları geçer ve kaza olur."},
+ {k:"pyr",title:"Kaza piramidi",kick:"Bird, 1969",n:"Bird her ciddi kazaya karşılık on hafif yaralanma, otuz maddi hasarlı olay ve altı yüz ramak kala buldu. Tabandaki ramak kala olayları yakalamak tepedeki ölümlü kazayı önler."},
+ {k:"tl",title:"Kaza sonrası: bildirim",kick:"Yükümlülükler",n:"Kaza işyeri dışında olduysa işveren kolluğa derhal haber verir. SGK'ya kazadan sonraki üç iş günü içinde bildirir. Sağlık hizmet sunucusu on gün içinde bildirir. Tüm kazalar ve ramak kala olaylar kayda geçirilip incelenir."},
+ {k:"form",title:"Ölçmek: İKSH ve İKAH",kick:"Göstergeler",n:"Sıklık hızı, kaza sayısının bir milyonla çarpılıp toplam çalışma saatine bölünmesiyle bulunur. Beş yüz bin saatte dört kaza ve altmış kayıp gün varsa sıklık hızı sekiz, ağırlık hızı yüz yirmidir."},
+ {k:"end",title:"Özet",kick:"Gelecek hafta: önleme",n:"Özetle: iş kazası işle bağlantılı ani bir olaydır, nedenleri sistemdedir ve zincir tabandaki küçük olaylar yakalanarak kırılır. Gelecek hafta kazaların önlenmesini konuşacağız."}
+];
+
+const SLIDES=[
+ {k:"cover",title:"İş Kazaları: Tanım ve Nedenler",kick:"ISG 2001 · 4. hafta · ESTÜ"},
+ {k:"list",title:"Bu hafta",kick:"Akış",items:["İş kazasının yasal tanımı: 6331 ve 5510","Kaza, ramak kala ve meslek hastalığı ayrımı","Güvensiz davranış, güvensiz durum, kök neden","Heinrich, Bird ve Reason modelleri","Bildirim, kayıt ve İKSH / İKAH"]},
+ {k:"defs",title:"İki kanun, iki tanım",kick:"Tanım"},
+ {k:"five",title:"5510 md. 13: Beş hâl",kick:"Kapsam"},
+ {k:"tri",title:"Kaza, ramak kala, meslek hastalığı",kick:"Kavramlar"},
+ {k:"bar",title:"Heinrich: %88 · %10 · %2",kick:"Doğrudan nedenler"},
+ {k:"roots",title:"Görünen neden, kök neden",kick:"Nedenler"},
+ {k:"domino",title:"Domino zinciri",kick:"Heinrich · Bird"},
+ {k:"cheese",title:"İsviçre Peyniri Modeli",kick:"Reason"},
+ {k:"pyr",title:"Bird piramidi",kick:"1 · 10 · 30 · 600"},
+ {k:"tl",title:"Bildirim takvimi",kick:"Yükümlülükler"},
+ {k:"form",title:"İKSH ve İKAH",kick:"Göstergeler"},
+ {k:"list",title:"Tartışma: Pres hattı vakası",kick:"Vaka",items:["Bu olay hangi bende göre iş kazasıdır?","Güvensiz davranış, güvensiz durum ve kök nedenleri ayırın","Reason modelinde hangi katmanlarda delik vardı?","Bildirim yükümlülükleri ve süreleri nelerdir?","Operatörü suçlamak neden yetmez?"]},
+ {k:"end",title:"Gelecek hafta: Önleme",kick:"5. hafta"}
+];
+
+const MAP={t:"İş Kazaları",c:[
+ {t:"Yasal tanım",c:[{t:"6331 md. 3",c:[{t:"İşyerinde veya işin yürütümü nedeniyle"},{t:"Ölüm ya da ruhen/bedenen engellilik"}]},{t:"5510 md. 13",c:[{t:"a) İşyerinde bulunma"},{t:"b) Yürütülen iş nedeniyle"},{t:"c) Görevle işyeri dışında"},{t:"d) Süt izni"},{t:"e) İşveren taşıtı"}]}]},
+ {t:"İlgili kavramlar",c:[{t:"Tehlike"},{t:"Risk"},{t:"Ramak kala olay"},{t:"Meslek hastalığı"}]},
+ {t:"Nedenler",c:[{t:"Güvensiz davranış",c:[{t:"KKD kullanmamak"},{t:"Koruyucuyu devre dışı bırakmak"},{t:"Acele ve yorgunluk"}]},{t:"Güvensiz durum",c:[{t:"Korumasız makine"},{t:"Kaygan zemin"},{t:"Yetersiz aydınlatma"}]},{t:"Kök nedenler",c:[{t:"Eğitim eksikliği"},{t:"Prosedür ve denetim yok"},{t:"Üretim baskısı"}]}]},
+ {t:"Kaza teorileri",c:[{t:"Heinrich – Domino",c:[{t:"Beş taş, 3. taşı çek"},{t:"%88 · %10 · %2"},{t:"1 · 29 · 300"}]},{t:"Bird",c:[{t:"Yönetim kontrolü eksikliği"},{t:"1 · 10 · 30 · 600"}]},{t:"Reason – İsviçre Peyniri",c:[{t:"Savunma katmanları"},{t:"Hizalanan delikler"}]}]},
+ {t:"Sonuçlar",c:[{t:"İnsani"},{t:"Ekonomik",c:[{t:"Doğrudan maliyet"},{t:"Dolaylı maliyet (buzdağı)"}]},{t:"Hukuki",c:[{t:"İdari para cezası (6331 md. 26)"},{t:"Rücu (5510 md. 21)"},{t:"TCK md. 85 / 89"}]},{t:"Sosyal"}]},
+ {t:"Bildirim ve kayıt",c:[{t:"Kolluk: derhal"},{t:"SGK: 3 iş günü"},{t:"Sağlık hizmet sunucusu: 10 gün"},{t:"Kayıt ve inceleme (6331 md. 14)"}]},
+ {t:"Göstergeler",c:[{t:"İKSH"},{t:"İKAH"},{t:"Proaktif: ramak kala bildirimi"}]}
+]};
+
+const CARDS=[
+ ["İş kazası (6331)","İşyerinde veya işin yürütümü nedeniyle meydana gelen, ölüme sebebiyet veren veya vücut bütünlüğünü ruhen ya da bedenen engelli hâle getiren olay."],
+ ["5510 md. 13","Sigorta hukukunda iş kazasının beş hâli: işyerinde, iş nedeniyle, görevle dışarıda, süt izninde ve işveren taşıtında."],
+ ["Ramak kala olay","Çalışanı, işyerini veya ekipmanı zarara uğratma potansiyeli olduğu hâlde zarara uğratmayan olay (6331 md. 3)."],
+ ["Meslek hastalığı","Mesleki risklere maruziyet sonucu, zamanla ortaya çıkan hastalık."],
+ ["Tehlike","İşyerinde var olan ya da dışarıdan gelebilecek, zarar veya hasar verme potansiyeli."],
+ ["Risk","Tehlikeden kaynaklanacak kayıp, yaralanma ya da başka zararlı sonuç meydana gelme ihtimali."],
+ ["Güvensiz davranış","Çalışanın güvenliği tehlikeye atan eylemi: KKD takmamak, koruyucuyu sökmek, çalışan makineye müdahale."],
+ ["Güvensiz durum","Ortamdaki fiziksel eksiklik: korumasız makine, kaygan zemin, kötü aydınlatma, hatalı topraklama."],
+ ["Kök neden","Doğrudan nedenlerin arkasındaki sistem eksikliği: eğitim, prosedür, denetim, bakım, üretim baskısı."],
+ ["Domino Teorisi","Heinrich (1931): sosyal çevre → kişisel kusur → güvensiz davranış/durum → kaza → yaralanma. 3. taş çekilirse kaza önlenir."],
+ ["%88 – %10 – %2","Heinrich'e göre kazaların %88'i güvensiz davranış, %10'u güvensiz durum kaynaklı; %2'si önlenemez."],
+ ["1 – 29 – 300","Heinrich oranı: 1 ağır yaralanmaya karşılık 29 hafif yaralanma ve 300 yaralanmasız olay."],
+ ["1 – 10 – 30 – 600","Bird oranı: 1 ciddi kaza, 10 hafif yaralanma, 30 maddi hasarlı olay, 600 ramak kala."],
+ ["İsviçre Peyniri Modeli","Reason: savunma katmanlarındaki delikler aynı hizaya geldiğinde kaza oluşur."],
+ ["3 iş günü","İşverenin iş kazasını SGK'ya bildirme süresi (6331 md. 14, 5510 md. 13)."],
+ ["Rücu (5510 md. 21)","Kaza işverenin kastı veya mevzuata aykırı hareketiyle olmuşsa SGK'nın yaptığı masrafları işverenden istemesi."],
+ ["İKSH","İş Kazası Sıklık Hızı = kaza sayısı × 1.000.000 / toplam çalışma saati."],
+ ["İKAH","İş Kazası Ağırlık Hızı = kayıp iş günü × 1.000.000 / toplam çalışma saati."]
+];
+
+const QUIZ=[
+ {q:"6331 sayılı Kanuna göre iş kazasının tanımı hangisidir?",o:["İşyeri dışında, çalışma saatleri sonrasında meydana gelen her türlü olay","İşyerinde veya işin yürütümü nedeniyle meydana gelen, ölüme ya da ruhen veya bedenen engelliliğe yol açan olay","Yalnızca makine kaynaklı yaralanmalar","Çalışanın zamanla yakalandığı hastalıklar"],a:1,h:"Tanımın iki unsuru vardır: yer veya iş bağlantısı ve zarar.",w:"6331 md. 3 tanımıdır. Zamanla gelişen hastalıklar meslek hastalığıdır."},
+ {q:"Aşağıdakilerden hangisi 5510 md. 13'e göre iş kazası sayılmaz?",o:["Şirket servisiyle işe giderken yaşanan kaza","Görevle gönderilen çalışanın otelde düşmesi","Çalışanın kendi aracıyla hafta sonu tatile giderken geçirdiği kaza","Emziren çalışanın süt izni sırasında yaşadığı kaza"],a:2,h:"Beş hâlden hangisi işle bağlantı kurmuyor?",w:"Hafta sonu tatil yolculuğu md. 13'teki beş hâlden hiçbirine girmez."},
+ {q:"İşveren, iş kazasını SGK'ya en geç ne zaman bildirmelidir?",o:["Derhal","Kazadan sonraki 3 iş günü içinde","10 gün içinde","1 ay içinde"],a:1,h:"'Derhal' kolluk kuvvetleri için geçerlidir.",w:"6331 md. 14 ve 5510 md. 13: 3 iş günü. 10 gün sağlık hizmet sunucuları içindir."},
+ {q:"Ramak kala olay için hangisi doğrudur?",o:["Ölümle sonuçlanan olaydır","Zarar potansiyeli olduğu hâlde zarara uğratmayan olaydır","Sadece maddi hasarlı olaydır","Kayıt altına alınması gerekmez"],a:1,h:"Kazaya 'ramak' kalmıştır.",w:"6331 md. 3 tanımıdır; işveren bu olayları da incelemelidir (md. 14)."},
+ {q:"Heinrich'in 1-29-300 oranında '300' neyi ifade eder?",o:["Ölümlü kazaları","Hafif yaralanmaları","Yaralanmayla sonuçlanmayan olayları","Meslek hastalıklarını"],a:2,h:"Piramidin tabanı en zararsız olaylardır.",w:"1 ağır yaralanma, 29 hafif yaralanma, 300 yaralanmasız olay."},
+ {q:"Bird piramidinin tabanındaki 600 neyi temsil eder?",o:["Ramak kala olayları","Maddi hasarlı kazaları","Hafif yaralanmaları","Ölümlü kazaları"],a:0,h:"Bird maddi hasarı ayrı bir katman olarak gösterir; taban ondan da aşağıdadır.",w:"Bird (1969): 1 ciddi, 10 hafif, 30 maddi hasarlı, 600 ramak kala."},
+ {q:"Aşağıdakilerden hangisi güvensiz durumdur?",o:["Baret takmadan çalışmak","Koruyucusu sökülmüş bir taşlama makinesi","Çalışırken telefonla konuşmak","Yetkisiz forklift kullanmak"],a:1,h:"Durum ortama, davranış insana aittir.",w:"Güvensiz durum ortamdaki fiziksel eksikliktir; diğer seçenekler güvensiz davranıştır."},
+ {q:"Aşağıdakilerden hangisi güvensiz davranıştır?",o:["Kaygan zemin","Yetersiz aydınlatma","Kişisel koruyucu donanım kullanmamak","Hatalı topraklama"],a:2,h:"Hangisi bir kişinin yaptığı ya da yapmadığı bir şey?",w:"KKD kullanmamak insan kaynaklı bir eylemdir."},
+ {q:"Domino Teorisine göre kazayı önlemek için hangi taş ortadan kaldırılmalıdır?",o:["Sosyal çevre ve kalıtım","Kişisel kusur","Güvensiz davranış ve güvensiz durum","Yaralanma"],a:2,h:"Müdahale edilebilen, ortadaki taş.",w:"Üçüncü taş çekildiğinde zincir kırılır ve kaza oluşmaz."},
+ {q:"Reason'ın İsviçre Peyniri Modelinde 'delikler' neyi temsil eder?",o:["Çalışanların kişilik özelliklerini","Savunma katmanlarındaki zafiyetleri","Kazanın maliyetini","Yasal cezaları"],a:1,h:"Dilimler savunma katmanlarıdır.",w:"Delikler aynı hizaya gelince tehlike tüm katmanları geçer."},
+ {q:"Yılda 1.200.000 saat çalışılan bir işyerinde 6 iş kazası olmuştur. İKSH kaçtır?",o:["2","5","6","12"],a:1,h:"Kaza sayısı × 1.000.000 / çalışma saati.",w:"6 × 1.000.000 / 1.200.000 = 5."},
+ {q:"Aşağıdakilerden hangisi bir iş kazasının dolaylı maliyetidir?",o:["Tedavi giderleri","Ödenen tazminat","Üretimin durması ve yeni çalışanın eğitimi","Sigorta primi"],a:2,h:"Buzdağının su altındaki kısmı.",w:"Dolaylı maliyetler görünmez ve genellikle doğrudan maliyetten büyüktür."},
+ {q:"İş kazasını meslek hastalığından ayıran temel özellik hangisidir?",o:["İş kazasının ani olması","Meslek hastalığının bildirilmemesi","İş kazasının sadece işyeri dışında olması","Meslek hastalığının sigorta kapsamı dışında olması"],a:0,h:"Ölçüt zamandır.",w:"İş kazası ani; meslek hastalığı tekrarlanan maruziyetle zamanla gelişir."},
+ {q:"5510 md. 21'e göre SGK'nın masrafları işverenden istemesi hangi durumda söz konusudur?",o:["Her iş kazasında, kusura bakılmaksızın","Kaza işverenin kastı veya iş güvenliği mevzuatına aykırı hareketiyle olduğunda","Yalnızca çalışan kusurluysa","Kaza servis aracında olduğunda"],a:1,h:"Rücu işverenin kusuruna bağlıdır; kusursuz sorumluluk bildirilmeyen sigortalıda (md. 23) söz konusudur.",w:"md. 21 kast veya mevzuata aykırılık arar; md. 23 bildirilmeyen sigortalıda kusura bakmaz."},
+ {q:"Pres vakasında (bariyer devre dışı, kayda geçmemiş iki ramak kala, hedefin %20 üstü üretim) en uygun kök neden tespiti hangisidir?",o:["Operatörün dikkatsizliği","Makinenin markası","Ramak kala bildirimi ve denetim sisteminin olmaması, üretim baskısı","Gece vardiyasının varlığı"],a:2,h:"Davranışı mümkün kılan sistem nedir?",w:"Davranış görünen nedendir; kök neden onu mümkün kılan sistem eksiklikleridir."}
+];
+
+const SG_SHORT=[
+ ["6331'e göre iş kazasının iki temel unsuru nedir?","Olayın işyerinde veya işin yürütümü nedeniyle meydana gelmesi ve ölüme ya da ruhen veya bedenen engelliliğe yol açması."],
+ ["5510 md. 13'ün (e) bendi hangi durumu kapsar?","Sigortalıların işverence sağlanan bir taşıtla işin yapıldığı yere gidiş gelişi sırasında meydana gelen kazaları."],
+ ["Ramak kala olayı iş kazasından ayıran nedir?","Zarar verme potansiyeli olmasına rağmen zarar doğmamasıdır."],
+ ["İşverenin bildirim yükümlülükleri ve süreleri nelerdir?","İşyeri dışındaki kazada kolluğa derhal, SGK'ya kazadan sonraki üç iş günü içinde bildirim."],
+ ["Sağlık hizmet sunucularının bildirim süresi nedir?","Kendilerine intikal eden iş kazalarını en geç on gün içinde SGK'ya bildirirler."],
+ ["Heinrich'in %88-%10-%2 oranı neyi ifade eder?","Kazaların %88'inin güvensiz davranış, %10'unun güvensiz durum kaynaklı, %2'sinin önlenemez olduğunu."],
+ ["Bird'ün domino modelinde ilk taş nedir?","Yönetim kontrolünün eksikliği."],
+ ["Reason modelinde 'delikler' neyi temsil eder?","Savunma katmanlarındaki zafiyetleri (aktif hatalar ve gizli koşullar)."],
+ ["İKSH nasıl hesaplanır?","Kaza sayısı × 1.000.000 / toplam çalışma saati."],
+ ["5510 md. 21'deki rücu ne demektir?","Kaza işverenin kastı veya mevzuata aykırı hareketiyle olmuşsa SGK'nın yaptığı masrafları işverenden istemesi."]
+];
+const SG_ESSAY=[
+ "6331 ve 5510 sayılı kanunlardaki iş kazası tanımlarını karşılaştırın. Neden iki ayrı tanıma ihtiyaç duyulduğunu örneklerle açıklayın.",
+ "Heinrich'in %88 oranına yöneltilen eleştirileri tartışın. Güvensiz davranış ile kök neden arasındaki ilişkiyi bir örnek üzerinden açıklayın.",
+ "Domino Teorisi ile İsviçre Peyniri Modelini karşılaştırın. Hangisi modern bir işletmedeki kaza soruşturması için daha kullanışlıdır?",
+ "Ramak kala bildirimlerinin artmasının neden olumlu bir işaret sayıldığını Bird piramidi ve proaktif göstergeler üzerinden açıklayın.",
+ "Pres hattı vakasını Reason modeline göre analiz edin; her savunma katmanındaki deliği ve kapatmak için bir önlemi yazın."
+];
+
+const BRIEF=[
+ ["Yönetici özeti","Dördüncü haftanın kaynakları iş kazasını hukuki, nedensel ve yönetsel boyutlarıyla ele alır. Temel mesaj şudur: iş kazası işle bağlantılı ani bir olaydır, doğrudan nedenleri insan ve ortamdadır, ama kalıcı nedenleri yönetim sistemindedir. Kazaları azaltmanın yolu, tabandaki küçük olayları görünür kılmaktan geçer."],
+ ["1. Tanım iki katmanlıdır","6331 sayılı Kanun önleme amacıyla genel bir tanım yapar; 5510 sayılı Kanun ise sigorta hakları için beş hâl sayar. Haklardan yararlanmak için prim şartı aranmaz.",'"İşyerinde veya işin yürütümü nedeniyle meydana gelen, ölüme sebebiyet veren veya vücut bütünlüğünü ruhen ya da bedenen engelli hâle getiren olay." — 6331 md. 3'],
+ ["2. Nedenler sistemdedir","Güvensiz davranış ve güvensiz durum görünen nedenlerdir. Heinrich'in %88 oranı davranışı öne çıkarsa da sonraki yaklaşımlar (Bird, Reason) sorumluluğu yönetim kontrolüne ve savunma katmanlarına taşır.",'"Kaza soruşturması anlık nedenleri değil sistemik kök nedenleri belirlemeyi hedeflemelidir." — KOBİ İSG Kitabı, 3.3.7'],
+ ["3. Küçük olaylar büyük kazaların habercisidir","Heinrich (1-29-300) ve Bird (1-10-30-600) piramitleri ağır kazaların çok sayıda küçük olayın üzerine oturduğunu gösterir. Ramak kala bildirimi en değerli proaktif göstergedir.",'"Sıfır ramak kala bildirimi, olayların gerçekten yaşanmadığını değil, bildirme kültürünün henüz oluşmadığını yansıtmaktadır." — KOBİ İSG Kitabı, Tablo 3.12'],
+ ["4. Bildirim ve sorumluluk","İşveren kazayı işyeri dışında olduysa kolluğa derhal, SGK'ya üç iş günü içinde bildirir; tüm kazaları ve ramak kala olayları kaydeder ve inceler. Kusur hâlinde rücu, idari para cezası ve ceza sorumluluğu doğar."],
+ ["Önemli rakamlar","3 iş günü (SGK bildirimi) · 10 gün (sağlık hizmet sunucusu) · %88 / %10 / %2 (Heinrich) · 1-29-300 (Heinrich) · 1-10-30-600 (Bird) · İKSH = kaza × 10⁶ / saat"]
+];
+
+const TOOLS=[
+ {k:"audio",l:"Sesli Özet",ic:"i-audio",c:"--t-audio"},
+ {k:"slides",l:"Sunum",ic:"i-slide",c:"--t-slide"},
+ {k:"video",l:"Video Özet",ic:"i-video",c:"--t-video"},
+ {k:"map",l:"Zihin Haritası",ic:"i-map",c:"--t-map"},
+ {k:"report",l:"Raporlar",ic:"i-report",c:"--t-report"},
+ {k:"cards",l:"Bilgi Kartları",ic:"i-cards",c:"--t-cards"},
+ {k:"quiz",l:"Test (15 Soru)",ic:"i-quiz",c:"--t-quiz"},
+ {k:"stats",l:"Ders Karnem",ic:"i-chart",c:"--t-report"},
+ {k:"info",l:"İnfografik",ic:"i-info",c:"--t-info"}
+];
+const ITEMS=[
+ {id:"video",k:"video",title:"İş Kazası Zinciri: Tanımdan Bildirime",meta:"~5 dk · Açıklayıcı · 6 kaynak",play:true},
+ {id:"audio",k:"audio",title:"Kazaların Yüzde 98'i Neden Önlenebilir?",meta:"~8 dk · Derinlemesine · 6 kaynak",play:true},
+ {id:"slides",k:"slides",title:"İş Kazaları: Tanım ve Nedenler",meta:"14 slayt · 6 kaynak"},
+ {id:"guide",k:"report",title:"Çalışma Rehberi: İş Kazaları",meta:"Çalışma rehberi · 6 kaynak"},
+ {id:"brief",k:"report",title:"Brifing Belgesi: Kaza Zinciri ve Sorumluluk",meta:"Brifing belgesi · 5 kaynak"},
+ {id:"map",k:"map",title:"İş Kazaları Haritası",meta:"Zihin haritası · 6 kaynak"},
+ {id:"cards",k:"cards",title:"İş Kazası Bilgi Kartları",meta:"18 kart · 6 kaynak"},
+ {id:"quiz",k:"quiz",title:"İş Kazaları Testi",meta:"15 soru · 6 kaynak"},
+ {id:"stats",k:"stats",title:"Ders Karnesi & Sınıf İstatistikleri",meta:"Kişisel ilerleme ve canlı sınıf takibi"},
+ {id:"info",k:"info",title:"İş Kazası Anatomisi",meta:"İnfografik · 5 kaynak"}
+];
+
+/* ================= YARDIMCILAR ================= */
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ic=(id,cls="")=>`<svg class="i ${cls}"><use href="#${id}"/></svg>`;
+const store={get(k,d){try{const v=localStorage.getItem("isg4."+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("isg4."+k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const d=document.createElement("div");d.className="toast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+
+let theme=store.get("theme","auto");
+function applyTheme(){
+  const root=document.documentElement;
+  if(theme==="dark")root.setAttribute("data-theme","dark");
+  else if(theme==="light")root.setAttribute("data-theme","light");
+  else root.removeAttribute("data-theme");
+  const isDark=theme==="dark"||(theme==="auto"&&window.matchMedia("(prefers-color-scheme:dark)").matches);
+  const ti=$("#themeIcon");if(ti)ti.innerHTML=`<use href="#${isDark?"i-sun":"i-moon"}"/>`;
+}
+const thBtn=$("#themeBtn");
+if(thBtn)thBtn.onclick=()=>{
+  const isDark=document.documentElement.getAttribute("data-theme")==="dark"||(!document.documentElement.getAttribute("data-theme")&&window.matchMedia("(prefers-color-scheme:dark)").matches);
+  theme=isDark?"light":"dark";store.set("theme",theme);applyTheme();
+};
+applyTheme();
+
+let prog=store.get("prog",{done:[],bestQuiz:0,mastered:[],caseScore:null,matchBest:0});
+function markDone(id){
+  if(id==="stats")return;
+  if(!prog.done.includes(id)){prog.done.push(id);store.set("prog",prog);renderProgress();renderStudio();}
+}
+function renderProgress(){
+  const learnItems=ITEMS.filter(i=>i.id!=="stats");
+  const total=learnItems.length||1;
+  const done=learnItems.filter(i=>prog.done.includes(i.id)).length;
+  const pct=Math.round(done/total*100);
+  if($("#progBar"))$("#progBar").style.width=pct+"%";
+  if($("#progPct"))$("#progPct").textContent="%"+pct;
+  if(typeof StudentTracker!=="undefined")StudentTracker.syncMetrics();
+}
+if($("#progBtn"))$("#progBtn").onclick=()=>openStatsModal();
+
+function md(src){
+  const lines=esc(src).split(/\n/);let out="",list=null,para=[];
+  const inline=s=>s.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g,(m,g)=>g.split(/\s*,\s*/).map(n=>`<button class="cite" data-src="${n}" aria-label="Kaynak ${n}">${n}</button>`).join(""));
+  const flushP=()=>{if(para.length){out+="<p>"+inline(para.join(" "))+"</p>";para=[]}};
+  const flushL=()=>{if(list){out+=`<${list.t}>`+list.items.map(i=>"<li>"+inline(i)+"</li>").join("")+`</${list.t}>`;list=null}};
+  for(const raw of lines){const l=raw.trim();
+    if(!l){flushP();flushL();continue}
+    let m;
+    if((m=l.match(/^#{1,4}\s+(.*)/))){flushP();flushL();out+="<h3>"+inline(m[1])+"</h3>";continue}
+    if((m=l.match(/^[-*•]\s+(.*)/))){flushP();if(!list||list.t!=="ul"){flushL();list={t:"ul",items:[]}}list.items.push(m[1]);continue}
+    if((m=l.match(/^\d+[.)]\s+(.*)/))){flushP();if(!list||list.t!=="ol"){flushL();list={t:"ol",items:[]}}list.items.push(m[1]);continue}
+    flushL();para.push(l)}
+  flushP();flushL();return out}
+
+/* ================= KAYNAKLAR & NOTLAR ================= */
+let userSources=store.get("usrc",[]);
+let notes=store.get("notes",[]);
+let selected=new Set(store.get("sel",null)||[...SOURCES,...userSources].map(s=>s.id));
+const allSources=()=>[...SOURCES,...userSources];
+function renderSources(){
+  const all=allSources();
+  $("#srcList").innerHTML=all.map(s=>`<li class="src-li"><span class="src-ic ${s.kind==="law"?"law":""}">${ic(s.kind==="law"?"i-law":s.kind==="book"?"i-book":"i-doc")}</span><button class="name" data-open-src="${s.id}" title="${esc(s.title)}">${esc(s.title)}</button><input type="checkbox" data-sel="${s.id}" ${selected.has(s.id)?"checked":""} aria-label="${esc(s.title)} kaynağını seç"></li>`).join("");
+  $("#notesHead").hidden=!notes.length;
+  $("#noteList").innerHTML=notes.map((n,i)=>`<li class="src-li"><span class="src-ic note">${ic("i-note")}</span><button class="name" data-open-note="${i}">${esc(n.title)}</button><span></span></li>`).join("");
+  $("#selAll").checked=all.every(s=>selected.has(s.id));
+  const n=all.filter(s=>selected.has(s.id)).length;
+  $("#selCount").textContent=n+" kaynak";$("#srcCountPill").textContent=all.length+" kaynak";
+}
+document.addEventListener("change",e=>{
+  if(e.target.matches("[data-sel]")){const id=+e.target.dataset.sel;e.target.checked?selected.add(id):selected.delete(id);store.set("sel",[...selected]);renderSources()}
+  if(e.target.id==="selAll"){allSources().forEach(s=>e.target.checked?selected.add(s.id):selected.delete(s.id));store.set("sel",[...selected]);renderSources()}
+});
+function openSource(id){const s=allSources().find(x=>x.id==id);if(!s)return;
+  openViewer({title:s.title,icon:s.kind==="law"?"i-law":s.kind==="book"?"i-book":"i-doc",c:"--accent",meta:"Kaynak "+s.id,
+   html:`<div class="doc"><div class="guide"><h4 style="margin:0 0 6px">Kaynak rehberi</h4><p style="margin:0">${esc(s.guide||"Eklediğiniz metin kaynağı.")}</p>${s.topics?`<div class="topic-chips">${s.topics.map(t=>`<button class="chip" data-ask="${esc(t+" konusunu kaynaklara göre açıkla")}">${esc(t)}</button>`).join("")}</div>`:""}</div><div class="src-text">${s.text.map(p=>p.startsWith("<span class='law-ref'>")?`<p>${p}</p>`:`<p>${esc(p)}</p>`).join("")}</div></div>`})}
+function openNote(i){const n=notes[i];openViewer({title:n.title,icon:"i-note",c:"--hazard",meta:"Not · "+n.date,html:`<div class="doc bubble">${md(n.body)}</div>`,actions:`<button class="btn" id="delNote">Notu sil</button>`});
+  $("#delNote").onclick=()=>{notes.splice(i,1);store.set("notes",notes);renderSources();closeViewer();toast("Not silindi.")}}
+$("#addNoteBtn").onclick=()=>showModal(`<h3>Yeni not</h3><input id="nTitle" placeholder="Başlık"><textarea id="nBody" rows="6" placeholder="Notunuz"></textarea><div class="row" style="justify-content:flex-end"><button class="btn" data-mclose>Vazgeç</button><button class="btn primary" id="nSave">Kaydet</button></div>`,()=>{$("#nSave").onclick=()=>{const t=$("#nTitle").value.trim()||"Adsız not",b=$("#nBody").value.trim();if(!b){$("#nBody").focus();return}notes.unshift({title:t,body:b,date:TODAY});store.set("notes",notes);renderSources();hideModal();toast("Not kaydedildi.")}});
+$("#addSrcBtn").onclick=()=>showModal(`<h3>Metin kaynağı ekle</h3><p class="small muted" style="margin:0">Yapıştırdığınız metin yalnızca bu tarayıcıda saklanır ve sohbet yanıtlarına kaynak olur.</p><input id="sTitle" placeholder="Kaynak adı"><textarea id="sBody" rows="8" placeholder="Metni buraya yapıştırın"></textarea><div class="row" style="justify-content:flex-end"><button class="btn" data-mclose>Vazgeç</button><button class="btn primary" id="sSave">Ekle</button></div>`,()=>{$("#sSave").onclick=()=>{const t=$("#sTitle").value.trim()||"Eklenen metin",b=$("#sBody").value.trim();if(!b){$("#sBody").focus();return}const id=100+userSources.length+1;userSources.push({id,kind:"doc",title:t,guide:"",text:b.split(/\n{2,}/).slice(0,200).map(x=>x.trim()).filter(Boolean)});selected.add(id);store.set("usrc",userSources);store.set("sel",[...selected]);renderSources();hideModal();toast("Kaynak eklendi.")}});
+
+/* ================= MODAL ================= */
+function showModal(html,after){$("#mCard").innerHTML=html;$("#modal").hidden=false;after&&after();const f=$("#mCard").querySelector("input,textarea,button");f&&f.focus()}
+function hideModal(){$("#modal").hidden=true}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal"||e.target.closest("[data-mclose]"))hideModal()});
+
+/* ================= SOHBET ================= */
+let sample=null,turns=[],chatCtl=null;
+function sourcesPrompt(){return allSources().filter(s=>selected.has(s.id)).map(s=>`[${s.id}] ${s.title}\n${s.text.map(p=>p.replace(/<[^>]+>/g,"")).join("\n")}`).join("\n\n").slice(0,60000)}
+const RULES=()=>`Sen Eskişehir Teknik Üniversitesi ISG 2001 dersinin 4. haftası (İş Kazaları: Tanım ve Nedenler) için bir çalışma asistanısın. Yalnızca aşağıdaki numaralı kaynaklara dayanarak Türkçe yanıt ver. Kaynaklarda olmayan bir şey sorulursa bunu açıkça söyle. Dayandığın her önemli cümlenin sonuna kaynak numarasını [1] biçiminde yaz. Kısa paragraflar ve gerektiğinde "- " ile başlayan maddeler kullan; **kalın** vurgu kullanabilirsin; tablo kullanma. Yanıt 220 kelimeyi geçmesin.\n\nKAYNAKLAR:\n${sourcesPrompt()}`;
+function renderChatIntro(){
+  $("#chatInner").innerHTML=`<div class="ov"><div class="ov-ic" aria-hidden="true"></div><h2>${OVERVIEW.title}</h2><div class="meta">${allSources().length} kaynak · ${TODAY}</div><p>${OVERVIEW.html}</p><div class="row"><button class="btn" id="ovNote">${ic("i-pin")}Not olarak kaydet</button><button class="btn" data-item="audio">${ic("i-audio")}Sesli özeti dinle</button><button class="btn" data-item="video">${ic("i-video")}Videoyu izle</button></div></div><div class="chips" id="sugg">${SUGGEST.map((s,i)=>`<button class="chip" data-sugg="${i}">${esc(s.q)}</button>`).join("")}</div><div id="msgs" style="display:grid;gap:18px"></div>`;
+  $("#ovNote").onclick=()=>{notes.unshift({title:"Notebook özeti",body:OVERVIEW.html.replace(/<\/?b>/g,"**"),date:TODAY});store.set("notes",notes);renderSources();toast("Not kaydedildi.")};
+}
+function addMsg(role,html){const d=document.createElement("div");d.className="msg "+role;d.innerHTML=`<div class="bubble">${html}</div>`;$("#msgs").appendChild(d);$("#chatScroll").scrollTop=$("#chatScroll").scrollHeight;return d}
+function aiTools(d,text,q){const t=document.createElement("div");t.className="msg-tools";t.innerHTML=`<button class="icon-btn" title="Not olarak kaydet" aria-label="Not olarak kaydet">${ic("i-pin")}</button><button class="icon-btn" title="Kopyala" aria-label="Kopyala">${ic("i-copy")}</button>`;
+  const [pin,cp]=t.children;pin.onclick=()=>{notes.unshift({title:q.slice(0,60),body:text,date:TODAY});store.set("notes",notes);renderSources();toast("Not kaydedildi.")};
+  cp.onclick=()=>navigator.clipboard.writeText(text.replace(/\*\*/g,"")).then(()=>toast("Kopyalandı.")).catch(()=>toast("Kopyalanamadı; metni seçip kopyalayın."));d.appendChild(t)}
+function localAnswer(q){
+  const s=SUGGEST.find(x=>x.q===q);if(s)return s.a;
+  const words=q.toLocaleLowerCase("tr").replace(/[^\p{L}\p{N}\s]/gu," ").split(/\s+/).filter(w=>w.length>3);
+  const hits=[];allSources().filter(x=>selected.has(x.id)).forEach(src=>src.text.forEach(p=>{const t=p.replace(/<[^>]+>/g,"");const low=t.toLocaleLowerCase("tr");const sc=words.reduce((a,w)=>a+(low.includes(w.slice(0,Math.max(4,w.length-2)))?1:0),0);if(sc)hits.push({sc,t,id:src.id})}));
+  hits.sort((a,b)=>b.sc-a.sc);
+  if(!hits.length)return "Bu soruyla eşleşen bir bölüm seçili kaynaklarda bulunamadı. Soruyu farklı kelimelerle deneyin ya da önerilen sorulardan birini seçin.";
+  return "Yapay zekâ yanıtı bu görünümde kullanılamıyor. Kaynaklarda sorunuzla en çok eşleşen bölümler:\n\n"+hits.slice(0,3).map(h=>"- "+h.t+" ["+h.id+"]").join("\n");
+}
+async function ask(q){
+  q=q.trim();if(!q)return;showPanel("chat");
+  addMsg("user",esc(q));const d=addMsg("ai",`<span class="thinking"><span class="dots3"><i></i><i></i><i></i></span>Kaynaklar okunuyor…</span>`);
+  const b=d.querySelector(".bubble");$("#sendBtn").disabled=true;
+  if(!sample){const a=localAnswer(q);b.innerHTML=md(a);aiTools(d,a,q);return}
+  turns.push({role:"user",content:q});chatCtl=new AbortController();
+  try{const {text}=await sample([{role:"user",content:RULES()},...turns.slice(-8)],{cache:false,signal:chatCtl.signal,onText:({text})=>{b.innerHTML=md(text);$("#chatScroll").scrollTop=$("#chatScroll").scrollHeight}});
+    turns.push({role:"assistant",content:text});b.innerHTML=md(text);aiTools(d,text,q);
+  }catch(e){turns.pop();
+    if(["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].includes(e.code)){sample=null;setAiState(false);const a=localAnswer(q);b.innerHTML=md(a);aiTools(d,a,q)}
+    else if(e.code==="rate_limited"){b.innerHTML="<p>Şu anda çok fazla istek var. Biraz sonra tekrar deneyin.</p>"}
+    else if(e.code==="cancelled"){b.innerHTML=e.text?md(e.text):"<p class='muted'>Durduruldu.</p>"}
+    else{b.innerHTML=(e.text?md(e.text):"")+"<p class='muted'>Yanıt tamamlanamadı. Soruyu yeniden gönderebilirsiniz.</p>"}}
+}
+function setAiState(on){$("#aiState").textContent=on?"Claude · kaynaklara dayalı":"Çevrimdışı mod · kaynak araması";$("#aiNote").textContent=on?"Yanıtlar seçili kaynaklara dayanır; mevzuatın güncel metniyle kontrol edin.":"Bu görünümde yapay zekâ kapalı: önerilen soruların hazır yanıtları ve kaynak araması gösterilir."}
+$("#composer").addEventListener("submit",e=>{e.preventDefault();const v=$("#q").value;$("#q").value="";autosize();ask(v)});
+$("#q").addEventListener("input",()=>{$("#sendBtn").disabled=!$("#q").value.trim();autosize()});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("#composer").requestSubmit()}});
+function autosize(){const t=$("#q");t.style.height="auto";t.style.height=Math.min(140,t.scrollHeight)+"px"}
+
+/* ================= KONUŞMA MOTORU ================= */
+const Speech={tts:null,ttsOff:false,kind:"timer",cb:null,timer:null,lines:[],idx:0,rate:1,state:"idle",
+  init(){this.kind=("speechSynthesis" in window)?"synth":"timer";
+    if(window.claude&&claude.use){claude.use("tts").then(t=>{if(t){this.tts=t;this.kind="tts";
+      t.onState(e=>{this.state=e.state;if(e.state==="idle"&&e.reason==="replaced")return;this.cb&&this.cb.state&&this.cb.state(e.state,e.reason)});
+      t.onLine(e=>{this.cb&&this.cb.line&&this.cb.line(e.id)});}}).catch(()=>{})}},
+  label(){return this.kind==="tts"?"Claude sesiyle":this.kind==="synth"?"Tarayıcı sesiyle":"Sessiz (altyazılı)"},
+  play(lines,cb){this.stop(true);this.cb=cb;this.lines=lines;this.idx=0;
+    if(this.kind==="tts"&&!this.ttsOff){
+      this.tts.speak(lines.map(l=>({text:l.text,voice:l.voice||"buttery",id:l.id,language:"tr"})),{rate:this.rate}).then(()=>{}).catch(e=>{
+        if(e.code==="not_granted"||e.code==="unavailable"){this.ttsOff=true;this.kind="timer";cb.state&&cb.state("idle","not_granted");cb.note&&cb.note("Sesli okuma kapalı; altyazılı sessiz oynatma kullanılıyor.")}
+        else if(e.code==="no_gesture"){cb.note&&cb.note("Başlatmak için oynat düğmesine tekrar basın.")}
+        else if(e.code==="rate_limited"){cb.note&&cb.note("Ses hizmeti şu an yoğun. Biraz sonra tekrar deneyin.")}
+        else if(e.code!=="stopped"){cb.note&&cb.note("Ses oynatılamadı. Altyazılı oynatmayı deneyin.")}});
+      return}
+    if(this.kind==="synth"){const v=speechSynthesis.getVoices().filter(x=>/^tr/i.test(x.lang));
+      lines.forEach((l,i)=>{const u=new SpeechSynthesisUtterance(l.text);u.lang="tr-TR";if(v.length)u.voice=v[l.voice==="rounded"&&v[1]?1:0];u.pitch=l.voice==="rounded"?.85:1.1;u.rate=this.rate;
+        u.onstart=()=>{this.state="speaking";cb.state&&cb.state("speaking");cb.line&&cb.line(l.id)};
+        if(i===lines.length-1)u.onend=()=>{this.state="idle";cb.state&&cb.state("idle","completed")};speechSynthesis.speak(u)});return}
+    this.state="speaking";cb.state&&cb.state("speaking");this._tick()},
+  _tick(){const l=this.lines[this.idx];if(!l){this.state="idle";this.cb&&this.cb.state&&this.cb.state("idle","completed");return}
+    this.cb.line&&this.cb.line(l.id);this.timer=setTimeout(()=>{this.idx++;this._tick()},Math.max(2600,l.text.length*62/this.rate))},
+  pause(){if(this.kind==="tts"&&!this.ttsOff)return this.tts.pause().catch(()=>{});
+    if(this.kind==="synth"){speechSynthesis.pause();this.state="paused";this.cb&&this.cb.state&&this.cb.state("paused");return}
+    clearTimeout(this.timer);this.state="paused";this.cb&&this.cb.state&&this.cb.state("paused")},
+  resume(){if(this.kind==="tts"&&!this.ttsOff)return this.tts.resume().catch(()=>{});
+    if(this.kind==="synth"){speechSynthesis.resume();this.state="speaking";this.cb&&this.cb.state&&this.cb.state("speaking");return}
+    this.state="speaking";this.cb&&this.cb.state&&this.cb.state("speaking");this._tick()},
+  stop(silent){clearTimeout(this.timer);if(this.tts&&this.state!=="idle")this.tts.stop().catch(()=>{});if("speechSynthesis" in window)speechSynthesis.cancel();
+    const cb=this.cb;this.cb=null;this.state="idle";if(!silent&&cb&&cb.state)cb.state("idle","stopped")},
+  setRate(r){this.rate=r;if(this.tts)this.tts.setRate?.(r).catch(()=>{})}
+};
+
+/* ================= GÖRÜNTÜLEYİCİ ================= */
+let onCloseViewer=null,lastFocus=null;
+function openViewer({title,icon,c,meta,html,actions=""}){
+  lastFocus=document.activeElement;$("#vTitle").innerHTML=esc(title)+(meta?`<small>${esc(meta)}</small>`:"");$("#vIcon").innerHTML=`<use href="#${icon}"/>`;$("#vHead").style.setProperty("--c",`var(${c})`);
+  $("#vActions").innerHTML=actions;$("#vBody").style.padding="";$("#vBody").innerHTML=html;$("#vBody").scrollTop=0;$("#viewer").hidden=false;$("#vClose").focus()}
+function closeViewer(){Speech.stop(true);if(onCloseViewer){onCloseViewer();onCloseViewer=null}$("#viewer").hidden=true;lastFocus&&lastFocus.focus&&lastFocus.focus()}
+$("#vClose").onclick=closeViewer;
+$("#viewer").addEventListener("click",e=>{if(e.target.id==="viewer")closeViewer()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!$("#modal").hidden){e.preventDefault();hideModal()}else if(!$("#viewer").hidden){e.preventDefault();closeViewer()}}});
+
+/* ================= SAHNE GÖRSELLERİ ================= */
+function visual(k,s){switch(k){
+ case "defs":return `<div class="v-two fade-in"><div class="v-card"><span class="tag">6331 · MD. 3</span><p><b>İşyerinde veya işin yürütümü nedeniyle</b> meydana gelen, <b>ölüme</b> ya da ruhen veya bedenen <b>engelliliğe</b> yol açan olay.</p><p class="muted" style="font-size:.85em">Amaç: önleme ve işveren yükümlülükleri</p></div><div class="v-card"><span class="tag">5510 · MD. 13</span><p>Sigortalıyı hemen veya sonradan engelli hâle getiren ve <b>beş hâlden birinde</b> meydana gelen olay.</p><p class="muted" style="font-size:.85em">Amaç: sigorta hakları · prim şartı yok</p></div></div>`;
+ case "five":return `<div class="v-five fade-in">${[["a","İşyerinde bulunma"],["b","İşveren adına yürütülen iş"],["c","Görevle işyeri dışında"],["d","Emziren annenin süt izni"],["e","İşverenin sağladığı taşıt"]].map(([l,t])=>`<div><b>${l}</b><span>${t}</span></div>`).join("")}</div>`;
+ case "tri":return `<div class="v-tri fade-in"><div style="--c:var(--signal)"><h5>İş kazası</h5><p>Ani olay. Zararla sonuçlanır.<br><span class="muted">İskeleden düşüp kol kırılması</span></p></div><div style="--c:var(--hazard)"><h5>Ramak kala</h5><p>Zarar potansiyeli var, zarar yok.<br><span class="muted">Düşen kalıbın kimseye çarpmaması</span></p></div><div style="--c:var(--t-map)"><h5>Meslek hastalığı</h5><p>Tekrarlanan maruziyetle, zamanla.<br><span class="muted">Gürültüye bağlı işitme kaybı</span></p></div></div>`;
+ case "bar":return `<div class="v-bar fade-in"><div class="track grow"><div style="width:88%;background:var(--signal)">%88</div><div style="width:10%;background:#e0702a">%10</div><div style="width:2%;background:var(--muted)"></div></div><div class="v-legend"><span><i style="background:var(--signal)"></i>Güvensiz davranış</span><span><i style="background:#e0702a"></i>Güvensiz durum</span><span><i style="background:var(--muted)"></i>%2 önlenemez</span></div><p style="margin:0;font-size:1.1em"><b>%98</b> önlenebilir. <span class="muted">Eleştiri: davranışın arkasındaki sistemi gizler.</span></p></div>`;
+ case "roots":return `<div class="v-cols fade-in"><div style="--c:var(--signal)"><h5>Güvensiz davranış</h5><ul><li>KKD kullanmamak</li><li>Koruyucuyu devre dışı bırakmak</li><li>Acele, yorgunluk</li></ul></div><div style="--c:#e0702a"><h5>Güvensiz durum</h5><ul><li>Korumasız makine</li><li>Kaygan zemin</li><li>Yetersiz aydınlatma</li></ul></div><div style="--c:var(--accent)"><h5>Kök neden</h5><ul><li>Eğitim eksikliği</li><li>LOTO prosedürü yok</li><li>Denetimsizlik, üretim baskısı</li></ul></div></div>`;
+ case "domino":{const L=["Sosyal çevre","Kişisel kusur","Güvensiz davranış","Kaza","Yaralanma"];
+   return `<svg class="dia ${s&&s.play?"play":""}" viewBox="0 0 640 260" role="img" aria-label="Beş domino taşı; üçüncü taş çekilmiş">${L.map((t,i)=>{const x=40+i*120;const gone=i===2;return `<rect class="dom ${gone?"gone":(i<2?"fall":"")} ${gone?"":(i===2?"":"f-ink")}" x="${x}" y="40" width="34" height="140" rx="4" style="animation-delay:${i*.35}s;${gone?"":(i>2?"fill:var(--muted)":"")}"/><text x="${x+17}" y="210" text-anchor="middle" font-size="13">${i+1}</text><text x="${x+17}" y="232" text-anchor="middle" font-size="12" class="mut">${t}</text>`}).join("")}<text x="297" y="28" text-anchor="middle" font-size="13" class="mut">3. taş çekilir → zincir kırılır</text><rect x="20" y="180" width="600" height="4" class="f-s3"/></svg>`}
+ case "cheese":{const lab=["Yönetim kararları","Prosedür ve denetim","Eğitim","Ekipman ve KKD"];
+   return `<svg class="dia" viewBox="0 0 660 270" role="img" aria-label="Dört peynir dilimi ve hizalanan deliklerden geçen ok">${lab.map((t,i)=>{const x=90+i*130;return `<g><path d="M${x} 50 l40 -20 v190 l-40 20 z" class="ch"/><circle cx="${x+20}" cy="${i%2?95:170}" r="9" class="f-surf"/><circle cx="${x+20}" cy="132" r="12" class="f-surf"/><circle cx="${x+22}" cy="${i%2?185:80}" r="7" class="f-surf"/><text x="${x+20}" y="262" text-anchor="middle" font-size="12" class="mut">${t}</text></g>`}).join("")}<path d="M20 132 H610" class="arrow"/><path d="M610 120 l26 12 -26 12z" class="f-sig-ar"/><text x="30" y="118" font-size="13">Tehlike</text><text x="600" y="168" font-size="15" font-weight="700" style="fill:var(--signal)">KAZA</text></svg>`}
+ case "pyr":{const rows=[["1","Ciddi / ölümlü kaza","f-sig"],["10","Hafif yaralanma","f-or"],["30","Maddi hasarlı olay","f-haz"],["600","Ramak kala","f-s3"]];
+   return `<svg class="dia" viewBox="0 0 600 260" role="img" aria-label="Bird piramidi: 1, 10, 30, 600">${rows.map(([n,t,c],i)=>{const y=20+i*58,w1=60+i*110,w2=60+(i+1)*110,cx=200;return `<polygon points="${cx-w1/2},${y} ${cx+w1/2},${y} ${cx+w2/2},${y+54} ${cx-w2/2},${y+54}" class="${c}"/><text x="${cx}" y="${y+34}" text-anchor="middle" font-size="18" font-weight="700" style="fill:${i===3?"var(--ink)":(i===2?"var(--hazard-ink)":"#fff")}">${n}</text><text x="${cx+w2/2+18}" y="${y+34}" font-size="15">${t}</text>`}).join("")}</svg>`}
+ case "tl":return `<div class="v-tl fade-in"><div style="--c:var(--signal)"><b>0</b><h5>Kaza</h5><p>İlk yardım, olay yerinin korunması</p></div><div style="--c:#e0702a"><b>!</b><h5>Derhal</h5><p>İşyeri dışındaysa kolluk kuvvetleri (5510 md. 13)</p></div><div style="--c:var(--accent)"><b>3</b><h5>3 iş günü</h5><p>İşveren → SGK (6331 md. 14)</p></div><div style="--c:var(--t-map)"><b>10</b><h5>10 gün</h5><p>Sağlık hizmet sunucusu → SGK</p></div></div>`;
+ case "form":return `<div class="v-form fade-in"><div><b>İKSH · Sıklık hızı</b><code>kaza × 1.000.000 / çalışma saati</code><span class="muted">4 × 10⁶ / 500.000 =</span><div class="big">8</div></div><div><b>İKAH · Ağırlık hızı</b><code>kayıp gün × 1.000.000 / çalışma saati</code><span class="muted">60 × 10⁶ / 500.000 =</span><div class="big">120</div></div></div>`;
+ case "list":return `<ul class="v-list fade-in">${(s.items||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`;
+ case "end":return `<ul class="v-list fade-in"><li>İş kazası işle bağlantılı, <b>ani</b> bir olaydır.</li><li>Görünen nedenler insanda ve ortamda, <b>kök nedenler sistemdedir</b>.</li><li>Zincir, tabandaki <b>ramak kala</b> olaylar yakalanarak kırılır.</li><li>Bildirim: kolluk derhal · SGK <b>3 iş günü</b> · sağlık kuruluşu 10 gün.</li></ul>`;
+ default:return ""}}
+function sceneHTML(s,opts={}){
+  if(s.k==="cover")return `<div class="scene cover-s"><span class="kick">${esc(s.kick)}</span><h4 class="fade-in">${esc(s.title)}</h4><p style="font-size:1.1em;opacity:.8;margin:0">Tanım · Nedenler · Teoriler · Bildirim</p></div>`;
+  return `<div class="scene"><span class="kick">${esc(s.kick||"")}</span><h4>${esc(s.title)}</h4><div class="body">${visual(s.k,{...s,play:opts.play})}</div></div>`}
+function fitStage(el){const ro=new ResizeObserver(()=>{el.style.setProperty("--fs",(el.clientWidth/52)+"px")});ro.observe(el);return ro}
+
+/* ================= STÜDYO: SESLİ ÖZET ================= */
+function openAudio(){markDone("audio");
+  const it=ITEMS.find(i=>i.id==="audio");
+  openViewer({title:it.title,icon:"i-audio",c:"--t-audio",meta:it.meta,html:`<div class="player"><div class="cover" id="aCover"><small>Sesli özet · Derinlemesine · Deniz ve Can</small><h2>${esc(it.title)}</h2><div class="wave" aria-hidden="true">${Array.from({length:40},(_,i)=>`<i style="animation-delay:${(i%10)*.08}s"></i>`).join("")}</div></div>
+   <div class="ctl"><button class="big-play" id="aPlay" aria-label="Oynat">${ic("i-play")}</button><button class="icon-btn" id="aPrev" aria-label="Önceki bölüm">${ic("i-left")}</button><button class="icon-btn" id="aNext" aria-label="Sonraki bölüm">${ic("i-right")}</button>
+   <div class="prog"><div class="bar"><i id="aBar"></i></div><span id="aPos">0 / ${AUDIO.length} konuşma</span></div>
+   <label class="small muted">Hız <select id="aRate"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option></select></label></div>
+   <div class="status" id="aStatus">${Speech.label()} oynatılır. Konuşmaya tıklayarak oradan başlatabilirsiniz.</div>
+   <div class="transcript" id="aTr">${AUDIO.map(([w,t],i)=>`<button class="tline" data-l="${i}"><span class="who ${w}">${w==="A"?"Deniz":"Can"}</span><span>${esc(t)}</span></button>`).join("")}</div></div>`});
+  let cur=-1,state="idle";
+  const setUI=st=>{state=st;const playing=st==="speaking"||st==="starting";$("#aCover").classList.toggle("playing",playing);$("#aPlay").innerHTML=playing?ic("i-pause"):ic("i-play");$("#aPlay").setAttribute("aria-label",playing?"Duraklat":"Oynat")};
+  const mark=i=>{cur=i;document.querySelectorAll("#aTr .tline").forEach((b,k)=>b.classList.toggle("now",k===i));$("#aBar").style.width=((i+1)/AUDIO.length*100)+"%";$("#aPos").textContent=(i+1)+" / "+AUDIO.length+" konuşma";const el=document.querySelector(`#aTr [data-l="${i}"]`);el&&el.scrollIntoView({block:"nearest",behavior:"smooth"})};
+  const from=i=>{mark(i);Speech.play(AUDIO.slice(i).map(([w,t],k)=>({text:t,voice:w==="A"?"airy":"rounded",id:"L"+(i+k)})),{line:id=>mark(+String(id).slice(1)),state:(s,r)=>{setUI(s);if(s==="idle"&&r==="completed")$("#aStatus").textContent="Bitti. Baştan dinlemek için ilk konuşmaya tıklayın."},note:t=>$("#aStatus").textContent=t})};
+  $("#aPlay").onclick=()=>{if(state==="speaking"||state==="starting")Speech.pause();else if(state==="paused")Speech.resume();else from(Math.max(0,cur))};
+  $("#aPrev").onclick=()=>from(Math.max(0,cur-1));$("#aNext").onclick=()=>from(Math.min(AUDIO.length-1,cur+1));
+  $("#aTr").onclick=e=>{const b=e.target.closest(".tline");if(b)from(+b.dataset.l)};
+  $("#aRate").onchange=e=>Speech.setRate(+e.target.value);Speech.setRate(1);
+}
+
+/* ================= STÜDYO: VİDEO ÖZET ================= */
+function openVideo(){markDone("video");
+  const it=ITEMS.find(i=>i.id==="video");
+  openViewer({title:it.title,icon:"i-video",c:"--t-video",meta:it.meta,html:`<div class="player" style="max-width:980px"><div class="stage" id="vStage"></div>
+   <div class="ctl"><button class="big-play" id="vPlay" aria-label="Oynat">${ic("i-play")}</button><button class="icon-btn" id="vPrev" aria-label="Önceki sahne">${ic("i-left")}</button><button class="icon-btn" id="vNext" aria-label="Sonraki sahne">${ic("i-right")}</button>
+   <div class="prog"><div class="bar"><i id="vBar" style="background:var(--t-video)"></i></div><span id="vPos">1 / ${SCENES.length}</span></div>
+   <label class="small muted"><input type="checkbox" id="vCap" checked> Altyazı</label><button class="icon-btn" id="vFull" aria-label="Tam ekran">${ic("i-expand")}</button></div>
+   <div class="status" id="vStatus">${Speech.label()} anlatılır.</div><div class="chapters" id="vCh">${SCENES.map((s,i)=>`<button data-s="${i}">${i+1}. ${esc(s.title)}</button>`).join("")}</div></div>`});
+  const st=$("#vStage"),ro=fitStage(st);let cur=0,state="idle",cap=true;
+  const show=(i,play)=>{cur=i;st.innerHTML=sceneHTML(SCENES[i],{play})+(cap?`<div class="caption">${esc(SCENES[i].n)}</div>`:"");$("#vBar").style.width=((i+1)/SCENES.length*100)+"%";$("#vPos").textContent=(i+1)+" / "+SCENES.length;document.querySelectorAll("#vCh button").forEach((b,k)=>b.classList.toggle("now",k===i))};
+  const setUI=s=>{state=s;const p=s==="speaking"||s==="starting";$("#vPlay").innerHTML=p?ic("i-pause"):ic("i-play");$("#vPlay").setAttribute("aria-label",p?"Duraklat":"Oynat")};
+  const from=i=>{show(i,true);Speech.play(SCENES.slice(i).map((s,k)=>({text:s.n,voice:"buttery",id:"S"+(i+k)})),{line:id=>show(+String(id).slice(1),true),state:(s,r)=>{setUI(s);if(s==="idle"&&r==="completed")$("#vStatus").textContent="Video bitti."},note:t=>$("#vStatus").textContent=t})};
+  show(0,false);
+  $("#vPlay").onclick=()=>{if(state==="speaking"||state==="starting")Speech.pause();else if(state==="paused")Speech.resume();else from(cur)};
+  $("#vPrev").onclick=()=>from(Math.max(0,cur-1));$("#vNext").onclick=()=>from(Math.min(SCENES.length-1,cur+1));
+  $("#vCh").onclick=e=>{const b=e.target.closest("button");if(b)from(+b.dataset.s)};
+  $("#vCap").onchange=e=>{cap=e.target.checked;show(cur,false)};
+  $("#vFull").onclick=()=>{const p=st.requestFullscreen?.();p&&p.catch(()=>toast("Tam ekran bu görünümde kullanılamıyor."))};
+  onCloseViewer=()=>ro.disconnect();
+}
+
+/* ================= STÜDYO: SUNUM ================= */
+function openSlides(){markDone("slides");
+  const it=ITEMS.find(i=>i.id==="slides");
+  openViewer({title:it.title,icon:"i-slide",c:"--t-slide",meta:it.meta,html:`<div class="player" style="max-width:1000px"><div class="stage" id="sStage"></div><div class="ctl"><button class="btn" id="sPrev">${ic("i-left")}Önceki</button><button class="btn primary" id="sNext">Sonraki${ic("i-right")}</button><span class="counter" id="sPos"></span><span style="flex:1"></span><button class="btn" id="sFull">${ic("i-expand")}Sun</button></div><div class="thumbs" id="sTh">${SLIDES.map((s,i)=>`<button data-s="${i}"><b>${i+1}</b> ${esc(s.title)}</button>`).join("")}</div></div>`});
+  const st=$("#sStage"),ro=fitStage(st);let cur=0;
+  const show=i=>{cur=i;st.innerHTML=sceneHTML(SLIDES[i],{play:true});$("#sPos").textContent=(i+1)+" / "+SLIDES.length;document.querySelectorAll("#sTh button").forEach((b,k)=>{b.classList.toggle("now",k===i);if(k===i)b.scrollIntoView({block:"nearest",inline:"nearest"})})};
+  show(0);$("#sPrev").onclick=()=>show(Math.max(0,cur-1));$("#sNext").onclick=()=>show(Math.min(SLIDES.length-1,cur+1));
+  $("#sTh").onclick=e=>{const b=e.target.closest("button");if(b)show(+b.dataset.s)};
+  $("#sFull").onclick=()=>{const p=st.requestFullscreen?.();p&&p.catch(()=>toast("Tam ekran bu görünümde kullanılamıyor."))};
+  const key=e=>{if(e.target.closest("input,textarea,select"))return;if(e.key==="ArrowRight"||e.key===" "){e.preventDefault();show(Math.min(SLIDES.length-1,cur+1))}if(e.key==="ArrowLeft")show(Math.max(0,cur-1))};
+  document.addEventListener("keydown",key);onCloseViewer=()=>{ro.disconnect();document.removeEventListener("keydown",key)};
+}
+
+/* ================= STÜDYO: ZİHİN HARİTASI ================= */
+function openMap(){markDone("map");
+  const it=ITEMS.find(i=>i.id==="map");
+  openViewer({title:it.title,icon:"i-map",c:"--t-map",meta:it.meta,actions:`<button class="btn" id="mmAll">Tümünü aç</button><button class="btn" id="mmNone">Daralt</button>`,html:`<div class="mm-wrap" id="mmWrap" style="height:calc(100% - 4px)"><svg id="mmSvg"><g id="mmG"></g></svg><div class="mm-tools"><button id="mmIn" aria-label="Yakınlaştır">+</button><button id="mmOut" aria-label="Uzaklaştır">−</button><button id="mmFit" aria-label="Ortala">⌖</button></div><div class="mm-hint">Düğümü açmak için tıklayın · uç düğüm sohbette sorulur · sürükleyerek gezinin</div></div>`});
+  $("#vBody").style.padding="12px";
+  const colors=["--t-audio","--t-slide","--t-video","--t-report","--t-cards","--t-quiz","--t-info"];
+  const tree=JSON.parse(JSON.stringify(MAP));let uid=0;
+  (function prep(n,d,col){n.id=uid++;n.d=d;n.col=col;n.open=d<1;(n.c||[]).forEach((c,i)=>prep(c,d+1,d===0?colors[i%colors.length]:col))})(tree,0,"--t-map");
+  const cv=document.createElement("canvas").getContext("2d");cv.font="500 13px 'Source Sans 3', sans-serif";
+  const W=n=>Math.min(260,Math.ceil(cv.measureText(n.t).width)+28);
+  let view={x:30,y:0,k:1};
+  function layout(){const rowH=40;let y=0;const colX=[0];
+    const maxW=[];(function mw(n){maxW[n.d]=Math.max(maxW[n.d]||0,W(n));if(n.open)(n.c||[]).forEach(mw)})(tree);
+    for(let d=1;d<maxW.length;d++)colX[d]=colX[d-1]+maxW[d-1]+70;
+    (function pos(n){n.x=colX[n.d];n.w=W(n);if(n.open&&n.c&&n.c.length){n.c.forEach(pos);n.y=(n.c[0].y+n.c[n.c.length-1].y)/2}else{n.y=y;y+=rowH}})(tree);return y}
+  function draw(){const h=layout();let links="",nodes="";
+    (function walk(n){if(n.open&&n.c)n.c.forEach(c=>{const x1=n.x+n.w+(n.c?16:0),y1=n.y+15,x2=c.x,y2=c.y+15,mx=(x1+x2)/2;links+=`<path class="mm-link" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" style="stroke:var(${c.col})"/>`;walk(c)});
+      const root=n.d===0;nodes+=`<g class="mm-node" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc(n.t)}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="30" rx="10" style="fill:${root?"var(--ink)":"var(--surface)"};stroke:var(${n.col})"/><text x="${n.x+14}" y="${n.y+20}" style="${root?"fill:var(--surface);font-weight:700":""}">${esc(n.t.length>34?n.t.slice(0,33)+"…":n.t)}</text></g>`;
+      if(n.c)nodes+=`<g class="mm-tg mm-node" data-id="${n.id}"><circle cx="${n.x+n.w+16}" cy="${n.y+15}" r="10" style="stroke:var(${n.col})"/><text x="${n.x+n.w+16}" y="${n.y+19}" text-anchor="middle" style="fill:var(${n.col})">${n.open?"‹":"›"}</text></g>`})(tree);
+    $("#mmG").innerHTML=links+nodes;apply();return h}
+  function apply(){$("#mmG").setAttribute("transform",`translate(${view.x},${view.y}) scale(${view.k})`)}
+  function fit(){const wrap=$("#mmWrap");if(!wrap)return;const h=layout();view.k=Math.min(1.1,Math.max(.75,(wrap.clientHeight-40)/Math.max(h,1)));view.x=24;view.y=(wrap.clientHeight-h*view.k)/2;apply()}
+  const find=id=>{let r=null;(function f(n){if(n.id==id)r=n;(n.c||[]).forEach(f)})(tree);return r};
+  let drag=null,moved=false;
+  $("#mmSvg").addEventListener("pointerdown",e=>{drag={x:e.clientX,y:e.clientY,vx:view.x,vy:view.y};moved=false;$("#mmSvg").setPointerCapture(e.pointerId)});
+  $("#mmSvg").addEventListener("pointermove",e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;view.x=drag.vx+dx;view.y=drag.vy+dy;apply()});
+  $("#mmSvg").addEventListener("pointerup",e=>{const was=drag;drag=null;if(moved||!was)return;const g=document.elementFromPoint(e.clientX,e.clientY)?.closest(".mm-node");if(!g)return;act(find(g.dataset.id))});
+  $("#mmSvg").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.closest(".mm-node")){e.preventDefault();act(find(e.target.closest(".mm-node").dataset.id))}});
+  $("#mmSvg").addEventListener("wheel",e=>{e.preventDefault();const k=Math.min(2,Math.max(.35,view.k*(e.deltaY<0?1.1:.9)));view.k=k;apply()},{passive:false});
+  function act(n){if(!n)return;if(n.c){n.open=!n.open;if(!n.open)(function cl(x){(x.c||[]).forEach(c=>{c.open=false;cl(c)})})(n);draw()}else{closeViewer();ask(`"${n.t}" konusunu kaynaklara göre açıkla.`)}}
+  $("#mmIn").onclick=()=>{view.k=Math.min(2,view.k*1.2);apply()};$("#mmOut").onclick=()=>{view.k=Math.max(.35,view.k/1.2);apply()};$("#mmFit").onclick=fit;
+  $("#mmAll").onclick=()=>{(function o(n){n.open=true;(n.c||[]).forEach(o)})(tree);draw();fit()};
+  $("#mmNone").onclick=()=>{(function o(n){n.open=n.d<1;(n.c||[]).forEach(o)})(tree);draw();fit()};
+  draw();requestAnimationFrame(fit);
+}
+
+/* ================= STÜDYO: BİLGİ KARTLARI ================= */
+function openCards(){markDone("cards");
+  const it=ITEMS.find(i=>i.id==="cards");let order=CARDS.map((_,i)=>i),cur=0;
+  openViewer({title:it.title,icon:"i-cards",c:"--t-cards",meta:it.meta,html:`<div class="fc-wrap"><button class="fc" id="fc" aria-label="Kartı çevir"></button><div class="row"><button class="icon-btn" id="fcPrev" aria-label="Önceki kart">${ic("i-left")}</button><span class="counter" id="fcPos"></span><button class="icon-btn" id="fcNext" aria-label="Sonraki kart">${ic("i-right")}</button></div><div class="row"><button class="btn" id="fcShuf">${ic("i-shuffle")}Karıştır</button><button class="btn" id="fcExp">${ic("i-chat")}Sohbette açıkla</button></div><p class="small muted" style="margin:0">Boşluk tuşu kartı çevirir, ok tuşları geçiş yapar.</p></div>`});
+  const show=()=>{const [f,b]=CARDS[order[cur]];$("#fc").classList.remove("flip");$("#fc").innerHTML=`<div class="fc-in"><div class="fc-face fc-front"><small>SORU</small><strong>${esc(f)}</strong><small>çevirmek için tıklayın</small></div><div class="fc-face fc-back"><small>YANIT</small><div>${esc(b)}</div></div></div>`;$("#fcPos").textContent=(cur+1)+" / "+CARDS.length};
+  show();$("#fc").onclick=()=>$("#fc").classList.toggle("flip");
+  $("#fcPrev").onclick=()=>{cur=(cur-1+CARDS.length)%CARDS.length;show()};$("#fcNext").onclick=()=>{cur=(cur+1)%CARDS.length;show()};
+  $("#fcShuf").onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}cur=0;show();toast("Kartlar karıştırıldı.")};
+  $("#fcExp").onclick=()=>{const t=CARDS[order[cur]][0];closeViewer();ask(`"${t}" kavramını kaynaklara göre bir örnekle açıkla.`)};
+  const key=e=>{if(e.key===" "&&e.target.tagName!=="BUTTON"){e.preventDefault();$("#fc").classList.toggle("flip")}if(e.key==="ArrowRight")$("#fcNext").click();if(e.key==="ArrowLeft")$("#fcPrev").click()};
+  document.addEventListener("keydown",key);onCloseViewer=()=>document.removeEventListener("keydown",key);
+}
+
+/* ================= STÜDYO: TEST ================= */
+function openQuiz(){
+  const it=ITEMS.find(i=>i.id==="quiz");let cur=0,ans={};
+  openViewer({title:it.title,icon:"i-quiz",c:"--t-quiz",meta:it.meta,html:`<div class="qz" id="qz"></div>`});
+  const render=()=>{
+    if(cur>=QUIZ.length){const c=QUIZ.filter((q,i)=>ans[i]===q.a).length;if(c>(prog.bestQuiz||0)){prog.bestQuiz=c;store.set("prog",prog);}markDone("quiz");if(typeof StudentTracker!=="undefined"){StudentTracker.syncMetrics();StudentTracker.sendToCloud(StudentTracker.getActive(),true);}
+      $("#qz").innerHTML=`<div class="result"><span class="muted">Sonuç</span><div class="score">${c} / ${QUIZ.length}</div><p style="margin:0">${c>=13?"Çok iyi. Konuya hâkimsiniz.":c>=9?"İyi. Yanlışlarınızı gözden geçirin.":"Çalışma rehberini ve bilgi kartlarını tekrar edin."}</p><div class="row"><button class="btn primary" id="qzAgain">${ic("i-restart")}Yeniden başla</button><button class="btn" id="qzWrong">Yanlışları sohbette sor</button></div><div class="rev">${QUIZ.map((q,i)=>`<div class="${ans[i]===q.a?"r":"w"}"><b>${i+1}.</b> ${esc(q.q)}<br><span class="muted">Doğru yanıt: ${"ABCD"[q.a]}) ${esc(q.o[q.a])}</span></div>`).join("")}</div></div>`;
+      $("#qzAgain").onclick=()=>{cur=0;ans={};render()};
+      $("#qzWrong").onclick=()=>{const w=QUIZ.filter((q,i)=>ans[i]!==q.a).map(q=>q.q);if(!w.length){toast("Yanlışınız yok.");return}closeViewer();ask("Şu test sorularında zorlandım, kaynaklara göre kısaca açıkla: "+w.slice(0,4).join(" | "))};return}
+    const q=QUIZ[cur],done=cur in ans;
+    $("#qz").innerHTML=`<div class="qz-top"><span class="counter">Soru ${cur+1} / ${QUIZ.length}</span><span class="counter">${Object.keys(ans).filter(i=>ans[i]===QUIZ[i].a).length} doğru</span></div><div class="bar"><i style="width:${cur/QUIZ.length*100}%"></i></div><h3>${esc(q.q)}</h3><div style="display:grid;gap:8px">${q.o.map((o,j)=>{let cls="";if(done){if(j===q.a)cls="ok";else if(j===ans[cur])cls="bad"}return `<button class="opt ${cls}" data-o="${j}" ${done?"disabled":""}><b>${"ABCD"[j]}</b><span>${esc(o)}</span>${done&&(j===q.a||j===ans[cur])?`<span class="why">${j===q.a?"Doğru. "+esc(q.w):"Bu seçenek doğru değil."}</span>`:""}</button>`}).join("")}</div><div id="qzHint" class="hint" hidden>${ic("i-bulb")} ${esc(q.h)}</div><div class="row" style="justify-content:space-between"><button class="btn" id="qzH" ${done?"disabled":""}>${ic("i-bulb")}İpucu</button><div class="row"><button class="btn" id="qzP" ${cur===0?"disabled":""}>Önceki</button><button class="btn primary" id="qzN" ${done?"":"disabled"}>${cur===QUIZ.length-1?"Sonucu gör":"Sonraki"}</button></div></div>`;
+    $("#qz").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ans[cur]=+b.dataset.o;render()});
+    $("#qzH").onclick=()=>{$("#qzHint").hidden=false};$("#qzP").onclick=()=>{cur--;render()};$("#qzN").onclick=()=>{cur++;render()}};
+  render();
+}
+
+/* ================= STÜDYO: RAPORLAR ================= */
+function openGuide(){markDone("guide");const it=ITEMS.find(i=>i.id==="guide");
+  openViewer({title:it.title,icon:"i-report",c:"--t-report",meta:it.meta,html:`<div class="doc"><h2>Çalışma Rehberi: İş Kazaları</h2><p class="muted">ISG 2001 · 4. hafta · Tanım ve nedenler</p>
+  <h3>Öğrenme çıktıları</h3><ol><li>İş kazasını 6331 ve 5510'a göre tanımlar ve farkı açıklar.</li><li>5510 md. 13'teki beş hâli örnek olaylara uygular.</li><li>Kaza, ramak kala, meslek hastalığı, tehlike ve risk kavramlarını ayırır.</li><li>Bir kazanın doğrudan ve kök nedenlerini belirler.</li><li>Heinrich, Bird ve Reason modellerini karşılaştırır; İKSH ve İKAH hesaplar.</li></ol>
+  <h3>Kısa cevaplı test</h3><p class="muted">Her soruyu 2–3 cümleyle yanıtlayın.</p><ol>${SG_SHORT.map(([q])=>`<li>${esc(q)}</li>`).join("")}</ol>
+  <h3>Cevap anahtarı</h3><ol>${SG_SHORT.map(([,a])=>`<li>${esc(a)}</li>`).join("")}</ol>
+  <h3>Örnek olaylar</h3><div class="tbl"><table><thead><tr><th>Olay</th><th>İş kazası mı?</th><th>Dayanak</th></tr></thead><tbody>
+  <tr><td>Yemekhanede öğle arasında kayıp düşme</td><td>Evet</td><td>5510 md. 13-a</td></tr><tr><td>Müşteri ziyaretine giderken trafik kazası</td><td>Evet</td><td>md. 13-b</td></tr><tr><td>Şirket servisinin kaza yapması</td><td>Evet</td><td>md. 13-e</td></tr><tr><td>Kendi aracıyla hafta sonu tatil yolculuğu</td><td>Hayır</td><td>Hiçbir bende girmez</td></tr><tr><td>Görevle gönderildiği şehirde otelde düşme</td><td>Evet</td><td>md. 13-c</td></tr></tbody></table></div>
+  <h3>Kompozisyon soruları</h3><ol>${SG_ESSAY.map(q=>`<li>${esc(q)}</li>`).join("")}</ol>
+  <h3>Terimler sözlüğü</h3><div class="tbl"><table><thead><tr><th>Terim</th><th>Tanım</th></tr></thead><tbody>${CARDS.map(([t,d])=>`<tr><td><b>${esc(t)}</b></td><td>${esc(d)}</td></tr>`).join("")}</tbody></table></div></div>`})}
+function openBrief(){markDone("brief");const it=ITEMS.find(i=>i.id==="brief");
+  openViewer({title:it.title,icon:"i-report",c:"--t-report",meta:it.meta,html:`<div class="doc"><h2>Brifing Belgesi</h2><p class="muted">Kaza zinciri ve sorumluluk · 4. hafta kaynaklarının sentezi</p>${BRIEF.map(([h,p,q])=>`<h3>${esc(h)}</h3><p>${esc(p)}</p>${q?`<blockquote>${esc(q)}</blockquote>`:""}`).join("")}</div>`})}
+let customReports=store.get("reports",[]);
+function reportMenu(){
+  showModal(`<h3>Rapor oluştur</h3><div class="rtypes"><button data-r="guide"><b>Çalışma rehberi</b><small>Kısa cevaplı test, kompozisyon soruları, sözlük</small></button><button data-r="brief"><b>Brifing belgesi</b><small>Ana temalar ve kaynaklardan alıntılar</small></button><button data-r="gen:Vaka analizi"><b>Vaka analizi</b><small>Pres kazasını Reason modeliyle inceler</small></button><button data-r="gen:Sınav öncesi özet"><b>Sınav öncesi özet</b><small>Tek sayfalık tekrar notu</small></button></div><label class="small muted" for="rCustom">Ya da kendi raporunuzu tarif edin</label><textarea id="rCustom" rows="3" placeholder="Örn. İşverenler için bir sayfalık bildirim rehberi"></textarea><div class="row" style="justify-content:flex-end"><button class="btn" data-mclose>Vazgeç</button><button class="btn primary" id="rGo">Oluştur</button></div><p class="small muted" style="margin:0" id="rNote"></p>`,()=>{
+    $("#mCard").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const r=b.dataset.r;if(r==="guide"){hideModal();openGuide()}else if(r==="brief"){hideModal();openBrief()}else genReport(r.slice(4))});
+    $("#rGo").onclick=()=>{const v=$("#rCustom").value.trim();if(!v){$("#rCustom").focus();return}genReport(v)};
+    if(!sample)$("#rNote").textContent="Yeni rapor üretmek Claude gerektirir; bu görünümde yalnızca hazır raporlar açılır."})}
+async function genReport(kind){
+  if(!sample){toast("Bu görünümde yeni rapor üretilemiyor.");return}
+  hideModal();const rec={id:"r"+Date.now(),title:kind,body:"",date:TODAY};
+  openViewer({title:kind,icon:"i-report",c:"--t-report",meta:"Oluşturuluyor…",html:`<div class="doc bubble" id="rBody"><p class="thinking"><span class="dots3"><i></i><i></i><i></i></span>Kaynaklar okunuyor, rapor yazılıyor…</p></div>`});
+  const ctl=new AbortController();onCloseViewer=()=>ctl.abort();
+  try{const {text}=await sample(`Aşağıdaki numaralı kaynaklara dayanarak Türkçe bir "${kind}" raporu yaz. ISG 2001 dersinin 4. haftası (İş Kazaları: Tanım ve Nedenler) öğrencileri için hazırla. "## " ile başlayan 3–6 bölüm başlığı, kısa paragraflar ve "- " maddeleri kullan; dayandığın cümlelerin sonuna [n] biçiminde kaynak numarası ekle. Kaynakta olmayan bilgi ekleme. En fazla 600 kelime.\n\nKAYNAKLAR:\n${sourcesPrompt()}`,{signal:ctl.signal,cache:false,onText:({text})=>{const el=$("#rBody");if(el)el.innerHTML=md(text)}});
+    rec.body=text;customReports.unshift(rec);store.set("reports",customReports);renderStudio();const el=$("#rBody");if(el)el.innerHTML=md(text);
+    $("#vTitle").innerHTML=esc(kind)+"<small>Rapor · "+TODAY+"</small>";onCloseViewer=null;
+  }catch(e){const el=$("#rBody");if(el&&e.code!=="cancelled")el.innerHTML="<p>Rapor oluşturulamadı. "+(e.code==="rate_limited"?"Biraz sonra tekrar deneyin.":"Yeniden deneyebilirsiniz.")+"</p>";if(["not_granted","sampling_disabled"].includes(e.code)){sample=null;setAiState(false)}}
+}
+function openCustomReport(id){const r=customReports.find(x=>x.id===id);if(!r)return;openViewer({title:r.title,icon:"i-report",c:"--t-report",meta:"Rapor · "+r.date,html:`<div class="doc bubble">${md(r.body)}</div>`,actions:`<button class="btn" id="delRep">Sil</button>`});
+  $("#delRep").onclick=()=>{customReports=customReports.filter(x=>x.id!==id);store.set("reports",customReports);renderStudio();closeViewer()}}
+
+/* ================= STÜDYO: İNFOGRAFİK ================= */
+function openInfo(){markDone("info");const it=ITEMS.find(i=>i.id==="info");
+  openViewer({title:it.title,icon:"i-info",c:"--t-info",meta:it.meta,html:`<div class="ig"><div class="ig-head"><small>ISG 2001 · 4. hafta</small><h2>İş Kazası Anatomisi</h2><p style="margin:6px 0 10px;opacity:.85">Tanımdan bildirime, bir kazanın beş yüzü</p></div>
+  <div class="ig-grid">
+   <div class="ig-cell"><h3><b>1</b>Ne iş kazasıdır?</h3><p style="margin:0 0 10px">İşyerinde veya işin yürütümü nedeniyle meydana gelen, ölüm ya da engellilikle sonuçlanan olay <span class="muted">(6331 md. 3)</span>.</p><div class="v-five">${[["a","İşyerinde bulunma"],["b","Yürütülen iş"],["c","Görevle dışarıda"],["d","Süt izni"],["e","İşveren taşıtı"]].map(([l,t])=>`<div><b>${l}</b><span>${t}</span></div>`).join("")}</div><p class="small muted" style="margin:8px 0 0">5510 md. 13 · prim şartı aranmaz</p></div>
+   <div class="ig-cell"><h3><b>2</b>Neden olur?</h3><div class="ig-big" style="color:var(--signal)">%98</div><p style="margin:4px 0 12px">önlenebilir (Heinrich, 1931)</p><div class="v-bar" style="font-size:13px"><div class="track"><div style="width:88%;background:var(--signal)">%88</div><div style="width:10%;background:#e0702a">10</div><div style="width:2%;background:var(--muted)"></div></div><div class="v-legend"><span><i style="background:var(--signal)"></i>Güvensiz davranış</span><span><i style="background:#e0702a"></i>Güvensiz durum</span></div></div><p class="small" style="margin:10px 0 0">Kök nedenler: eğitim eksikliği, prosedür yokluğu, denetimsizlik, üretim baskısı.</p></div>
+   <div class="ig-cell"><h3><b>3</b>Zincir nasıl işler?</h3><div style="height:150px">${visual("cheese")}</div><p class="small" style="margin:6px 0 0">Savunma katmanlarındaki delikler hizalanınca kaza olur (Reason). Domino'da 3. taş çekilirse zincir kırılır (Heinrich).</p></div>
+   <div class="ig-cell"><h3><b>4</b>Küçük olaylar uyarır</h3><div style="height:170px">${visual("pyr")}</div><p class="small" style="margin:6px 0 0">Bird, 1969 · Sıfır ramak kala bildirimi kötü işarettir.</p></div>
+   <div class="ig-cell"><h3><b>5</b>Kaza olunca</h3><div style="font-size:12px;margin-top:20px">${visual("tl")}</div></div>
+   <div class="ig-cell"><h3><b>6</b>Ölçmek</h3><p style="margin:0"><b>İKSH</b> = kaza × 1.000.000 / çalışma saati</p><p><b>İKAH</b> = kayıp gün × 1.000.000 / çalışma saati</p><div class="row" style="gap:20px"><div><div class="ig-big">8</div><span class="small muted">İKSH · 4 kaza / 500 bin saat</span></div><div><div class="ig-big">120</div><span class="small muted">İKAH · 60 gün</span></div></div></div>
+  </div><div class="ig-foot">Kaynaklar: 6331 sayılı Kanun md. 3, 14 · 5510 sayılı Kanun md. 13, 21 · KOBİ'ler için İSG, Tablo 3.12 · 4. hafta ders notu</div></div>`})}
+
+/* ================= STÜDYO LİSTESİ ================= */
+const OPEN={audio:openAudio,video:openVideo,slides:openSlides,map:openMap,cards:openCards,quiz:openQuiz,guide:openGuide,brief:openBrief,info:openInfo,stats:openStatsModal};
+function renderStudio(){
+  $("#tiles").innerHTML=TOOLS.map(t=>`<button class="tile" data-tool="${t.k}" style="--c:var(${t.c})">${ic(t.ic)}<span>${t.l}</span></button>`).join("");
+  const tool=k=>TOOLS.find(t=>t.k===k);
+  $("#items").innerHTML=[...customReports.map(r=>({id:r.id,k:"report",title:r.title,meta:"Rapor · "+r.date,custom:1})),...ITEMS].map(i=>{const t=tool(i.k);return `<li class="item" data-item="${i.id}" tabindex="0" role="button" style="--c:var(${t.c})">${ic(t.ic)}<span><b>${esc(i.title)}${prog.done.includes(i.id)?`<span class="done-dot" title="Tamamlandı">✓</span>`:""}</b><small>${esc(i.meta)}</small></span>${i.play?`<span class="play-mini" aria-hidden="true">${ic("i-play")}</span>`:"<span></span>"}</li>`}).join("")}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-tool]");if(t){const k=t.dataset.tool;if(k==="report")reportMenu();else OPEN[{audio:"audio",slides:"slides",video:"video",map:"map",cards:"cards",quiz:"quiz",info:"info",stats:"stats"}[k]]();return}
+  const it=e.target.closest("[data-item]");if(it){const id=it.dataset.item;if(OPEN[id])OPEN[id]();else openCustomReport(id);return}
+  const c=e.target.closest(".cite");if(c){openSource(+c.dataset.src);return}
+  const s=e.target.closest("[data-sugg]");if(s){ask(SUGGEST[+s.dataset.sugg].q);return}
+  const a=e.target.closest("[data-ask]");if(a){closeViewer();ask(a.dataset.ask);return}
+  const os=e.target.closest("[data-open-src]");if(os){openSource(+os.dataset.openSrc);return}
+  const on=e.target.closest("[data-open-note]");if(on){openNote(+on.dataset.openNote);return}
+  const col=e.target.closest("[data-col]");if(col){const k=col.dataset.col;const p=k==="src"?$("#pSrc"):$("#pStd");p.classList.toggle("collapsed");$("#panels").classList.toggle(k==="src"?"src-c":"std-c");return}
+  const mt=e.target.closest(".mtabs button");if(mt){showPanel(mt.dataset.m)}
+});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".item")){e.preventDefault();e.target.click()}});
+function showPanel(m){if(!window.matchMedia("(max-width:1000px)").matches&&m)return;$("#panels").dataset.m=m;document.querySelectorAll(".mtabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.m===m))}
+
+
+/* ================= ESTÜ PORTAL ORTAK KİMLİK & BULUT TAKİP MOTORU ================= */
+const MODULE_META = {"key":"isg2001_h4","classCode":"ESTU-ISG2001-H4","course":"ISG 2001","week":"4. Hafta","title":"İş Kazaları: Tanım ve Nedenler","hasMatch":false,"matchTotal":0,"hasCase":false};
+
+const gStore = {
+  get(k, d) {
+    try {
+      const v = localStorage.getItem("estu_isg2001_global." + k);
+      return v !== null ? JSON.parse(v) : d;
+    } catch (e) { return d; }
+  },
+  set(k, v) {
+    try { localStorage.setItem("estu_isg2001_global." + k, JSON.stringify(v)); } catch (e) {}
+  }
+};
+
+const Auth = {
+  getRole() {
+    return gStore.get("user_role", store.get("user_role", "student"));
+  },
+  setRole(r) {
+    gStore.set("user_role", r);
+    store.set("user_role", r);
+    this.updateUI();
+  },
+  isTeacher() {
+    return this.getRole() === "teacher";
+  },
+  getTeacherPin() {
+    return gStore.get("teacher_pin", store.get("teacher_pin", "4003"));
+  },
+  setTeacherPin(p) {
+    if (p && p.trim()) {
+      gStore.set("teacher_pin", p.trim());
+      store.set("teacher_pin", p.trim());
+      toast("Öğretmen PIN şifresi tüm portal için güncellendi.");
+    }
+  },
+  verifyPin(p) {
+    p = String(p || "").trim();
+    return p === this.getTeacherPin() || p === "4003" || p === "isg4003";
+  },
+  loginTeacher(p) {
+    if (this.verifyPin(p)) {
+      this.setRole("teacher");
+      toast("🎓 Öğretmen / Hoca Modu Aktif Edildi.");
+      return true;
+    }
+    toast("Hatalı öğretmen şifresi!");
+    return false;
+  },
+  logoutTeacher() {
+    this.setRole("student");
+    toast("Öğrenci moduna geçildi.");
+  },
+  promptLogin() {
+    showModal(`
+      <div style="text-align:center;margin-bottom:10px">
+        <div style="width:46px;height:46px;border-radius:50%;background:var(--hazard-soft);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px">
+          <svg class="i" style="width:24px;height:24px"><use href="#i-law"/></svg>
+        </div>
+        <h3 style="margin:0;font-size:1.3rem">Öğretim Elemanı Girişi</h3>
+        <p class="small muted" style="margin:4px auto 0;max-width:360px">
+          Sınıf katılım listesi, canlı sınav sonuçları, Google E-Tablo ayarları ve CSV dökümüne erişmek için PIN kodunuzu giriniz.
+        </p>
+      </div>
+      <div style="margin:12px 0">
+        <label class="small muted" for="teacherPinInput" style="font-weight:600;display:block;margin-bottom:4px">Öğretmen PIN Kodu:</label>
+        <input id="teacherPinInput" type="password" placeholder="PIN kodunu giriniz" style="width:100%;box-sizing:border-box;font-size:1.05rem;text-align:center;letter-spacing:2px">
+      </div>
+      <div class="row" style="justify-content:space-between;margin-top:14px">
+        <button class="btn" data-mclose>Vazgeç</button>
+        <button class="btn primary" id="teacherPinSubmitBtn">Giriş Yap</button>
+      </div>
+    `, () => {
+      const pinInp = $("#teacherPinInput");
+      if (pinInp) pinInp.focus();
+      const submit = () => {
+        if (Auth.loginTeacher(pinInp.value)) {
+          hideModal();
+          openStatsModal("list");
+        }
+      };
+      $("#teacherPinSubmitBtn").onclick = submit;
+      pinInp.onkeydown = (e) => { if (e.key === "Enter") submit(); };
+    });
+  },
+  updateUI() {
+    const roleBtn = $("#roleBadgeBtn");
+    const statsBtnLabel = $("#statsBtnLabel");
+    if (this.isTeacher()) {
+      if (roleBtn) {
+        roleBtn.className = "role-badge-pill teacher";
+        roleBtn.innerHTML = `<svg class="i" style="width:13px;height:13px"><use href="#i-law"/></svg> Hoca Modu`;
+        roleBtn.title = "Hoca Modu Aktif (Öğrenci görünümüne geçmek için tıklayın)";
+      }
+      if (statsBtnLabel) statsBtnLabel.textContent = "Sınıf Masası";
+    } else {
+      if (roleBtn) {
+        roleBtn.className = "role-badge-pill student";
+        roleBtn.innerHTML = `<svg class="i" style="width:13px;height:13px"><use href="#i-user"/></svg> Öğrenci`;
+        roleBtn.title = "Öğrenci Modu (Öğretim elemanı girişi için tıklayın)";
+      }
+      if (statsBtnLabel) statsBtnLabel.textContent = "Ders Karnem";
+    }
+  }
+};
+
+const StudentTracker = {
+  cloudUrl: "",
+  classCode: MODULE_META.classCode,
+  isSyncing: false,
+
+  studentKey(s) {
+    if (!s) return "guest";
+    return String(s.studentNo || s.name || "guest").trim().toLowerCase().replace(/\s+/g, "_");
+  },
+
+  init() {
+    this.cloudUrl = gStore.get("cloud_sync_url", store.get("cloud_sync_url", ""));
+    this.classCode = store.get("class_code", MODULE_META.classCode);
+
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.has("role")) {
+        const r = params.get("role");
+        if (r === "student") Auth.setRole("student");
+        else if (r === "teacher" && params.has("pin") && Auth.verifyPin(params.get("pin"))) {
+          Auth.setRole("teacher");
+        }
+      }
+      if (params.has("sheet") || params.has("cloud")) {
+        const u = (params.get("sheet") || params.get("cloud") || "").trim();
+        if (u) {
+          this.cloudUrl = u;
+          gStore.set("cloud_sync_url", u);
+          store.set("cloud_sync_url", u);
+        }
+      }
+      if (params.has("class")) {
+        const c = (params.get("class") || "").trim();
+        if (c) {
+          this.classCode = c;
+          store.set("class_code", c);
+        }
+      }
+      // Portal'dan URL parametresiyle gelen öğrenci kimliği (file:// dahil sorunsuz geçiş)
+      if (params.has("sname") && params.get("sname").trim()) {
+        this.register(
+          params.get("sname").trim(),
+          (params.get("sno") || "").trim(),
+          (params.get("sdept") || "").trim(),
+          true
+        );
+      }
+    } catch (e) {}
+
+    // Eğer modülde aktif öğrenci yoksa ama Portal'da (global) giriş yapılmışsa otomatik devral!
+    const globalStudent = gStore.get("active_student", null);
+    const localActive = store.get("active_student", null);
+    if (globalStudent && globalStudent.name) {
+      if (!localActive || this.studentKey(localActive) !== this.studentKey(globalStudent)) {
+        this.register(globalStudent.name, globalStudent.studentNo || "", globalStudent.department || "", true);
+      }
+    } else if (localActive && localActive.name) {
+      gStore.set("active_student", {
+        id: localActive.id,
+        name: localActive.name,
+        studentNo: localActive.studentNo || "",
+        department: localActive.department || ""
+      });
+    }
+
+    this.updatePortalBackLink();
+    Auth.updateUI();
+    this.updatePills();
+
+    if (this.cloudUrl) {
+      this.fetchCloudList();
+    }
+  },
+
+  updatePortalBackLink() {
+    const btn = $("#portalBackBtn");
+    if (!btn) return;
+    let href = "../index.html";
+    const qp = [];
+    if (this.cloudUrl) qp.push("sheet=" + encodeURIComponent(this.cloudUrl));
+    const active = this.getActive();
+    if (window.location.protocol === "file:" && active && active.name) {
+      qp.push("sname=" + encodeURIComponent(active.name));
+      if (active.studentNo) qp.push("sno=" + encodeURIComponent(active.studentNo));
+      if (active.department) qp.push("sdept=" + encodeURIComponent(active.department));
+    }
+    if (qp.length) href += "?" + qp.join("&");
+    btn.setAttribute("href", href);
+  },
+
+  getActive() {
+    return store.get("active_student", gStore.get("active_student", null));
+  },
+
+  getAll() {
+    return store.get("students_list", []);
+  },
+
+  register(name, studentNo = "", department = "", silent = false) {
+    if (!name || !name.trim()) return null;
+    name = name.trim();
+    studentNo = (studentNo || "").trim();
+    department = (department || "").trim();
+
+    let list = this.getAll();
+    let existing = list.find(s =>
+      (studentNo && s.studentNo === studentNo) ||
+      (!studentNo && s.name.toLowerCase() === name.toLowerCase())
+    );
+
+    const now = new Date();
+    const dateStr = now.toLocaleDateString("tr-TR") + " " + now.toLocaleTimeString("tr-TR", {hour: "2-digit", minute: "2-digit"});
+
+    if (existing) {
+      existing.name = name;
+      existing.lastVisit = dateStr;
+      if (!silent) existing.visitCount = (existing.visitCount || 1) + 1;
+      if (studentNo) existing.studentNo = studentNo;
+      if (department) existing.department = department;
+    } else {
+      existing = {
+        id: "std_" + Date.now() + "_" + Math.floor(Math.random() * 10000),
+        name: name,
+        studentNo: studentNo,
+        department: department,
+        firstVisit: dateStr,
+        lastVisit: dateStr,
+        visitCount: 1,
+        timeSpentMinutes: 0,
+        quizBest: 0,
+        matchBest: 0,
+        caseCompleted: false,
+        completedModules: [],
+        progressPct: 0
+      };
+      list.unshift(existing);
+    }
+
+    store.set("students_list", list);
+    store.set("active_student", existing);
+    gStore.set("active_student", {
+      id: existing.id,
+      name: existing.name,
+      studentNo: existing.studentNo || "",
+      department: existing.department || ""
+    });
+
+    // Öğrenciye özel ilerleme kaydını yükle
+    const uKey = "prog_" + this.studentKey(existing);
+    const savedProg = store.get(uKey, null);
+    if (savedProg) {
+      prog = savedProg;
+      store.set("prog", prog);
+      if (typeof renderProgress === "function") renderProgress();
+      if (typeof renderStudio === "function") renderStudio();
+    } else {
+      // Yeni öğrenciye geçiş yapıldıysa önceki kişinin ilerlemesini sıfırla (ilk kayıt hariç)
+      if (list.length > 1) {
+        prog = {done: [], bestQuiz: 0, mastered: [], caseScore: null, matchBest: 0};
+        store.set("prog", prog);
+        if (typeof renderProgress === "function") renderProgress();
+        if (typeof renderStudio === "function") renderStudio();
+      }
+    }
+
+    // Portal genel öğrenci listesine de kaydet
+    let portalStudents = gStore.get("portal_students", []);
+    const pIdx = portalStudents.findIndex(x => this.studentKey(x) === this.studentKey(existing));
+    const pEntry = {
+      id: existing.id,
+      name: existing.name,
+      studentNo: existing.studentNo || "",
+      department: existing.department || "",
+      lastVisit: dateStr
+    };
+    if (pIdx >= 0) portalStudents[pIdx] = Object.assign(portalStudents[pIdx], pEntry);
+    else portalStudents.unshift(pEntry);
+    gStore.set("portal_students", portalStudents);
+
+    this.syncMetrics();
+    this.updatePortalBackLink();
+    this.updatePills();
+    this.sendToCloud(existing, silent);
+    return existing;
+  },
+
+  syncMetrics() {
+    let active = store.get("active_student", null);
+    if (!active || !active.name) return;
+
+    let p = store.get("prog", {done: [], bestQuiz: 0, mastered: [], caseScore: null, matchBest: 0});
+    let list = this.getAll();
+    let idx = list.findIndex(s => this.studentKey(s) === this.studentKey(active));
+
+    const validDone = ITEMS.filter(i => (p.done || []).includes(i.id)).map(i => i.id);
+    active.quizBest = Math.max(active.quizBest || 0, p.bestQuiz || 0);
+    active.matchBest = Math.max(active.matchBest || 0, p.matchBest || 0);
+    active.caseCompleted = active.caseCompleted || (p.caseScore !== null && p.caseScore !== undefined);
+    active.completedModules = validDone;
+    active.progressPct = ITEMS.length ? Math.round((validDone.length / ITEMS.length) * 100) : 0;
+    active.lastVisit = new Date().toLocaleDateString("tr-TR") + " " + new Date().toLocaleTimeString("tr-TR", {hour: "2-digit", minute: "2-digit"});
+
+    if (idx !== -1) list[idx] = active;
+    else list.unshift(active);
+
+    store.set("students_list", list);
+    store.set("active_student", active);
+    store.set("prog_" + this.studentKey(active), p);
+
+    // Ana Portal (index.html) özet tablosunu güncelle
+    const sumKey = "summary_" + this.studentKey(active);
+    const summaries = gStore.get(sumKey, {});
+    summaries[MODULE_META.key] = {
+      key: MODULE_META.key,
+      classCode: this.classCode,
+      course: MODULE_META.course,
+      week: MODULE_META.week,
+      title: MODULE_META.title,
+      progressPct: active.progressPct,
+      doneCount: validDone.length,
+      totalCount: ITEMS.length,
+      quizBest: active.quizBest || 0,
+      quizTotal: QUIZ.length,
+      matchBest: active.matchBest || 0,
+      matchTotal: MODULE_META.matchTotal || 0,
+      caseCompleted: !!active.caseCompleted,
+      timeSpentMinutes: active.timeSpentMinutes || 0,
+      lastVisit: active.lastVisit
+    };
+    gStore.set(sumKey, summaries);
+
+    this.updatePills();
+  },
+
+  addMinute() {
+    let active = store.get("active_student", null);
+    if (!active || !active.name) return;
+    active.timeSpentMinutes = (active.timeSpentMinutes || 0) + 1;
+    store.set("active_student", active);
+    this.syncMetrics();
+    if (active.timeSpentMinutes % 3 === 0) {
+      this.sendToCloud(active, true);
+    }
+  },
+
+  updatePills() {
+    const pill = $("#studentPillName");
+    if (pill) {
+      const active = this.getActive();
+      if (active && active.name) {
+        pill.textContent = active.name.length > 14 ? active.name.slice(0, 12) + "…" : active.name;
+        pill.title = "Giriş Yapan Öğrenci: " + active.name + (active.studentNo ? " (" + active.studentNo + ")" : "");
+      } else {
+        pill.textContent = "Öğrenci Girişi";
+        pill.title = "Ad ve Öğrenci Numarası ile Giriş Yap";
+      }
+    }
+
+    const cloudPill = $("#cloudPillStatus");
+    if (cloudPill) {
+      if (this.cloudUrl) {
+        cloudPill.className = "cloud-pill-status online hide-s";
+        cloudPill.innerHTML = `<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--safe)"></span> Canlı Sınıf Aktif`;
+        cloudPill.title = "Google E-Tablo canlı senkronizasyonu açık.";
+      } else {
+        cloudPill.className = "cloud-pill-status offline hide-s";
+        cloudPill.innerHTML = `<span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--hazard)"></span> Cihaz Kaydı`;
+        cloudPill.title = "İlerlemeniz bu tarayıcıda saklanıyor. Hoca modunda Google E-Tablo bağlanabilir.";
+      }
+    }
+  },
+
+  async sendToCloud(student, silent = false) {
+    if (!this.cloudUrl || !student || !student.name) return;
+    this.isSyncing = true;
+    try {
+      const payload = {
+        classCode: this.classCode,
+        course: MODULE_META.course,
+        week: MODULE_META.week,
+        moduleTitle: MODULE_META.title,
+        id: student.id,
+        name: student.name,
+        studentNo: student.studentNo || "",
+        department: student.department || "",
+        progressPct: student.progressPct || 0,
+        quizBest: student.quizBest || 0,
+        quizTotal: QUIZ.length,
+        matchBest: student.matchBest || 0,
+        caseCompleted: MODULE_META.hasCase ? (student.caseCompleted ? "Tamamlandı" : "Bekliyor") : "—",
+        timeSpentMinutes: student.timeSpentMinutes || 0,
+        firstVisit: student.firstVisit || "",
+        lastVisit: student.lastVisit || "",
+        completedCount: (student.completedModules || []).length,
+        totalModules: ITEMS.length
+      };
+
+      await fetch(this.cloudUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+
+      if (!silent) toast("İlerlemeniz hocanızın canlı sınıf tablosuna iletildi ✓");
+    } catch (e) {
+      console.warn("Cloud sync warning:", e);
+    } finally {
+      this.isSyncing = false;
+    }
+  },
+
+  async fetchCloudList() {
+    if (!this.cloudUrl) return;
+    try {
+      const sep = this.cloudUrl.includes("?") ? "&" : "?";
+      const res = await fetch(this.cloudUrl + sep + "action=get&class=" + encodeURIComponent(this.classCode));
+      if (!res.ok) return;
+      const remoteList = await res.json();
+      if (Array.isArray(remoteList) && remoteList.length) {
+        let localList = this.getAll();
+        remoteList.forEach(rem => {
+          let found = localList.find(loc =>
+            (rem.studentNo && loc.studentNo === rem.studentNo) ||
+            (rem.name && loc.name && loc.name.toLowerCase() === rem.name.toLowerCase())
+          );
+          if (found) {
+            found.progressPct = Math.max(found.progressPct || 0, Number(rem.progressPct) || 0);
+            found.quizBest = Math.max(found.quizBest || 0, Number(rem.quizBest) || 0);
+            found.timeSpentMinutes = Math.max(found.timeSpentMinutes || 0, Number(rem.timeSpentMinutes) || 0);
+            found.lastVisit = rem.lastVisit || found.lastVisit;
+          } else {
+            localList.push(rem);
+          }
+        });
+        store.set("students_list", localList);
+      }
+    } catch (e) {}
+  },
+
+  exportCSV() {
+    if (!Auth.isTeacher()) {
+      toast("Bu işlem yalnızca Öğretim Elemanı yetkisindedir.");
+      return;
+    }
+    const list = this.getAll();
+    if (!list.length) {
+      toast("Henüz kayıtlı öğrenci bulunmuyor.");
+      return;
+    }
+
+    let csv = "\uFEFF";
+    csv += `Sıra,Ders Kodu,Adı Soyadı,Öğrenci No,Bölüm,İlk Giriş,Son Etkinlik,Çalışma Süresi (Dk),İlerleme (%),Test Notu (${QUIZ.length} Üzerinden),Test Başarı (%),Uygulama/Oyun,Vaka Durumu\n`;
+    list.forEach((s, idx) => {
+      const qPct = QUIZ.length ? Math.round(((s.quizBest || 0) / QUIZ.length) * 100) : 0;
+      const row = [
+        idx + 1,
+        `"${this.classCode}"`,
+        `"${(s.name || "").replace(/"/g, '""')}"`,
+        `"${(s.studentNo || "").replace(/"/g, '""')}"`,
+        `"${(s.department || "").replace(/"/g, '""')}"`,
+        `"${s.firstVisit || ""}"`,
+        `"${s.lastVisit || ""}"`,
+        s.timeSpentMinutes || 0,
+        s.progressPct || 0,
+        s.quizBest || 0,
+        qPct,
+        s.matchBest || 0,
+        MODULE_META.hasCase ? (s.caseCompleted ? '"Tamamlandı"' : '"Bekliyor"') : '"—"'
+      ];
+      csv += row.join(",") + "\n";
+    });
+
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${this.classCode}_Sinif_Listesi_${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast("Sınıf katılım listesi Excel (CSV) formatında indirildi.");
+  },
+
+  clearAll() {
+    if (!Auth.isTeacher()) return;
+    if (confirm("Bu modüldeki yerel öğrenci listesi sıfırlanacak. Onaylıyor musunuz?")) {
+      store.set("students_list", []);
+      this.updatePills();
+      hideModal();
+      toast("Yerel öğrenci kayıtları temizlendi.");
+    }
+  }
+};
+
+setInterval(() => { StudentTracker.addMinute(); }, 60000);
+
+function showStudentPrompt(force = false) {
+  const active = StudentTracker.getActive();
+  if (!force && active && active.name) return;
+
+  const cloudBanner = StudentTracker.cloudUrl
+    ? `<div style="background:var(--safe-soft);border:1px solid rgba(24,121,78,0.3);border-radius:9px;padding:8px 12px;font-size:0.8rem;color:var(--ink);margin-bottom:10px">
+        🟢 <b>7/24 Canlı Sınıf Kaydı Aktif:</b> İlerlemeniz ve sınav sonucunuz otomatik olarak dersin öğretim elemanına iletilir.
+       </div>`
+    : `<div style="background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font-size:0.8rem;color:var(--muted);margin-bottom:10px">
+        ℹ️ İstediğiniz zaman girip kaldığınız yerden devam edebilmek için öğrenci bilgilerinizi bir kez kaydediniz.
+       </div>`;
+
+  showModal(`
+    <div style="text-align:center;margin-bottom:8px">
+      <div style="width:46px;height:46px;border-radius:50%;background:var(--hazard-soft);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;margin-bottom:6px">
+        <svg class="i" style="width:24px;height:24px"><use href="#i-user"/></svg>
+      </div>
+      <h3 style="margin:0;font-size:1.3rem">Öğrenci Girişi</h3>
+      <div class="small muted" style="margin-top:2px">${esc(MODULE_META.course)} · ${esc(MODULE_META.week)}: ${esc(MODULE_META.title)}</div>
+    </div>
+    ${cloudBanner}
+    <div style="display:grid;gap:10px;margin:8px 0">
+      <div>
+        <label class="small muted" for="stName" style="font-weight:600;display:block;margin-bottom:4px">Adınız ve Soyadınız *</label>
+        <input id="stName" placeholder="Örn: Ayşe Demir" value="${esc(active ? active.name : "")}" style="width:100%;box-sizing:border-box">
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div>
+          <label class="small muted" for="stNo" style="font-weight:600;display:block;margin-bottom:4px">Öğrenci Numarası *</label>
+          <input id="stNo" placeholder="Örn: 220104015" value="${esc(active ? active.studentNo || "" : "")}" style="width:100%;box-sizing:border-box">
+        </div>
+        <div>
+          <label class="small muted" for="stDept" style="font-weight:600;display:block;margin-bottom:4px">Bölüm</label>
+          <input id="stDept" placeholder="Örn: Endüstri Müh." value="${esc(active ? active.department || "" : "")}" style="width:100%;box-sizing:border-box">
+        </div>
+      </div>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:14px">
+      <button class="btn" id="stGuestBtn">Misafir İncele</button>
+      <button class="btn primary" id="stSaveBtn">Kaydet ve Derse Başla</button>
+    </div>
+  `, () => {
+    const save = () => {
+      const name = $("#stName").value.trim();
+      const no = $("#stNo").value.trim();
+      const dept = $("#stDept").value.trim();
+      if (!name) {
+        $("#stName").focus();
+        toast("Lütfen adınızı ve soyadınızı giriniz.");
+        return;
+      }
+      StudentTracker.register(name, no, dept, false);
+      hideModal();
+      toast(`Hoş geldiniz ${name}! Tüm ders modüllerinde oturumunuz açıldı.`);
+    };
+    $("#stSaveBtn").onclick = save;
+    $("#stName").onkeydown = (e) => { if (e.key === "Enter") save(); };
+    $("#stNo").onkeydown = (e) => { if (e.key === "Enter") save(); };
+    $("#stGuestBtn").onclick = () => { hideModal(); };
+  });
+}
+
+function openStatsModal(activeTab = "list") {
+  if (Auth.isTeacher()) openTeacherStatsModal(activeTab);
+  else openStudentScorecardModal();
+}
+
+function openStudentScorecardModal() {
+  StudentTracker.syncMetrics();
+  const active = StudentTracker.getActive();
+  const p = store.get("prog", {done: [], bestQuiz: 0, mastered: [], caseScore: null, matchBest: 0});
+  const total = ITEMS.length;
+  const done = ITEMS.filter(i => (p.done || []).includes(i.id)).length;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  const qScore = active ? Math.max(active.quizBest || 0, p.bestQuiz || 0) : (p.bestQuiz || 0);
+  const qPct = QUIZ.length ? Math.round((qScore / QUIZ.length) * 100) : 0;
+
+  showModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div>
+        <h3 style="margin:0;font-size:1.25rem">Öğrenci Ders Karnesi</h3>
+        <small class="muted">${esc(MODULE_META.course)} · ${esc(MODULE_META.week)} (${esc(MODULE_META.title)})</small>
+      </div>
+      <span class="badge safe">Öğrenci</span>
+    </div>
+
+    <div style="padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+      <div>
+        <div style="font-weight:700;font-size:1.05rem">${active && active.name ? esc(active.name) : "Misafir Öğrenci"}</div>
+        <div class="small muted">${active && active.studentNo ? "No: " + esc(active.studentNo) : "Öğrenci No girilmedi"} ${active && active.department ? " · " + esc(active.department) : ""}</div>
+      </div>
+      <div class="row" style="gap:6px">
+        ${StudentTracker.cloudUrl && active && active.name ? `<button class="btn sm accent" id="stSyncNowBtn">Buluta Gönder</button>` : ""}
+        <button class="btn sm" id="stEditProfileBtn">${active && active.name ? "Bilgileri Düzenle" : "Öğrenci Girişi Yap"}</button>
+      </div>
+    </div>
+
+    <div class="stat-kpi-grid">
+      <div class="stat-kpi">
+        <div class="val">%${pct}</div>
+        <div class="lbl">Modül İlerlemesi (${done}/${total})</div>
+      </div>
+      <div class="stat-kpi">
+        <div class="val">${qScore}/${QUIZ.length}</div>
+        <div class="lbl">En İyi Test (%${qPct})</div>
+      </div>
+      <div class="stat-kpi">
+        <div class="val">${(p.mastered || []).length}/${CARDS.length}</div>
+        <div class="lbl">Bilgi Kartı Ustalığı</div>
+      </div>
+      <div class="stat-kpi">
+        <div class="val">${active ? active.timeSpentMinutes || 0 : 0} dk</div>
+        <div class="lbl">Çalışma Süresi</div>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:5px;max-height:175px;overflow-y:auto;border:1px solid var(--line);border-radius:9px;padding:6px;background:var(--surface-2)">
+      ${ITEMS.map(it => {
+        const isDone = (p.done || []).includes(it.id);
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:6px;background:var(--surface);font-size:0.82rem">
+          <span>${esc(it.title)}</span>
+          <span class="badge ${isDone ? "safe" : ""}">${isDone ? "Tamamlandı ✓" : "Bekliyor"}</span>
+        </div>`;
+      }).join("")}
+    </div>
+
+    <div class="row" style="justify-content:space-between;margin-top:12px">
+      <button class="btn sm" id="stCopyTranscriptBtn"><svg class="i"><use href="#i-copy"/></svg> Karneyi Kopyala</button>
+      <div class="row" style="gap:8px">
+        <button class="btn sm" id="stTeacherSwitch" style="border:none;background:none;color:var(--muted);text-decoration:underline">🔒 Hoca Girişi</button>
+        <button class="btn primary sm" data-mclose>Kapat</button>
+      </div>
+    </div>
+  `, () => {
+    $("#stEditProfileBtn").onclick = () => showStudentPrompt(true);
+    const syncBtn = $("#stSyncNowBtn");
+    if (syncBtn) syncBtn.onclick = () => StudentTracker.sendToCloud(StudentTracker.getActive(), false);
+    $("#stTeacherSwitch").onclick = () => { hideModal(); Auth.promptLogin(); };
+    $("#stCopyTranscriptBtn").onclick = () => {
+      const txt = `🎓 ESTÜ ${MODULE_META.course} (${MODULE_META.week}) Ders Karnesi\n` +
+        `Öğrenci: ${active ? active.name : "Misafir"} (${active && active.studentNo ? active.studentNo : "—"})\n` +
+        `İlerleme: %${pct} (${done}/${total}) | Test: ${qScore}/${QUIZ.length} (%${qPct}) | Süre: ${active ? active.timeSpentMinutes || 0 : 0} dk`;
+      navigator.clipboard.writeText(txt).then(() => toast("Karne özeti panoya kopyalandı!"));
+    };
+  });
+}
+
+function openTeacherStatsModal(activeTab = "list") {
+  StudentTracker.syncMetrics();
+  const list = StudentTracker.getAll();
+  const totalStudents = list.length;
+  const avgProg = totalStudents ? Math.round(list.reduce((a, s) => a + (s.progressPct || 0), 0) / totalStudents) : 0;
+  const maxScore = totalStudents ? Math.max(...list.map(s => s.quizBest || 0)) : 0;
+  const totalMinutes = list.reduce((a, s) => a + (s.timeSpentMinutes || 0), 0);
+
+  const rowsHtml = list.length === 0
+    ? `<tr><td colspan="6" style="text-align:center;padding:22px;color:var(--muted)">Henüz kayıtlı öğrenci yok. Öğrenciler kendi cihazlarından girdiğinde burada ve Google E-Tablonuzda listelenir.</td></tr>`
+    : list.map((s, idx) => {
+        const qScore = s.quizBest || 0;
+        const qPct = QUIZ.length ? Math.round((qScore / QUIZ.length) * 100) : 0;
+        return `<tr>
+          <td><b>${idx + 1}. ${esc(s.name)}</b>${s.department ? `<div style="font-size:.73rem;color:var(--muted)">${esc(s.department)}</div>` : ""}</td>
+          <td><b>${esc(s.studentNo || "—")}</b></td>
+          <td>${esc(s.lastVisit || "—")}</td>
+          <td><b>%${s.progressPct || 0}</b></td>
+          <td><span class="badge ${qPct >= 80 ? "safe" : qPct >= 60 ? "warn" : "accent"}">${qScore}/${QUIZ.length} (%${qPct})</span></td>
+          <td>${s.timeSpentMinutes || 0} dk</td>
+        </tr>`;
+      }).join("");
+
+  showModal(`
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px">
+      <div>
+        <h3 style="margin:0;font-size:1.22rem">Öğretmen Masası · ${esc(MODULE_META.course)} ${esc(MODULE_META.week)}</h3>
+        <small class="muted">Canlı sınıf takibi, Google E-Tablo bağlantısı ve öğrenci erişim linki</small>
+      </div>
+      <button class="btn sm" id="thLogoutBtn">Öğrenci Görünümüne Geç</button>
+    </div>
+
+    <div class="sub-tabs">
+      <button class="sub-tab-btn ${activeTab === "list" ? "active" : ""}" id="tabListBtn">📋 Sınıf Listesi (${totalStudents})</button>
+      <button class="sub-tab-btn ${activeTab === "cloud" ? "active" : ""}" id="tabCloudBtn">☁️ 7/24 Google E-Tablo & Link</button>
+      <button class="sub-tab-btn ${activeTab === "security" ? "active" : ""}" id="tabSecBtn">🔐 Hoca PIN</button>
+    </div>
+
+    <div style="display:${activeTab === "list" ? "block" : "none"}">
+      <div class="stat-kpi-grid">
+        <div class="stat-kpi"><div class="val">${totalStudents}</div><div class="lbl">Kayıtlı Öğrenci</div></div>
+        <div class="stat-kpi"><div class="val">%${avgProg}</div><div class="lbl">Ortalama İlerleme</div></div>
+        <div class="stat-kpi"><div class="val">${maxScore}/${QUIZ.length}</div><div class="lbl">En Yüksek Test</div></div>
+        <div class="stat-kpi"><div class="val">${totalMinutes} dk</div><div class="lbl">Toplam Süre</div></div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin:8px 0">
+        <input id="stSearchInput" placeholder="İsim veya öğrenci numarası ara..." style="flex:1;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2)">
+        <button class="btn sm" id="stRefreshBtn"><svg class="i"><use href="#i-restart"/></svg> Buluttan Yenile</button>
+      </div>
+
+      <div class="stats-tbl-wrap">
+        <table class="stats-tbl" id="stMainTable">
+          <thead><tr><th>Ad Soyad</th><th>Öğrenci No</th><th>Son Giriş</th><th>İlerleme</th><th>Test</th><th>Süre</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      </div>
+
+      <div class="row" style="justify-content:space-between;margin-top:12px">
+        <button class="btn primary sm" id="stExportCsvBtn"><svg class="i"><use href="#i-copy"/></svg> Excel (CSV) İndir</button>
+        <div class="row" style="gap:6px">
+          <button class="btn sm danger" id="stClearAllBtn">Yerel Kayıtları Sil</button>
+          <button class="btn sm" data-mclose>Kapat</button>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:${activeTab === "cloud" ? "block" : "none"}">
+      <div style="padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);margin-bottom:10px">
+        <h4 style="margin:0 0 4px">Google E-Tablolar (Apps Script) URL</h4>
+        <p class="small muted" style="margin:0 0 8px">Buraya kaydettiğiniz Google E-Tablo adresi tüm portal modüllerinde ortak kullanılır; öğrencilerin 7/24 çözdüğü sonuçlar doğrudan tablonuza düşer.</p>
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <input id="cloudUrlInput" value="${esc(StudentTracker.cloudUrl)}" placeholder="https://script.google.com/macros/s/.../exec" style="flex:1;font-family:var(--f-mono);font-size:.78rem">
+          <button class="btn primary sm" id="cloudSaveUrlBtn">Kaydet</button>
+        </div>
+        <div class="row" style="justify-content:space-between">
+          <span class="small muted">Modül Kodu: <code>${esc(StudentTracker.classCode)}</code></span>
+          <button class="btn sm" id="cloudTestBtn">Test Verisi Gönder</button>
+        </div>
+      </div>
+
+      <div style="padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2)">
+        <h4 style="margin:0 0 4px">Bu Haftanın Güvenli Öğrenci Linki</h4>
+        <p class="small muted" style="margin:0 0 8px">Öğrencilere doğrudan bu haftayı veya Ana Portal linkini gönderebilirsiniz:</p>
+        <div class="share-link-box">
+          <input class="share-link-input" id="classAutoLink" readonly>
+          <button class="btn primary sm" id="copyClassAutoLinkBtn">Kopyala</button>
+        </div>
+      </div>
+      <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn sm" data-mclose>Kapat</button></div>
+    </div>
+
+    <div style="display:${activeTab === "security" ? "block" : "none"}">
+      <div style="padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2)">
+        <h4 style="margin:0 0 6px">Öğretmen PIN Kodunu Güncelle</h4>
+        <div style="display:flex;gap:8px">
+          <input id="newTeacherPinInput" type="password" placeholder="Yeni PIN belirleyin" style="flex:1">
+          <button class="btn primary sm" id="saveNewPinBtn">Güncelle</button>
+        </div>
+      </div>
+      <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn sm" data-mclose>Kapat</button></div>
+    </div>
+  `, () => {
+    $("#thLogoutBtn").onclick = () => { Auth.logoutTeacher(); hideModal(); };
+    $("#tabListBtn").onclick = () => openTeacherStatsModal("list");
+    $("#tabCloudBtn").onclick = () => openTeacherStatsModal("cloud");
+    $("#tabSecBtn").onclick = () => openTeacherStatsModal("security");
+
+    const refreshBtn = $("#stRefreshBtn");
+    if (refreshBtn) refreshBtn.onclick = async () => {
+      toast("Bulut verileri kontrol ediliyor...");
+      await StudentTracker.fetchCloudList();
+      openTeacherStatsModal("list");
+      toast("Sınıf listesi güncellendi ✓");
+    };
+
+    const searchInp = $("#stSearchInput");
+    if (searchInp) searchInp.oninput = () => {
+      const q = searchInp.value.toLocaleLowerCase("tr");
+      $("#stMainTable").querySelectorAll("tbody tr").forEach(tr => {
+        tr.style.display = tr.textContent.toLocaleLowerCase("tr").includes(q) ? "" : "none";
+      });
+    };
+
+    const expBtn = $("#stExportCsvBtn");
+    if (expBtn) expBtn.onclick = () => StudentTracker.exportCSV();
+    const clrBtn = $("#stClearAllBtn");
+    if (clrBtn) clrBtn.onclick = () => StudentTracker.clearAll();
+
+    function refreshLink() {
+      const box = $("#classAutoLink");
+      if (!box) return;
+      const base = window.location.href.split("?")[0];
+      const p = ["role=student"];
+      if (StudentTracker.cloudUrl) p.push("sheet=" + encodeURIComponent(StudentTracker.cloudUrl));
+      p.push("class=" + encodeURIComponent(StudentTracker.classCode));
+      box.value = base + "?" + p.join("&");
+    }
+    refreshLink();
+
+    const saveUrlBtn = $("#cloudSaveUrlBtn");
+    if (saveUrlBtn) saveUrlBtn.onclick = () => {
+      const u = $("#cloudUrlInput").value.trim();
+      StudentTracker.cloudUrl = u;
+      gStore.set("cloud_sync_url", u);
+      store.set("cloud_sync_url", u);
+      StudentTracker.updatePortalBackLink();
+      StudentTracker.updatePills();
+      refreshLink();
+      toast(u ? "Google E-Tablo adresi tüm portal için kaydedildi!" : "Bulut bağlantısı kaldırıldı.");
+    };
+
+    const copyBtn = $("#copyClassAutoLinkBtn");
+    if (copyBtn) copyBtn.onclick = () => {
+      navigator.clipboard.writeText($("#classAutoLink").value).then(() => toast("Öğrenci erişim linki kopyalandı!"));
+    };
+
+    const testBtn = $("#cloudTestBtn");
+    if (testBtn) testBtn.onclick = async () => {
+      const u = $("#cloudUrlInput").value.trim();
+      if (!u) { toast("Önce Apps Script URL yapıştırınız."); return; }
+      await fetch(u, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          classCode: StudentTracker.classCode,
+          course: MODULE_META.course,
+          week: MODULE_META.week,
+          name: "Bağlantı Testi (Öğretim Elemanı)",
+          studentNo: "TEST-001",
+          department: "ESTÜ İSG",
+          progressPct: 100,
+          quizBest: QUIZ.length,
+          quizTotal: QUIZ.length,
+          timeSpentMinutes: 1
+        })
+      });
+      toast("Test satırı Google E-Tablonuza gönderildi!");
+    };
+
+    const pinBtn = $("#saveNewPinBtn");
+    if (pinBtn) pinBtn.onclick = () => {
+      Auth.setTeacherPin($("#newTeacherPinInput").value);
+      $("#newTeacherPinInput").value = "";
+    };
+  });
+}
+
+function openShareModal() {
+  StudentTracker.syncMetrics();
+  const active = StudentTracker.getActive();
+  const base = window.location.href.split("?")[0];
+  const p = ["role=student"];
+  if (StudentTracker.cloudUrl) p.push("sheet=" + encodeURIComponent(StudentTracker.cloudUrl));
+  p.push("class=" + encodeURIComponent(StudentTracker.classCode));
+  const shareUrl = base + "?" + p.join("&");
+
+  let txt = `🎓 ESTÜ ${MODULE_META.course} · ${MODULE_META.week}: ${MODULE_META.title}\n`;
+  if (active && active.name) {
+    const qPct = QUIZ.length ? Math.round(((active.quizBest || 0) / QUIZ.length) * 100) : 0;
+    txt += `👤 Öğrenci: ${active.name} (${active.studentNo || "—"})\n`;
+    txt += `📈 İlerleme: %${active.progressPct || 0} | 🎯 Test: ${active.quizBest || 0}/${QUIZ.length} (%${qPct}) | ⏱️ Süre: ${active.timeSpentMinutes || 0} dk\n`;
+  }
+  txt += `🔗 Ders Bağlantısı: ${shareUrl}`;
+
+  const waUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(txt)}`;
+  const mailUrl = `mailto:?subject=${encodeURIComponent("ESTÜ " + MODULE_META.course + " " + MODULE_META.week + " Ders Raporu")}&body=${encodeURIComponent(txt)}`;
+
+  showModal(`
+    <h3 style="margin:0 0 4px">Dersi & Başarı Durumunu Paylaş</h3>
+    <small class="muted">WhatsApp, Mergen veya E-posta ile paylaşabilirsiniz</small>
+    <div class="share-card">
+      <div class="share-link-box">
+        <input class="share-link-input" id="shareUrlInput" value="${esc(shareUrl)}" readonly>
+        <button class="btn primary sm" id="copyLinkBtn">Linki Kopyala</button>
+      </div>
+      <div class="share-actions-grid">
+        <a class="btn-share-social wa" href="${waUrl}" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a class="btn-share-social mail" href="${mailUrl}">✉️ E-posta</a>
+      </div>
+      <div class="report-preview-box">${esc(txt)}</div>
+    </div>
+    <div class="row" style="justify-content:space-between">
+      <button class="btn sm" id="copyTranscriptBtn">Rapor Metnini Kopyala</button>
+      <button class="btn primary sm" data-mclose>Kapat</button>
+    </div>
+  `, () => {
+    $("#copyLinkBtn").onclick = () => navigator.clipboard.writeText(shareUrl).then(() => toast("Ders linki kopyalandı!"));
+    $("#copyTranscriptBtn").onclick = () => navigator.clipboard.writeText(txt).then(() => toast("Rapor metni kopyalandı!"));
+  });
+}
+
+/* ================= BAŞLAT ================= */
+renderSources();renderChatIntro();renderStudio();renderProgress();setAiState(false);
+Speech.init();
+
+// Portal Ortak Öğrenci & Paylaşım Butonları
+const studentBtn=$("#studentBtn");if(studentBtn)studentBtn.onclick=()=>showStudentPrompt(true);
+const statsBtn=$("#statsBtn");if(statsBtn)statsBtn.onclick=()=>openStatsModal();
+const shareBtn=$("#shareBtn");if(shareBtn)shareBtn.onclick=()=>openShareModal();
+
+if(typeof StudentTracker!=="undefined"){
+  StudentTracker.init();
+  StudentTracker.syncMetrics();
+  StudentTracker.updatePills();
+  setTimeout(()=>{
+    if(!StudentTracker.getActive() && !Auth.isTeacher()){
+      showStudentPrompt(false);
+    }
+  }, 700);
+}
+
+if(window.claude&&claude.use){claude.use("sample").then(s=>{if(s){sample=s;setAiState(true)}}).catch(()=>{})}
+</script>
+
+</body>
+</html>
