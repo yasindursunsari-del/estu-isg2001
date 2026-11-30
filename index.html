@@ -633,15 +633,14 @@ table.tbl tr:last-child td { border-bottom: none; }
 
   <!-- DERS SEKMELERİ VE ARAMA -->
   <section class="filter-bar">
-    <div class="tabs" role="tablist" aria-label="Hafta Filtresi">
-      <button class="tab-btn active" data-filter="all">Tüm Haftalar (3)</button>
-      <button class="tab-btn" data-filter="4. Hafta">4. Hafta</button>
-      <button class="tab-btn" data-filter="5. Hafta">5. Hafta</button>
-      <button class="tab-btn" data-filter="9. Hafta">9. Hafta</button>
+    <div class="tabs" role="tablist" aria-label="Dönem Filtresi">
+      <button class="tab-btn active" data-filter="all">Tüm Haftalar (14)</button>
+      <button class="tab-btn" data-filter="ara">Ara Sınav (Hafta 1–7)</button>
+      <button class="tab-btn" data-filter="final">Final (Hafta 8–14)</button>
     </div>
     <div class="search-box">
       <svg class="i"><use href="#i-search"/></svg>
-      <input id="courseSearch" placeholder="ISG 2001 konularında ara (ör. Heinrich, 5510 md. 13, LOTO, gürültü, GHS)..." aria-label="Ders ara">
+      <input id="courseSearch" placeholder="ISG 2001 konularında ara (ör. Ramazzini, 6331, Heinrich, silikozis, Fine-Kinney, LOTO, FFP3)..." aria-label="Ders ara">
     </div>
   </section>
 
@@ -660,41 +659,155 @@ table.tbl tr:last-child td { border-bottom: none; }
 <script>
 const MODULES = [
   {
+    "key": "isg2001_h1",
+    "classCode": "ESTU-ISG2001-H1",
+    "localNs": "isg2001_w1.",
+    "course": "ISG 2001",
+    "phase": "ara",
+    "week": "1. Hafta",
+    "title": "İş Sağlığı ve Güvenliğine Giriş",
+    "path": "hafta-1/index.html",
+    "quizTotal": 20,
+    "totalItems": 9,
+    "desc": "İSG'nin tarihsel gelişimi, Hipokrat, Plinius, Paracelsus, Ramazzini (1700), Percivall Pott, 1865 Dilaver Paşa & 1869 Maadin Nizamnameleri, ILO ve WHO.",
+    "tags": [
+      "Ramazzini (1700)",
+      "Tarih Şeridi Lab",
+      "ILO & WHO",
+      "20 Resmi Soru"
+    ]
+  },
+  {
+    "key": "isg2001_h2",
+    "classCode": "ESTU-ISG2001-H2",
+    "localNs": "isg2001_w2.",
+    "course": "ISG 2001",
+    "phase": "ara",
+    "week": "2. Hafta",
+    "title": "İSG'nin Amacı, Önemi ve Temel Kavramlar",
+    "path": "hafta-2/index.html",
+    "quizTotal": 20,
+    "totalItems": 9,
+    "desc": "Tehlike, risk, ramak kala olay, kabul edilebilir risk, İSG'nin üç temel amacı ve iş kazalarının doğrudan-dolaylı (buzdağı) maliyetleri.",
+    "tags": [
+      "Tehlike vs Risk",
+      "Buzdağı Lab",
+      "Ramak Kala",
+      "20 Resmi Soru"
+    ]
+  },
+  {
+    "key": "isg2001_h3",
+    "classCode": "ESTU-ISG2001-H3",
+    "localNs": "isg2001_w3.",
+    "course": "ISG 2001",
+    "phase": "ara",
+    "week": "3. Hafta",
+    "title": "Güvenlik Kültürü ve Güvenli Davranış",
+    "path": "hafta-3/index.html",
+    "quizTotal": 20,
+    "totalItems": 9,
+    "desc": "1986 Çernobil/IAEA güvenlik kültürü, güvenlik iklimi farkı, DuPont Bradley Eğrisi 4 evresi, Cooper karşılıklı belirleyicilik modeli ve BBS.",
+    "tags": [
+      "Bradley Eğrisi Lab",
+      "Cooper & BBS",
+      "Adil Kültür",
+      "20 Resmi Soru"
+    ]
+  },
+  {
     "key": "isg2001_h4",
     "classCode": "ESTU-ISG2001-H4",
-    "localNs": "isg4.",
+    "localNs": "isg2001_w4.",
     "course": "ISG 2001",
+    "phase": "ara",
     "week": "4. Hafta",
-    "title": "İş Kazaları: Tanım ve Nedenler",
+    "title": "6331 Sayılı İSG Kanunu (Genel Çerçeve)",
     "path": "hafta-4/index.html",
-    "quizTotal": 15,
+    "quizTotal": 20,
     "totalItems": 9,
-    "desc": "6331 ve 5510 sayılı kanunlarda iş kazası kavramı, 5510 md. 13 beş hâl, Heinrich domino teorisi, Bird piramidi, Reason İsviçre Peyniri modeli, SGK 3 iş günü bildirimi ve İKSH/İKAH hesaplamaları.",
+    "desc": "6331 kapsamı ve 5 istisnası, işveren-çalışan yükümlülükleri, çalışmaktan kaçınma hakkı (md. 13), İSG Kurulu (50+), çalışan temsilcisi ve 3 iş günü SGK bildirimi.",
     "tags": [
-      "6331 & 5510 md. 13",
-      "Heinrich & Bird",
-      "İsviçre Peyniri",
-      "14 Slayt",
-      "15 Soru Test"
+      "6331 (2012)",
+      "Yükümlülük Lab",
+      "Kaçınma Hakkı",
+      "20 Resmi Soru"
     ]
   },
   {
     "key": "isg2001_h5",
     "classCode": "ESTU-ISG2001-H5",
+    "localNs": "isg4.",
+    "course": "ISG 2001",
+    "phase": "ara",
+    "week": "5. Hafta",
+    "title": "İş Kazaları: Tanım ve Nedenler",
+    "path": "hafta-5/index.html",
+    "quizTotal": 15,
+    "totalItems": 9,
+    "desc": "6331 ve 5510 sayılı kanunlarda iş kazası kavramı, 5510 md. 13 beş hâl, Heinrich domino teorisi, Bird piramidi, Reason İsviçre Peyniri modeli ve İKSH/İKAH.",
+    "tags": [
+      "6331 & 5510 md. 13",
+      "Heinrich & Bird",
+      "İsviçre Peyniri",
+      "15 Soru Test"
+    ]
+  },
+  {
+    "key": "isg2001_h6",
+    "classCode": "ESTU-ISG2001-H6",
     "localNs": "isg5v2.",
     "course": "ISG 2001",
-    "week": "5. Hafta",
+    "phase": "ara",
+    "week": "6. Hafta",
     "title": "İş Kazalarının Önlenmesi",
-    "path": "hafta-5/index.html",
+    "path": "hafta-6/index.html",
     "quizTotal": 20,
     "totalItems": 13,
-    "desc": "5×5 L-tipi risk matrisi, buzdağı görünmez maliyet simülatörü, Elmeri gözlem indeksi, kontrol hiyerarşisi (eliminasyondan KKD'ye), LOTO, Pres Hattı vaka oyunu ve öğretim elemanı sesli video özeti.",
+    "desc": "5×5 L-tipi risk matrisi, buzdağı görünmez maliyet simülatörü, Elmeri gözlem indeksi, kontrol hiyerarşisi, LOTO, Pres Hattı vaka oyunu ve sesli video özeti.",
     "tags": [
       "5×5 Risk Lab",
       "Kontrol Hiyerarşisi",
-      "Pres Vakası",
-      "Sesli Video",
+      "Sesli Video (12 MP3)",
       "20 Soru Sınav"
+    ]
+  },
+  {
+    "key": "isg2001_h7",
+    "classCode": "ESTU-ISG2001-H7",
+    "localNs": "isg2001_w7.",
+    "course": "ISG 2001",
+    "phase": "ara",
+    "week": "7. Hafta",
+    "title": "Meslek Hastalıkları",
+    "path": "hafta-7/index.html",
+    "quizTotal": 20,
+    "totalItems": 9,
+    "desc": "5510 md. 14 tanımı, maruziyet ve yükümlülük süreleri, A–E meslek hastalıkları grupları, silikozis/asbestozis/bisinozis pnömokonyozları ve SGK Sağlık Kurulu tanı süreci.",
+    "tags": [
+      "5510 md. 14",
+      "A–E Grupları Lab",
+      "Pnömokonyoz",
+      "20 Resmi Soru"
+    ]
+  },
+  {
+    "key": "isg2001_h8",
+    "classCode": "ESTU-ISG2001-H8",
+    "localNs": "isg2001_w8.",
+    "course": "ISG 2001",
+    "phase": "final",
+    "week": "8. Hafta",
+    "title": "Meslek Hastalıklarından Korunma",
+    "path": "hafta-8/index.html",
+    "quizTotal": 14,
+    "totalItems": 9,
+    "desc": "Birincil-ikincil-üçüncül koruma, teknik/tıbbi/kişisel önlemler, 6331 md. 15 periyodik muayeneler (5/3/1 yıl & 6 ay), biyolojik izleme, odyometri, SFT ve ILO grafisi.",
+    "tags": [
+      "3 Koruma Düzeyi",
+      "Gözetim Lab",
+      "Biyolojik İzleme",
+      "14 Final Sorusu"
     ]
   },
   {
@@ -702,18 +815,113 @@ const MODULES = [
     "classCode": "ESTU-ISG2001-H9",
     "localNs": "isg9v1.",
     "course": "ISG 2001",
+    "phase": "final",
     "week": "9. Hafta",
     "title": "Fiziksel ve Kimyasal Risk Etmenleri",
     "path": "hafta-9/index.html",
     "quizTotal": 20,
     "totalItems": 13,
-    "desc": "Gürültü maruziyet sınır ve eylem değerleri (80/85/87 dB(A)), el-kol ve bütün vücut titreşimi, termal konfor, iyonlaştırıcı/iyonlaştırıcı olmayan radyasyon, TWA/STEL, 9 GHS piktogramı ve 16 bölümlük GBF.",
+    "desc": "Gürültü maruziyet değerleri (80/85/87 dB(A)), el-kol ve tüm vücut titreşimi, termal konfor, radyasyon, TWA/STEL, 9 GHS piktogramı ve 16 bölümlük GBF.",
     "tags": [
       "80/85/87 dB(A) Lab",
       "Titreşim & Termal",
       "TWA / STEL",
-      "9 GHS & GBF",
       "20 Soru Sınav"
+    ]
+  },
+  {
+    "key": "isg2001_h10",
+    "classCode": "ESTU-ISG2001-H10",
+    "localNs": "isg2001_w10.",
+    "course": "ISG 2001",
+    "phase": "final",
+    "week": "10. Hafta",
+    "title": "Biyolojik, Psikososyal ve Ergonomik Riskler",
+    "path": "hafta-10/index.html",
+    "quizTotal": 15,
+    "totalItems": 9,
+    "desc": "Grup 1–4 biyolojik etkenler ve zoonozlar; Karasek iş stresi, Maslach tükenmişlik, mobbing, gece 7,5 saat; ergonomi, antropometri, elle taşıma ve ekranlı araçlar.",
+    "tags": [
+      "Grup 1–4 Lab",
+      "Mobbing & Stres",
+      "Ergonomi & KİS",
+      "15 Final Sorusu"
+    ]
+  },
+  {
+    "key": "isg2001_h11",
+    "classCode": "ESTU-ISG2001-H11",
+    "localNs": "isg2001_w11.",
+    "course": "ISG 2001",
+    "phase": "final",
+    "week": "11. Hafta",
+    "title": "Risk Değerlendirme Süreci",
+    "path": "hafta-11/index.html",
+    "quizTotal": 14,
+    "totalItems": 9,
+    "desc": "Risk Değerlendirmesi Yönetmeliği, ekip üyeleri, 5 aşama, 2/4/6 yıl yenileme, 5×5 L-Matris, Fine-Kinney (R>400 durdur), HAZOP, FMEA, FTA ve ETA.",
+    "tags": [
+      "Fine-Kinney Lab",
+      "2/4/6 Yıl Yenileme",
+      "HAZOP & FMEA",
+      "14 Final Sorusu"
+    ]
+  },
+  {
+    "key": "isg2001_h12",
+    "classCode": "ESTU-ISG2001-H12",
+    "localNs": "isg2001_w12.",
+    "course": "ISG 2001",
+    "phase": "final",
+    "week": "12. Hafta",
+    "title": "Risk Kontrol Yöntemleri",
+    "path": "hafta-12/index.html",
+    "quizTotal": 14,
+    "totalItems": 9,
+    "desc": "5 kademeli Kontrol Hiyerarşisi, 6331 md. 5 toplu koruma önceliği, makine koruyucuları (interlock/ışık perdesi), lokal egzoz (LEV), EKED/LOTO, PTW ve PUKÖ.",
+    "tags": [
+      "Hiyerarşi Lab",
+      "EKED / LOTO",
+      "İş İzni (PTW)",
+      "14 Final Sorusu"
+    ]
+  },
+  {
+    "key": "isg2001_h13",
+    "classCode": "ESTU-ISG2001-H13",
+    "localNs": "isg2001_w13.",
+    "course": "ISG 2001",
+    "phase": "final",
+    "week": "13. Hafta",
+    "title": "Sağlık ve Güvenlik İşaretleri",
+    "path": "hafta-13/index.html",
+    "quizTotal": 14,
+    "totalItems": 9,
+    "desc": "Kırmızı-Sarı-Mavi-Yeşil güvenlik renkleri, geometrik şekiller ve alan oranları (%35/%50), 45° engel şeritleri, sürekli tahliye alarmı ve kodlanmış el işaretleri.",
+    "tags": [
+      "İşaret Standardı Lab",
+      "4 Güvenlik Rengi",
+      "El İşaretleri",
+      "14 Final Sorusu"
+    ]
+  },
+  {
+    "key": "isg2001_h14",
+    "classCode": "ESTU-ISG2001-H14",
+    "localNs": "isg2001_w14.",
+    "course": "ISG 2001",
+    "phase": "final",
+    "week": "14. Hafta",
+    "title": "Kişisel Koruyucu Donanımlar (KKD)",
+    "path": "hafta-14/index.html",
+    "quizTotal": 14,
+    "totalItems": 9,
+    "desc": "KKD kapsamı dışı ekipmanlar, CE & Kategori I–III, FFP1/2/3 (%80/94/99), O₂ <%19,5 SCBA kuralı, EN 397 baret, EN 388 eldiven, S3 ayakkabı ve paraşüt kemeri.",
+    "tags": [
+      "KKD Seçici Lab",
+      "CE & Kat I–III",
+      "FFP & SCBA",
+      "14 Final Sorusu"
     ]
   }
 ];
@@ -1097,7 +1305,7 @@ function renderCourses() {
   const q = searchQuery.toLocaleLowerCase("tr").trim();
 
   const filtered = MODULES.filter(m => {
-    if (activeFilter !== "all" && m.week !== activeFilter) return false;
+    if (activeFilter !== "all" && m.phase !== activeFilter && m.week !== activeFilter) return false;
     if (!q) return true;
     const hay = (m.course + " " + m.week + " " + m.title + " " + m.desc + " " + m.tags.join(" ")).toLocaleLowerCase("tr");
     return hay.includes(q);
