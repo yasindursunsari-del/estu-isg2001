@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISG 2001 · Dönem Sonu 100 Soruluk Hazırlık Modülü · ESTÜ</title>
+  <style>
+    :root {
+      --navy: #2d3b45;
+      --blue: #0374b5;
+      --blue-h: #025b8e;
+      --green: #0b874b;
+      --red: #c62828;
+      --amber: #b45309;
+      --bg: #f5f6f7;
+      --surface: #ffffff;
+      --border: #c7cdd1;
+      --border-l: #e2e6ea;
+      --text: #2d3b45;
+      --muted: #5c6b77;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13.5px;
+      padding: 6px 12px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.12);
+    }
+    .topbar a:hover { background: rgba(255,255,255,0.22); }
+    .wrap {
+      max-width: 980px;
+      margin: 22px auto 48px;
+      padding: 0 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 20px 24px;
+      margin-bottom: 16px;
+    }
+    .mode-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #f5f6f7;
+      color: var(--text);
+      padding: 8px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { background: #e8ecef; }
+    .btn.primary { background: var(--blue); border-color: var(--blue); color: #fff; }
+    .btn.primary:hover { background: var(--blue-h); }
+    .btn.success { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn.danger { background: #fdeaea; border-color: #f5c2c7; color: var(--red); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin: 14px 0 4px;
+    }
+    .kpi {
+      background: #f8fafc;
+      border: 1px solid var(--border-l);
+      border-radius: 5px;
+      padding: 10px 12px;
+    }
+    .kpi b { font-size: 20px; display: block; color: var(--navy); }
+    .kpi span { font-size: 12px; color: var(--muted); }
+    .pills { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .pill {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--navy); border-color: var(--navy); color: #fff; font-weight: 600; }
+    .opt {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 11px 14px;
+      margin: 7px 0;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 14.5px;
+      color: var(--text);
+      transition: border-color 0.12s, background 0.12s;
+    }
+    .opt:hover:not(:disabled) { border-color: var(--blue); background: #f8fafc; }
+    .opt b { min-width: 22px; color: var(--blue); }
+    .opt.sel { border-color: var(--blue); background: #e0f2fe; }
+    .opt.ok { border-color: var(--green); background: #dcfce7; }
+    .opt.ok b { color: var(--green); }
+    .opt.bad { border-color: var(--red); background: #fdeaea; }
+    .opt.bad b { color: var(--red); }
+    .explain {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: #f0f9ff;
+      border-left: 4px solid var(--blue);
+      font-size: 13.5px;
+    }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .prog-bar { height: 7px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin: 10px 0 14px; }
+    .prog-fill { height: 100%; background: var(--green); transition: width 0.2s; }
+    .timer-badge {
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fde68a;
+    }
+    .q-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 14px;
+    }
+    .q-dot {
+      width: 30px;
+      height: 28px;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 4px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .q-dot.cur { border: 2px solid var(--blue); font-weight: 700; }
+    .q-dot.ok { background: #dcfce7; border-color: var(--green); color: #166534; }
+    .q-dot.bad { background: #fdeaea; border-color: var(--red); color: var(--red); }
+    .q-dot.sel { background: #e0f2fe; border-color: var(--blue); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a href="../index.html">← ISG 2001 Canvas Portalına Dön</a>
+      <strong>🎯 ISG 2001 · Dönem Sonu 100 Soruluk Hazırlık Modülü (8–14. Haftalar)</strong>
+    </div>
+    <div id="stuBadge" style="font-size:13px;opacity:.9;"></div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2 style="margin:0 0 4px;">ISG 2001 – İş Sağlığı ve Güvenliği I · 100 Soruluk Final Hazırlık Havuzu</h2>
+      <div style="font-size:13.5px;color:var(--muted);">8–14. haftaların tamamını kapsayan 100 soruluk resmi çalışma havuzu. Çalışma modunda açıklamalı tekrar yapabilir veya 20 soruluk rastgele deneme sınavına girebilirsiniz.</div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="mode-tabs">
+        <button class="btn primary" id="mStudy" onclick="setMode('study')">📖 Çalışma Modu (100 Soru)</button>
+        <button class="btn success" id="mExam" onclick="setMode('exam20')">⏱ 20 Soruluk Rastgele Deneme Sınavı</button>
+        <button class="btn danger" id="mWrong" onclick="setMode('wrong')">❌ Yanlışlarımı Tekrar Et</button>
+        <button class="btn" onclick="resetProgress()">↺ İlerlemeyi Sıfırla</button>
+      </div>
+    </section>
+
+    <section class="card" id="stageCard"></section>
+  </main>
+
+  <script>
+    const CFG = {"code":"ISG 2001","globalNs":"estu_isg2001_global.","localNs":"isg2001_pool100.","weeks":[8,9,10,11,12,13,14]};
+    const QUESTIONS = [{"id":1,"week":8,"topic":"Meslek Hastalıklarından Korunma","q":"Meslek hastalıklarından korunmada tehlikeli etkenin henüz çalışma ortamına girmeden kaynağında yok edilmesi, zararsız bir maddeyle değiştirilmesi veya aşılama ile hastalığın hiç ortaya çıkmamasının hedeflenmesi aşağıdaki koruma düzeylerinden hangisine girer?","o":["Birincil (Primer) koruma","İkincil (Sekonder) koruma","Üçüncül (Tersiyer) koruma","Dördüncül (Kuarterner) koruma","Rehabilitatif koruma"],"a":0,"w":"Birincil (primer) koruma, hastalık etkeni ile karşılaşmayı önleyerek hastalığın hiç ortaya çıkmamasını amaçlar (kaynakta kontrol, ikame, aşılama, işe giriş muayenesi)."},{"id":2,"week":8,"topic":"Meslek Hastalıklarından Korunma","q":"Meslek hastalıklarının henüz klinik belirti vermediği erken evrede yakalanabilmesi amacıyla yapılan periyodik sağlık muayeneleri, odyometri, solunum fonksiyon testi (SFT) ve biyolojik izleme taramaları hangi koruma basamağı kapsamında değerlendirilir?","o":["Primordiyal koruma","Birincil (Primer) koruma","İkincil (Sekonder) koruma","Üçüncül (Tersiyer) koruma","Yönetsel rehabilitasyon"],"a":2,"w":"İkincil (sekonder) koruma, maruziyet sonucu oluşan etkilenmenin erken tanı ve tarama testleriyle (periyodik muayene, odyometri, SFT, biyolojik izleme) tespit edilmesini kapsar."},{"id":3,"week":8,"topic":"Meslek Hastalıklarından Korunma","q":"Meslek hastalığı tanısı kesinleşmiş bir çalışanda kalıcı sakatlıkların ve komplikasyonların önlenmesi, uygun tedavi ve mesleki rehabilitasyonla çalışma yaşamına yeniden kazandırılması hangi koruma düzeyidir?","o":["Birincil koruma","İkincil koruma","Üçüncül (Tersiyer) koruma","Teknik kaynak kontrolü","Ortam gözetimi"],"a":2,"w":"Üçüncül (tersiyer) koruma, gelişmiş meslek hastalığının ilerlemesini durdurmayı, sakatlığı azaltmayı ve tıbbi/mesleki rehabilitasyonu hedefler."},{"id":4,"week":8,"topic":"Meslek Hastalıklarından Korunma","q":"6331 sayılı İş Sağlığı ve Güvenliği Kanunu ve ilgili yönetmeliğe göre, çalışanların periyodik sağlık muayeneleri tehlike sınıfları dikkate alınarak en geç hangi aralıklarda yenilenir?","o":["Az tehlikeli 3 yıl, tehlikeli 2 yıl, çok tehlikeli 1 yıl","Az tehlikeli 5 yıl, tehlikeli 3 yıl, çok tehlikeli 1 yıl","Az tehlikeli 6 yıl, tehlikeli 4 yıl, çok tehlikeli 2 yıl","Az tehlikeli 4 yıl, tehlikeli 2 yıl, çok tehlikeli 6 ay","Tüm tehlike sınıflarında standart olarak yılda 1 kez"],"a":1,"w":"İşyeri Hekimi ve Diğer Sağlık Personelinin Görev, Yetki, Sorumluluk ve Eğitimleri Hakkında Yönetmelik'e göre periyodik muayeneler az tehlikelide en geç 5, tehlikelide en geç 3, çok tehlikelide en geç 1 yılda bir yapılır."},{"id":5,"week":8,"topic":"Meslek Hastalıklarından Korunma","q":"Çocuk, genç ve gebe çalışanlar gibi özel politika gerektiren gruplarda periyodik sağlık muayeneleri en geç hangi sıklıkta tekrarlanmalıdır?","o":["En geç 3 ayda bir","En geç 6 ayda bir","En geç 1 yılda bir","En geç 2 yılda bir","En geç 3 yılda bir"],"a":1,"w":"Özel politika gerektiren gruplar (çocuk, genç, gebe/emziren çalışanlar vb.) için periyodik sağlık muayeneleri en geç 6 ayda bir yenilenir."},{"id":6,"week":8,"topic":"Meslek Hastalıklarından Korunma","q":"6331 sayılı İş Sağlığı ve Güvenliği Kanunu'nun 15. maddesine göre aşağıdakilerden hangisi çalışanların sağlık gözetimine tabi tutulmasının zorunlu olduğu durumlardan biri değildir?","o":["İşe girişlerinde","İş değişikliğinde","İş kazası veya meslek hastalığı sonrası işe dönüşlerinde talep etmeleri halinde","İşin devamı süresince tehlike sınıfına göre belirlenen düzenli aralıklarda","Yıllık ücretli izin dönüşünde her çalışan için talep aranmaksızın"],"a":4,"w":"6331 md. 15'te işe giriş, iş değişikliği, iş kazası/meslek hastalığı veya sağlık nedeniyle tekrarlanan işten uzaklaşmalardan sonra işe dönüşte talep halinde ve düzenli aralıklarda sağlık muayenesi öngörülür; standart yıllık izin dönüşü zorunlu değildir."},{"id":7,"week":8,"topic":"Meslek Hastalıklarından Korunma","q":"İşyerinde zararlı kimyasallara maruz kalan çalışanların kan, idrar veya soluk havasında etkenin kendisinin ya da metabolitlerinin ölçülmesi işlemine ne ad verilir?","o":["Ortam gözetimi","Biyolojik izleme","Ergonomik tarama","Antropometrik ölçüm","Epidemiyolojik sürveyans"],"a":1,"w":"Biyolojik izleme, çalışanın biyolojik materyallerinde (kan, idrar, soluk havası) kimyasal etkenin, metabolitinin veya erken biyolojik etkisinin ölçülmesidir."},{"id":8,"week":8,"topic":"Meslek Hastalıklarından Korunma","q":"Gürültülü işyerlerinde çalışanlarda işitme kaybının erken dönemde tespit edilmesi amacıyla uygulanan temel tıbbi tarama testi aşağıdakilerden hangisidir?","o":["Spirometri (Solunum fonksiyon testi)","Odyometri (İşitme testi)","Elektrokardiyografi (EKG)","Akciğer grafisi (PAAG)","Elektromiyografi (EMG)"],"a":1,"w":"Odyometri, gürültüye bağlı işitme kayıplarını (özellikle 4000 Hz çentiği) erken evrede saptamak için kullanılan temel tanı ve tarama yöntemidir."},{"id":9,"week":8,"topic":"Meslek Hastalıklarından Korunma","q":"Tozlu ortamlarda çalışanlarda silikozis ve kömür işçisi pnömokonyozu gibi mesleki akciğer hastalıklarının izlenmesinde standart olarak kullanılan radyolojik değerlendirme sistemi aşağıdakilerden hangisidir?","o":["WHO TNM Evreleme Sistemi","ILO Uluslararası Pnömokonyoz Radyografileri Sınıflandırması","Fine-Kinney Radyoloji Ölçeği","Glasgow Koma Skalası","ISO 45001 Akciğer Kodlaması"],"a":1,"w":"Pnömokonyoz tanısı ve takibinde akciğer grafileri ILO Uluslararası Pnömokonyoz Radyografileri Sınıflandırması'na göre yetkili okuyucularca değerlendirilir."},{"id":10,"week":8,"topic":"Meslek Hastalıklarından Korunma","q":"Meslek hastalıklarından korunmada uygulanan 'tıbbi korunma', 'teknik (mühendislik) korunma' ve 'kişisel korunma' yaklaşımları dikkate alındığında, aşağıdakilerden hangisi teknik korunma önlemlerine örnektir?","o":["İşe giriş sağlık muayenesi yapılması","Çalışanlara hepatit B aşısı uygulanması","Tozlu işlemde kapalı sistem ve lokal egzoz havalandırma kurulması","Çalışanlara FFP3 toz maskesi dağıtılması","Periyodik kan kurşun düzeyi ölçümü yapılması"],"a":2,"w":"Kapalı sistem ve lokal egzoz havalandırma çalışma ortamındaki etkeni kontrol eden teknik (mühendislik) korunma önlemleridir; muayene/aşı tıbbi, maske ise kişisel korunmadır."},{"id":11,"week":8,"topic":"Meslek Hastalıklarından Korunma","q":"Kurşunla çalışılan bir akü fabrikasında çalışanların kanda kurşun düzeyi ile idrarda delta-aminolevülinik asit (ALA) takibinin yapılması, meslek hastalıklarından korunmada hangi yöntem grubuna girer?","o":["Kaynakta mühendislik kontrolü","Tıbbi korunma ve biyolojik izleme","Kişisel koruyucu donanım kullanımı","Genel havalandırma uygulaması","İkame (yerine koyma) yöntemi"],"a":1,"w":"Kan kurşun düzeyi ve idrar ALA ölçümü, etkilenmeyi erken aşamada belirleyen tıbbi korunma (biyolojik izleme) uygulamasıdır."},{"id":12,"week":8,"topic":"Meslek Hastalıklarından Korunma","q":"İşe giriş sağlık muayenelerinin meslek hastalıklarından korunmadaki temel amacı aşağıdakilerden hangisidir?","o":["Yalnızca çalışanın geçmiş sigorta prim gün sayısını doğrulamak","Çalışanın sağlık durumunu ve fiziksel kapasitesini yapacağı işin riskleriyle eşleştirerek uygun işe yerleştirmeyi sağlamak","İşyerindeki tüm teknik havalandırma sistemlerinin yerine geçmek","Meslek hastalığı tespit edildiğinde iş sözleşmesini doğrudan feshetmek","Yalnızca çok tehlikeli işyerlerinde KKD maliyetini azaltmak"],"a":1,"w":"İşe giriş muayenesi, kişinin sağlık ve fizyolojik özelliklerini işin gerekleriyle karşılaştırıp uygun işe yerleştirilmesini ve başlangıç (bazal) sağlık verilerinin kaydedilmesini sağlar."},{"id":13,"week":8,"topic":"Meslek Hastalıklarından Korunma","q":"Meslek hastalıklarının önlenmesinde 'işe uygun çalışan seçimi' yanında, çalışma ortamındaki gürültü, toz ve gaz konsantrasyonlarının düzenli ölçülmesi ve sınır değerlerle karşılaştırılması ne olarak adlandırılır?","o":["Tıbbi rehabilitasyon","Çalışma ortamı gözetimi (İş hijyeni ölçümleri)","Klinik tanı süreci","Psikometrik değerlendirme","Maluliyet tespiti"],"a":1,"w":"Ortam gözetimi (iş hijyeni ölçümleri), çalışma ortamındaki fiziksel, kimyasal ve biyolojik etkenlerin düzenli ölçülerek maruziyet sınır değerlerinin altında tutulmasını sağlar."},{"id":14,"week":8,"topic":"Meslek Hastalıklarından Korunma","q":"6331 sayılı Kanun'a göre sağlık gözetiminden doğan maliyetler ile bu gözetimden kaynaklı her türlü ek giderin karşılanması ve çalışanların sağlık bilgilerinin gizliliği konusunda doğru ifade aşağıdakilerden hangisidir?","o":["Maliyetler çalışan ve işveren arasında eşit paylaşılır; veriler insan kaynaklarına açık tutulur.","Maliyetler işverence karşılanır, çalışana yansıtılamaz; sağlık bilgileri gizli tutulur.","Maliyetler SGK tarafından ödenir; işveren yalnızca sevk belgesi düzenler.","Maliyetler ilk girişte çalışandan kesilir; periyodik muayeneler işverene aittir.","Sağlık muayene sonuçları işyeri ilan panosunda şeffaflık gereği yayımlanır."],"a":1,"w":"6331 md. 15/4-5 uyarınca sağlık gözetiminden doğan tüm maliyet işverence karşılanır, çalışana yansıtılamaz ve sağlık muayenesi yaptırılan çalışanın özel hayatı ve itibarı korunarak bilgiler gizli tutulur."},{"id":15,"week":9,"topic":"Fiziksel ve Kimyasal Risk Etmenleri","q":"Çalışanların Gürültü ile İlgili Risklerden Korunmalarına Dair Yönetmelik'e göre günlük gürültü maruziyetinde en düşük maruziyet eylem değeri, en yüksek maruziyet eylem değeri ve maruziyet sınır değeri sırasıyla kaç dB(A)'dır?","o":["75 dB(A) – 80 dB(A) – 85 dB(A)","80 dB(A) – 85 dB(A) – 87 dB(A)","82 dB(A) – 85 dB(A) – 90 dB(A)","80 dB(A) – 87 dB(A) – 92 dB(A)","70 dB(A) – 80 dB(A) – 87 dB(A)"],"a":1,"w":"Yönetmelik md. 5'e göre en düşük maruziyet eylem değeri 80 dB(A), en yüksek maruziyet eylem değeri 85 dB(A) ve maruziyet sınır değeri (kulak koruyucunun etkisi dikkate alınarak) 87 dB(A)'dır."},{"id":16,"week":9,"topic":"Fiziksel ve Kimyasal Risk Etmenleri","q":"Gürültü maruziyetinde işverenin kulak koruyucu donanımları çalışanların kullanımına hazır bulundurması ve çalışanların bu koruyucuları kullanmasının zorunlu hale gelmesi sırasıyla hangi değerlerde başlar?","o":["75 dB(A)'da hazır bulundurma, 80 dB(A)'da zorunlu kullanım","80 dB(A)'ı aştığında hazır bulundurma, 85 dB(A)'a ulaştığında veya aştığında zorunlu kullanım","85 dB(A)'ı aştığında hazır bulundurma, 87 dB(A)'ı aştığında zorunlu kullanım","80 dB(A)'da zorunlu kullanım, 87 dB(A)'da işin durdurulması","Yalnızca 87 dB(A) aşıldığında hazır bulundurma ve zorunlu kullanım"],"a":1,"w":"Gürültü maruziyeti 80 dB(A)'ı aştığında işveren kulak koruyucularını hazır bulundurur; 85 dB(A)'a ulaştığında veya aştığında ise kulak koruyucularının kullanılması zorunludur."},{"id":17,"week":9,"topic":"Fiziksel ve Kimyasal Risk Etmenleri","q":"Çalışanların Titreşimle İlgili Risklerden Korunmalarına Dair Yönetmelik'e göre 8 saatlik çalışma süresi için el-kol titreşiminde günlük maruziyet eylem değeri ve sınır değeri sırasıyla kaç m/s²'dir?","o":["0,5 m/s² ve 1,15 m/s²","1,0 m/s² ve 2,5 m/s²","2,5 m/s² ve 5,0 m/s²","3,0 m/s² ve 6,0 m/s²","5,0 m/s² ve 10,0 m/s²"],"a":2,"w":"El-kol titreşimi için günlük maruziyet eylem değeri 2,5 m/s², günlük maruziyet sınır değeri 5 m/s²'dir (tüm vücut titreşiminde ise 0,5 ve 1,15 m/s²)."},{"id":18,"week":9,"topic":"Fiziksel ve Kimyasal Risk Etmenleri","q":"Titreşim yönetmeliğine göre iş makinesi veya traktör operatörlerinde sık görülen tüm vücut titreşimi için 8 saatlik günlük maruziyet eylem değeri ve maruziyet sınır değeri sırasıyla nedir?","o":["0,5 m/s² ve 1,15 m/s²","1,15 m/s² ve 2,5 m/s²","2,5 m/s² ve 5,0 m/s²","0,25 m/s² ve 0,75 m/s²","1,5 m/s² ve 3,5 m/s²"],"a":0,"w":"Tüm vücut titreşimi için günlük maruziyet eylem değeri 0,5 m/s², günlük maruziyet sınır değeri 1,15 m/s²'dir."},{"id":19,"week":9,"topic":"Fiziksel ve Kimyasal Risk Etmenleri","q":"Çalışma ortamında termal konfor koşullarını belirleyen temel dört çevresel parametre aşağıdakilerin hangisinde doğru olarak birlikte verilmiştir?","o":["Hava sıcaklığı, bağıl nem, hava akım hızı ve radyant ısı","Aydınlatma şiddeti, gürültü düzeyi, hava sıcaklığı ve basınç","Hava sıcaklığı, toz konsantrasyonu, bağıl nem ve oksijen oranı","Radyant ısı, titreşim ivmesi, hava akım hızı ve gürültü","Bağıl nem, atmosfer basıncı, aydınlatma ve karbonmonoksit düzeyi"],"a":0,"w":"Termal konforun dört temel çevresel bileşeni hava sıcaklığı, havanın bağıl nemi, hava akım hızı ve radyant (ışıyan) ısıdır."},{"id":20,"week":9,"topic":"Fiziksel ve Kimyasal Risk Etmenleri","q":"Aşağıdaki radyasyon türlerinden hangisi atomlardan elektron koparabilme enerjisine sahip olan 'iyonlaştırıcı radyasyon' grubunda yer alır?","o":["Radyo dalgaları","Mikrodalga radyasyonu","Kızılötesi (IR) ışınlar","Gama (γ) ve X-ışınları","Görünür ışık"],"a":3,"w":"Alfa, beta, gama, X-ışınları ve nötronlar iyonlaştırıcı radyasyondur; radyo dalgaları, mikrodalga, kızılötesi ve görünür ışık iyonlaştırıcı olmayan radyasyon grubundadır."},{"id":21,"week":9,"topic":"Fiziksel ve Kimyasal Risk Etmenleri","q":"Dalgıçlar ve basınçlı tünel (keson) çalışanlarında yüksek basınçlı ortamdan normal atmosfer basıncına hızla çıkılması sonucu kanda azot kabarcıklarının oluşmasıyla ortaya çıkan sağlık sorunu aşağıdakilerden hangisidir?","o":["Beyaz parmak sendromu","Dekompresyon hastalığı (Vurgun)","Karpal tünel sendromu","Bisinozis","Termal senkop"],"a":1,"w":"Yüksek basınçtan ani düşüşle dokularda çözünmüş azotun gaz kabarcığına dönüşmesi dekompresyon hastalığına (vurgun) yol açar."},{"id":22,"week":9,"topic":"Fiziksel ve Kimyasal Risk Etmenleri","q":"Çalışma ortamındaki aydınlatma şiddetini ölçmek için kullanılan birim ve ölçüm cihazı aşağıdakilerin hangisinde doğru eşleştirilmiştir?","o":["Desibel (dB) – Dozimetre","Lüks (lux) – Lüksmetre","Hertz (Hz) – Anemometre","Paskal (Pa) – Barometre","Sievert (Sv) – Higrometre"],"a":1,"w":"Aydınlatma şiddeti birimi lüks (lux) olup ölçüm cihazı lüksmetredir. Anemometre hava akım hızını, higrometre nemi, barometre basıncı ölçer."},{"id":23,"week":9,"topic":"Fiziksel ve Kimyasal Risk Etmenleri","q":"Kimyasal maddelerin güvenli kullanımı için tedarikçiler tarafından hazırlanan Güvenlik Bilgi Formları (GBF / SDS), ulusal ve uluslararası standartlara göre kaç ana bölümden oluşur?","o":["8 bölüm","10 bölüm","12 bölüm","16 bölüm","20 bölüm"],"a":3,"w":"Kimyasalların Kaydı, Değerlendirilmesi, İzni ve Kısıtlanması (KKDİK) ve GHS/CLP standartlarına göre Güvenlik Bilgi Formları (GBF/SDS) standart olarak 16 bölümden oluşur."},{"id":24,"week":9,"topic":"Fiziksel ve Kimyasal Risk Etmenleri","q":"Kimyasal maruziyet sınır değerlerinde 'TWA (Zaman Ağırlıklı Ortalama)' ve 'STEL (Kısa Süreli Maruziyet Sınır Değeri)' kavramları sırasıyla hangi referans süreler için tanımlanır?","o":["TWA: 8 saat, STEL: 15 dakika","TWA: 4 saat, STEL: 30 dakika","TWA: 12 saat, STEL: 5 dakika","TWA: 8 saat, STEL: 60 dakika","TWA: 24 saat, STEL: 15 dakika"],"a":0,"w":"TWA (Time Weighted Average) 8 saatlik günlük çalışma süresi için zaman ağırlıklı ortalama sınır değeri, STEL ise başka bir süre belirtilmedikçe 15 dakikalık kısa süreli maruziyet sınır değeridir."},{"id":25,"week":9,"topic":"Fiziksel ve Kimyasal Risk Etmenleri","q":"Kimyasal maddelerin insan vücuduna giriş yolları arasında, işyerlerinde gaz, buhar, sis ve solunabilir tozların geniş akciğer yüzeyi üzerinden kana hızlıca geçmesi nedeniyle en sık ve en tehlikeli olan yol hangisidir?","o":["Sindirim (ağız) yolu","Solunum yolu","Göz mukozası yolu","Sağlam deri yolu","Kulak kanalı yolu"],"a":1,"w":"İşyerlerinde kimyasalların vücuda en sık ve en hızlı giriş yolu solunum yoludur; alveollerin geniş yüzeyi kimyasalların kana hızla karışmasına neden olur."},{"id":26,"week":9,"topic":"Fiziksel ve Kimyasal Risk Etmenleri","q":"Akciğerlerin en derin kesimi olan alveollere kadar ulaşarak pnömokonyozlara yol açabilen 'solunabilir toz' taneciklerinin aerodinamik çapı genel olarak hangi aralıktadır?","o":["50 – 100 mikron arası","20 – 50 mikron arası","0,5 – 5 mikron (5 mikrondan küçük)","10 – 25 mikron arası","100 mikrondan büyük"],"a":2,"w":"Biyolojik olarak akciğer alveollerine ulaşabilen solunabilir tozlar genellikle 0,5–5 mikron (5 µm altı) büyüklüğündeki partiküllerdir."},{"id":27,"week":9,"topic":"Fiziksel ve Kimyasal Risk Etmenleri","q":"Kandaki hemoglobine oksijenden yaklaşık 200-250 kat daha yüksek afinite ile bağlanarak karboksihemoglobin oluşturan ve dokuların oksijenlenmesini engelleyen kimyasal boğucu gaz aşağıdakilerden hangisidir?","o":["Azot (N₂)","Metan (CH₄)","Karbonmonoksit (CO)","Helyum (He)","Argon (Ar)"],"a":2,"w":"Karbonmonoksit (CO) hemoglobine oksijenden çok daha güçlü bağlanarak kimyasal boğucu etki gösterir; azot, metan, helyum ve argon basit boğucu gazlardır."},{"id":28,"week":9,"topic":"Fiziksel ve Kimyasal Risk Etmenleri","q":"Çalışma ortamında hem kanserojen (lösemi etkeni) olması hem de kemik iliğini baskılaması nedeniyle çok sıkı sınır değerlere tabi tutulan aromatik hidrokarbon çözücü aşağıdakilerden hangisidir?","o":["Benzen","Kalsiyum karbonat","Sodyum klorür","Oksijen","Su buharı"],"a":0,"w":"Benzen, kemik iliği baskılanması (aplastik anemi) ve akut miyeloid lösemi (AML) ile güçlü ilişkisi kanıtlanmış Grup 1 kanserojen aromatik çözücüdür."},{"id":29,"week":9,"topic":"Fiziksel ve Kimyasal Risk Etmenleri","q":"Kimyasalların sınıflandırılması ve etiketlenmesinde (SEA/CLP) 'CMR' kısaltması aşağıdaki tehlike özelliklerinden hangilerini ifade eder?","o":["Cilt tahriş edici, Metaller için aşındırıcı, Radyoaktif","Kanserojen, Mutajen ve Üreme için toksik","Canlılar için zararsız, Mekanik dayanımlı, Reaktif","Çok yanıcı, Mikrobiyolojik, Rüzgârla dağılan","Çevreye zararsız, Metalik, Renksiz"],"a":1,"w":"CMR; Carcinogenic (Kanserojen), Mutagenic (Mutajen) ve Reprotoxic (Üreme için toksik) özellikli en yüksek öncelikli tehlikeli kimyasalları tanımlar."},{"id":30,"week":10,"topic":"Biyolojik, Psikososyal ve Ergonomik Riskler","q":"Biyolojik Etkenlere Maruziyet Risklerinin Önlenmesi Hakkında Yönetmelik'e göre insanda ağır hastalıklara neden olan, çalışanlar için ciddi tehlike oluşturan, topluma yayılma riski yüksek olan ancak etkili korunma ve tedavi yöntemi bulunmayan biyolojik etkenler hangi grupta yer alır?","o":["Grup 1 biyolojik etkenler","Grup 2 biyolojik etkenler","Grup 3 biyolojik etkenler","Grup 4 biyolojik etkenler","Grup 5 biyolojik etkenler"],"a":3,"w":"Yönetmeliğe göre biyolojik etkenler 4 gruba ayrılır; Grup 4 en ağır hastalıklara yol açan, yayılma riski yüksek ve genellikle etkili korunma/tedavisi bulunmayan etkenlerdir (ör. Ebola, Kırım-Kongo virüsleri)."},{"id":31,"week":10,"topic":"Biyolojik, Psikososyal ve Ergonomik Riskler","q":"Biyolojik etkenlerin sınıflandırılmasında 'insanda hastalığa yol açma ihtimali bulunmayan' etkenler hangi grupta sınıflandırılır?","o":["Grup 1","Grup 2","Grup 3","Grup 4","Grup 0"],"a":0,"w":"Grup 1 biyolojik etkenler, insanda hastalığa yol açma ihtimali bulunmayan en düşük riskli biyolojik etkenlerdir."},{"id":32,"week":10,"topic":"Biyolojik, Psikososyal ve Ergonomik Riskler","q":"Sağlık çalışanları, mezbaha ve hayvancılık işçileri, laboratuvar personeli ve atık toplama işçileri aşağıdaki risk etmeni gruplarından özellikle hangisine yüksek düzeyde maruz kalır?","o":["Yalnızca iyonlaştırıcı radyasyon riskleri","Biyolojik risk etmenleri","Yüksek basınç (dekompresyon) riskleri","Yalnızca termal radyant ısı riskleri","Yalnızca akustik şok riskleri"],"a":1,"w":"Sağlık kurumları, klinik/veteriner laboratuvarlar, tarım-hayvancılık, mezbahalar ve atık/kanalizasyon işleri biyolojik risk etmenlerinin (virüs, bakteri, mantar, parazit) en yoğun görüldüğü alanlardır."},{"id":33,"week":10,"topic":"Biyolojik, Psikososyal ve Ergonomik Riskler","q":"Hayvanlardan insanlara doğrudan veya dolaylı yollarla bulaşabilen şarbon (antraks), bruselloz ve kuduz gibi mesleki enfeksiyon hastalıklarına genel olarak ne ad verilir?","o":["Pnömokonyozlar","Zoonozlar","Dermatitler","Nöropatiler","Ototoksisiteler"],"a":1,"w":"Omurgalı hayvanlardan insanlara doğal yollarla bulaşabilen enfeksiyonlara zoonoz (zoonotik hastalık) denir."},{"id":34,"week":10,"topic":"Biyolojik, Psikososyal ve Ergonomik Riskler","q":"Biyolojik etkenlere maruziyet riski bulunan işyerlerinde etkili aşısı mevcut olan bir biyolojik etkene karşı çalışanlara bağışıklama (aşılama) yapılmasıyla ilgili doğru ifade hangisidir?","o":["Aşı giderleri çalışanın maaşından kesilir.","İşveren, bağışıklığı olmayan çalışanlar için etkili aşıları ücretsiz olarak temin eder ve çalışanları aşılamanın yararları ve sakıncaları hakkında bilgilendirir.","Aşılama yalnızca Grup 1 etkenler için zorunludur.","Aşılama yapıldıktan sonra el hijyeni ve koruyucu ekipman kullanımı tamamen bırakılır.","Aşılama yalnızca iş kazası geçiren çalışanlara uygulanır."],"a":1,"w":"Yönetmelik gereği etkili aşı varsa işveren bağışıklığı bulunmayan çalışanlara aşıyı ücretsiz sağlar, aşılanma/aşılanmama sonuçları hakkında bilgilendirme yapar."},{"id":35,"week":10,"topic":"Biyolojik, Psikososyal ve Ergonomik Riskler","q":"İşyerinde bir veya birkaç kişi tarafından diğer bir çalışana yönelik olarak sistematik, kasıtlı ve belirli bir süre boyunca tekrarlanan yıldırma, dışlama, küçük düşürme ve bezdirme davranışlarına ne ad verilir?","o":["Ergonomik yorgunluk","Mobbing (İşyerinde psikolojik taciz)","Akut travma","Bilişsel ergonomi","İş rotasyonu"],"a":1,"w":"Mobbing (işyerinde psikolojik taciz), belirli bir süre boyunca sistematik ve kasıtlı biçimde uygulanan yıldırma, dışlama ve aşağılama davranışlarıdır."},{"id":36,"week":10,"topic":"Biyolojik, Psikososyal ve Ergonomik Riskler","q":"Christina Maslach tarafından tanımlanan ve özellikle yoğun insan ilişkisi gerektiren mesleklerde kronik iş stresine bağlı gelişen 'tükenmişlik (burnout) sendromu'nun üç temel boyutu aşağıdakilerden hangisidir?","o":["Duygusal tükenme, duyarsızlaşma ve kişisel başarı hissinde azalma","İşitme kaybı, bel ağrısı ve görme bozukluğu","Uykusuzluk, hipertansiyon ve kan şekeri düşüklüğü","Aşırı motivasyon, yüksek özgüven ve hızlı karar verme","Kas spazmı, eklem sertliği ve el uyuşması"],"a":0,"w":"Maslach Tükenmişlik Modeli üç boyuttan oluşur: duygusal tükenme, duyarsızlaşma (depersonalizasyon) ve kişisel başarı hissinde azalma."},{"id":37,"week":10,"topic":"Biyolojik, Psikososyal ve Ergonomik Riskler","q":"Robert Karasek'in 'İş Talebi – Kontrol (Job Demand–Control)' modeline göre çalışanlarda en yüksek düzeyde iş stresi (yüksek gerilim) hangi çalışma koşulunda ortaya çıkar?","o":["İş taleplerinin düşük, iş üzerindeki kontrolün yüksek olduğu durumda","İş taleplerinin yüksek, iş üzerindeki karar serbestisi ve kontrolün düşük olduğu durumda","Hem iş taleplerinin hem de iş üzerindeki kontrolün düşük olduğu durumda","Hem iş taleplerinin hem de sosyal desteğin yüksek olduğu durumda","İş taleplerinin bulunmadığı serbest çalışma durumunda"],"a":1,"w":"Karasek modeline göre yüksek iş talebi (iş yükü/zaman baskısı) ile düşük karar serbestisi/kontrol birleştiğinde en yüksek psikososyal gerilim (stres) oluşur."},{"id":38,"week":10,"topic":"Biyolojik, Psikososyal ve Ergonomik Riskler","q":"4857 sayılı İş Kanunu'nun 69. maddesine göre çalışma hayatında 'gece' dönemi en geç saat kaçta başlayıp en erken saat kaçta sona erer ve işçilerin gece çalışmaları kural olarak en fazla kaç saat olabilir?","o":["21.00 – 05.00 arası; en fazla 8 saat","20.00 – 06.00 arası; kural olarak en fazla 7,5 saat","22.00 – 07.00 arası; en fazla 9 saat","19.00 – 06.00 arası; en fazla 11 saat","23.00 – 06.00 arası; en fazla 6 saat"],"a":1,"w":"4857 md. 69'a göre gece en geç 20.00'de başlayıp en erken 06.00'da biten en fazla 11 saatlik dönemdir; gece çalışmaları kural olarak 7,5 saati geçemez (turizm, özel güvenlik, sağlık gibi istisnalar hariç)."},{"id":39,"week":10,"topic":"Biyolojik, Psikososyal ve Ergonomik Riskler","q":"İnsanın anatomik, fizyolojik ve psikolojik özelliklerini dikkate alarak 'işin insana uyumunu' sağlamayı hedefleyen bilim dalı aşağıdakilerden hangisidir?","o":["Toksikoloji","Ergonomi","Mikrobiyoloji","Epidemiyoloji","Patoloji"],"a":1,"w":"Ergonomi (Yunanca ergon=iş, nomos=yasa), çalışanı işe zorlamak yerine işi, araçları ve çalışma ortamını insanın yetenek ve sınırlarına uyarlamayı amaçlar."},{"id":40,"week":10,"topic":"Biyolojik, Psikososyal ve Ergonomik Riskler","q":"Çalışma istasyonlarının, sandalyelerin, tezgâh yüksekliklerinin ve el aletlerinin tasarımında insan vücut ölçülerini ve oranlarını inceleyen ergonomi alt disiplini hangisidir?","o":["Antropometri","Bakteriyoloji","Odyoloji","Radyometri","Psikometri"],"a":0,"w":"Antropometri, insan vücudunun statik ve dinamik boyutlarını ölçerek çalışma ortamı ve ekipmanlarının insan ölçülerine göre tasarlanmasını sağlar."},{"id":41,"week":10,"topic":"Biyolojik, Psikososyal ve Ergonomik Riskler","q":"Ekranlı Araçlarla Çalışmalarda Sağlık ve Güvenlik Önlemleri Hakkında Yönetmelik'e ve temel ofis ergonomisi ilkelerine göre bilgisayar monitörünün konumu nasıl olmalıdır?","o":["Monitörün üst kenarı çalışanın göz hizasında veya hafifçe altında, göz-ekran mesafesi yaklaşık 50–70 cm olmalıdır.","Monitör, boyun geriye doğru 45° bükülecek şekilde baş hizasının üzerinde konumlandırılmalıdır.","Monitör, parlamayı artırmak amacıyla doğrudan pencerenin karşısına yerleştirilmelidir.","Monitör, klavyeden ayrılarak yan masaya en az 60° açıyla konulmalıdır.","Göz-ekran mesafesi 20 cm'yi geçmeyecek şekilde yakın tutulmalıdır."],"a":0,"w":"Ergonomik ekran yerleşiminde ekran üst kenarı göz hizasında (veya hafifçe altında), göz-ekran mesafesi 50–70 cm olmalı ve pencereden doğrudan parlama/yansıma önlenmelidir."},{"id":42,"week":10,"topic":"Biyolojik, Psikososyal ve Ergonomik Riskler","q":"Elle yük kaldırma ve taşıma işlerinde bel ve omurga yaralanmalarını (disk hernisi vb.) önlemek için uygulanması gereken doğru kaldırma tekniği aşağıdakilerden hangisidir?","o":["Dizler düz tutulup belden öne doğru bükülerek yük hızlıca çekilmelidir.","Yük vücuttan mümkün olduğunca uzakta tutularak tek elle kaldırılmalıdır.","Dizler bükülüp sırt dik tutularak, yük gövdeye yakın biçimde bacak kaslarının gücüyle kaldırılmalıdır.","Yük kaldırılırken gövde mutlaka sağa veya sola doğru döndürülmelidir.","Ayaklar birbirine tamamen bitişik tutularak ağırlık merkezinin daraltılması sağlanmalıdır."],"a":2,"w":"Güvenli elle kaldırmada ayaklar omuz genişliğinde açılır, dizler bükülür, sırt doğal/dik pozisyonda tutulur, yük gövdeye yakın kavranır ve dönme hareketi belden değil ayaklarla yapılır."},{"id":43,"week":10,"topic":"Biyolojik, Psikososyal ve Ergonomik Riskler","q":"Tekrarlayıcı el bileği hareketleri, yoğun klavye/fare kullanımı veya titreşimli el aletleriyle çalışma sonucu el bileğindeki median sinirin sıkışmasıyla ortaya çıkan mesleki kas-iskelet rahatsızlığı hangisidir?","o":["Karpal tünel sendromu","Silikozis","Dekompresyon hastalığı","Mezotelyoma","Bruselloz"],"a":0,"w":"Karpal tünel sendromu, el bileğindeki karpal tünel içinde median sinirin sıkışması sonucu başparmak, işaret ve orta parmakta uyuşma, karıncalanma ve güç kaybı ile seyreder."},{"id":44,"week":10,"topic":"Biyolojik, Psikososyal ve Ergonomik Riskler","q":"Aşağıdakilerden hangisi işyerinde psikososyal risk etmenlerini azaltmaya yönelik örgütsel düzeyde bir önlem değildir?","o":["Görev tanımlarının ve yetki-sorumluluk sınırlarının açıkça belirlenmesi","Çalışanların karar alma süreçlerine katılımının desteklenmesi","Adil iş yükü dağılımı ve öngörülebilir vardiya planlaması yapılması","Şiddet ve psikolojik tacize (mobbing) karşı sıfır tolerans politikası uygulanması","Çalışanların çalışma ortamındaki gürültü ve iş yükünü tek başlarına sineye çekmelerinin beklenmesi"],"a":4,"w":"Psikososyal risklerin yönetimi örgütsel önlemlerle (açık rol tanımı, katılım, adil iş yükü, mobbing karşıtı politika) yapılır; sorunları çalışanın tek başına göğüslemesini beklemek önlem değildir."},{"id":45,"week":11,"topic":"Risk Değerlendirme Süreci","q":"İş Sağlığı ve Güvenliği Risk Değerlendirmesi Yönetmeliği'ne göre risk değerlendirmesinin yenilenme süreleri çok tehlikeli, tehlikeli ve az tehlikeli işyerlerinde sırasıyla en geç kaç yıldır?","o":["1 yıl – 3 yıl – 5 yıl","2 yıl – 4 yıl – 6 yıl","1 yıl – 2 yıl – 3 yıl","3 yıl – 5 yıl – 7 yıl","6 ay – 2 yıl – 4 yıl"],"a":1,"w":"Risk Değerlendirmesi Yönetmeliği md. 12'ye göre yapılmış olan risk değerlendirmesi çok tehlikeli işyerlerinde en geç 2, tehlikeli işyerlerinde en geç 4, az tehlikeli işyerlerinde en geç 6 yılda bir yenilenir."},{"id":46,"week":11,"topic":"Risk Değerlendirme Süreci","q":"Risk Değerlendirmesi Yönetmeliği'ne göre aşağıdakilerden hangisi periyodik yenileme süresi dolmadan risk değerlendirmesinin kısmen veya tamamen yenilenmesini gerektiren durumlardan biri değildir?","o":["İşyerinin taşınması veya binalarda değişiklik yapılması","İşyerinde uygulanan teknoloji, kullanılan madde ve ekipmanlarda değişiklikler meydana gelmesi","İş kazası, meslek hastalığı veya ramak kala olay meydana gelmesi","Çalışma ortamı ölçüm ve sağlık gözetimi sonuçlarına göre gerekli görülmesi","İşyerinin yalnızca ticari unvanının değişmesi ve faaliyetin aynen sürmesi"],"a":4,"w":"Taşınma, teknoloji/madde değişikliği, üretim yöntemi değişikliği, iş kazası/meslek hastalığı/ramak kala olay, sınır değer değişikliği ve işyeri dışı yeni tehlikeler yenileme nedenidir; faaliyet değişmeden sadece unvan değişikliği tek başına risk faktörünü değiştirmez."},{"id":47,"week":11,"topic":"Risk Değerlendirme Süreci","q":"İş Sağlığı ve Güvenliği Risk Değerlendirmesi Yönetmeliği'ne göre oluşturulan risk değerlendirmesi ekibinde aşağıdakilerden hangisinin bulunması zorunlu değildir?","o":["İşveren veya işveren vekili","İşyerinde sağlık ve güvenlik hizmetini yürüten iş güvenliği uzmanları ile işyeri hekimleri","İşyerindeki çalışan temsilcileri ve destek elemanları","İşyerindeki bütün birimleri temsil edecek şekilde belirlenen, yürütülen çalışmalar ve tehlikeler hakkında bilgi sahibi çalışanlar","Bölge Çalışma ve İş Kurumu (İŞKUR) il müdürü"],"a":4,"w":"Risk değerlendirmesi ekibi işyeri içi aktörlerden (işveren/vekili, İGU, işyeri hekimi, çalışan temsilcileri, destek elemanları, bilgili çalışanlar) oluşur; İŞKUR il müdürü ekibin üyesi değildir."},{"id":48,"week":11,"topic":"Risk Değerlendirme Süreci","q":"Risk değerlendirmesi çalışmalarının genel uygulama aşamaları doğru sırayla aşağıdakilerden hangisidir?","o":["Dokümantasyon → Tehlikelerin tanımlanması → Risk kontrol adımları → Yenileme → Hazırlık","Tasarım ve hazırlık → Tehlikelerin tanımlanması → Risklerin belirlenmesi ve analizi → Risk kontrol tedbirlerinin kararlaştırılması → Dokümantasyon ve yenileme","Risklerin analizi → Dokümantasyon → Tehlikelerin tanımlanması → Hazırlık → Yenileme","KKD dağıtımı → Tehlikelerin tanımlanması → Yenileme → Dokümantasyon → Hazırlık","Tehlikelerin tanımlanması → Yenileme → Hazırlık → Risk analizi → Dokümantasyon"],"a":1,"w":"Risk değerlendirmesi beş sistematik aşamada yürütülür: hazırlık/ekip oluşturma, tehlikelerin tanımlanması, risklerin belirlenmesi ve analizi, risk kontrol adımları, dokümantasyon ve yenileme."},{"id":49,"week":11,"topic":"Risk Değerlendirme Süreci","q":"5×5 L-Tipi Karar Matrisi yönteminde risk skoru (R) hangi iki parametrenin çarpımı ile hesaplanır?","o":["Olasılık × Şiddet","Frekans × Maliyet","Süre × Çalışan Sayısı","Olasılık × Tespit Edilebilirlik","Şiddet × Maruziyet Sınırı"],"a":0,"w":"5×5 L-Tipi Matris yönteminde Risk Skoru = Olasılık (1–5) × Şiddet (1–5) formülüyle 1 ile 25 arasında hesaplanır."},{"id":50,"week":11,"topic":"Risk Değerlendirme Süreci","q":"Fine-Kinney risk değerlendirme yönteminde risk skoru (R) hangi üç parametrenin çarpımıyla elde edilir?","o":["Olasılık × Şiddet × Maliyet","İhtimal × Frekans × Şiddet","Frekans × Tespit Edilebilirlik × Süre","Şiddet × Çalışan Sayısı × Eğitim Düzeyi","Olasılık × KKD Etkinliği × Frekans"],"a":1,"w":"Fine-Kinney yönteminde Risk = İhtimal (0,1–10) × Frekans (0,5–10) × Şiddet (1–100) çarpımıyla hesaplanır."},{"id":51,"week":11,"topic":"Risk Değerlendirme Süreci","q":"Fine-Kinney yönteminde hesaplanan risk skorunun 400'ün üzerinde (R > 400) çıkması durumunda alınması gereken aksiyon nedir?","o":["Önemsiz risktir; herhangi bir önlem alınmasına gerek yoktur.","Olası risktir; yalnızca gözetim altında tutulması yeterlidir.","Tolerans gösterilemez (çok yüksek) risktir; gerekli önlemler alınıncaya kadar çalışma derhal durdurulmalıdır.","Orta düzey risktir; yıllık bakım döneminde ele alınır.","Düşük risktir; çalışanlara sözlü uyarı yapılması yeterlidir."],"a":2,"w":"Fine-Kinney ölçeğinde R > 400 'Tolerans gösterilemez / Çok yüksek risk' sınıfındadır ve gerekli önlemler alınana kadar işin derhal durdurulması gerekir."},{"id":52,"week":11,"topic":"Risk Değerlendirme Süreci","q":"Kimya ve proses endüstrisinde 'yok, daha fazla, daha az, tersi' gibi kılavuz kelimeler (guide words) kullanarak basınç, sıcaklık ve akış gibi parametrelerdeki sapmaları ekip halinde sistematik olarak inceleyen risk analiz yöntemi hangisidir?","o":["5×5 L-Matris","HAZOP (Tehlike ve İşletilebilirlik Çalışması)","Kontrol Listesi (Checklist)","İş Güvenliği Analizi (JSA)","Biyolojik İzleme"],"a":1,"w":"HAZOP (Hazard and Operability Study), özellikle kimya ve proses tesislerinde tasarım/işletme sapmalarını kılavuz kelimeler yardımıyla inceleyen sistematik bir yöntemdir."},{"id":53,"week":11,"topic":"Risk Değerlendirme Süreci","q":"Hata Türleri ve Etkileri Analizi (FMEA / HTEA) yönteminde önceliklendirme yapmak için hesaplanan Risk Öncelik Sayısı (RÖS / RPN) hangi üç faktörün çarpımından oluşur?","o":["Olasılık × Şiddet × Fark Edilebilirlik (Tespit Edilebilirlik)","Olasılık × Frekans × Maliyet","Şiddet × Maruziyet Süresi × Çalışan Sayısı","Frekans × Kaza Maliyeti × Şiddet","Olasılık × Sıcaklık × Basınç"],"a":0,"w":"FMEA yönteminde RÖS = Olasılık (1–10) × Şiddet (1–10) × Fark Edilebilirlik (1–10) şeklinde 1 ile 1000 arasında hesaplanır."},{"id":54,"week":11,"topic":"Risk Değerlendirme Süreci","q":"İstenmeyen bir 'tepe olaydan (top event)' başlayarak 'VE / VEYA' mantık kapıları yardımıyla kök nedenlere doğru tümdengelimle inen risk analiz tekniği aşağıdakilerden hangisidir?","o":["Olay Ağacı Analizi (ETA)","Hata Ağacı Analizi (FTA)","Kontrol Listesi (Checklist)","Fine-Kinney Analizi","Ön Tehlike Analizi (PHA)"],"a":1,"w":"Hata Ağacı Analizi (FTA), tepedeki istenmeyen olaydan başlayarak VE/VEYA mantık kapılarıyla temel hata nedenlerine inen tümdengelimci (dedüktif) bir yöntemdir."},{"id":55,"week":11,"topic":"Risk Değerlendirme Süreci","q":"Belirli bir başlatıcı olaydan yola çıkarak güvenlik bariyerlerinin başarılı veya başarısız olmasına göre ortaya çıkabilecek olası kaza senaryolarını ileriye doğru (tümevarımla) dallandıran analiz yöntemi hangisidir?","o":["Olay Ağacı Analizi (ETA)","Hata Ağacı Analizi (FTA)","5×5 Matris","HAZOP","Ergonomik Değerlendirme"],"a":0,"w":"Olay Ağacı Analizi (ETA), bir başlatıcı olaydan başlayıp koruyucu bariyerlerin çalışma/çalışmama durumuna göre olası sonuçlara doğru ilerleyen tümevarımcı bir yöntemdir."},{"id":56,"week":11,"topic":"Risk Değerlendirme Süreci","q":"6331 sayılı İş Sağlığı ve Güvenliği Kanunu'na göre risk değerlendirmesi yapma veya yaptırma yükümlülüğü hangi işyerlerini kapsar?","o":["Yalnızca 50 ve daha fazla çalışanı olan işyerlerini","Yalnızca çok tehlikeli sınıfta yer alan sanayi tesislerini","Çalışan sayısına ve tehlike sınıfına bakılmaksızın Kanun kapsamındaki tüm işyerlerini","Yalnızca son bir yıl içinde iş kazası yaşamış işletmeleri","Yalnızca kamu kurumlarını"],"a":2,"w":"6331 md. 10 gereği işveren, çalışan sayısı ve tehlike sınıfı fark etmeksizin Kanun kapsamındaki her işyerinde risk değerlendirmesi yapmak veya yaptırmakla yükümlüdür."},{"id":57,"week":11,"topic":"Risk Değerlendirme Süreci","q":"Risk değerlendirmesi dokümanında aşağıdakilerden hangisinin bulunması zorunlu değildir?","o":["İşyerinin unvanı, adresi ve işverenin adı","Risk değerlendirmesini gerçekleştiren kişilerin isim ve unvanları ile gerçekleştirilme tarihi ve geçerlilik tarihi","Belirlenen tehlike kaynakları, tespit edilen riskler ve kullanılan analiz yöntemi","Belirlenen risk kontrol tedbirleri, sorumluları ve tamamlanma tarihleri","İşyerindeki tüm çalışanların maaş bordroları ve banka hesap numaraları"],"a":4,"w":"Yönetmelik md. 11'de risk değerlendirmesi dokümanında bulunması gereken asgari bilgiler tanımlanmıştır; çalışanların maaş bordrosu ve banka bilgileri dokümanın parçası değildir."},{"id":58,"week":11,"topic":"Risk Değerlendirme Süreci","q":"Risk değerlendirmesi sürecinde tehlikelerin tanımlanması aşamasında aşağıdakilerden hangisi mutlaka dikkate alınması gereken özel durumlardan biridir?","o":["Yalnızca normal gündüz vardiyasındaki rutin üretim adımları","Bakım-onarım, temizlik, olağandışı durumlar ve özel politika gerektiren çalışanların durumu","Yalnızca geçmişte ölümlü kazaya yol açmış makineler","Yalnızca işyeri dışından gelen tedarikçilerin mali durumu","Yalnızca ofis binalarındaki kırtasiye stokları"],"a":1,"w":"Tehlikeler tanımlanırken rutin işlerin yanı sıra bakım-onarım, arıza, acil durumlar, gece çalışması ve genç/gebe/engelli gibi özel politika gerektiren çalışanlar mutlaka değerlendirilir."},{"id":59,"week":12,"topic":"Risk Kontrol Yöntemleri","q":"Risk kontrol hiyerarşisinin (Kontrol Piramidi) en etkili basamaktan en az etkili basamağa doğru sıralanışı aşağıdakilerin hangisinde doğru verilmiştir?","o":["KKD → İdari kontroller → Mühendislik kontrolleri → İkame → Ortadan kaldırma","Ortadan kaldırma → İkame → Mühendislik kontrolleri → İdari kontroller → KKD","İkame → Ortadan kaldırma → İdari kontroller → Mühendislik kontrolleri → KKD","Mühendislik kontrolleri → Ortadan kaldırma → İkame → KKD → İdari kontroller","İdari kontroller → KKD → Mühendislik kontrolleri → İkame → Ortadan kaldırma"],"a":1,"w":"Uluslararası ve ulusal İSG yaklaşımında Kontrol Hiyerarşisi en etkiliden en az etkiliye: 1) Ortadan kaldırma, 2) İkame, 3) Mühendislik kontrolleri, 4) İdari/yönetsel kontroller, 5) KKD şeklindedir."},{"id":60,"week":12,"topic":"Risk Kontrol Yöntemleri","q":"Bir boyahanede kanserojen organik solvent bazlı boya yerine tehlikesiz su bazlı boya kullanılmaya başlanması, risk kontrol hiyerarşisinin hangi basamağına örnektir?","o":["Ortadan kaldırma (Eliminasyon)","İkame (Yerine koyma)","Mühendislik kontrolü","İdari kontrol","Kişisel koruyucu donanım"],"a":1,"w":"Tehlikeli bir madde, süreç veya ekipmanın daha az tehlikeli olanla değiştirilmesi 'ikame (substitüsyon)' basamağıdır."},{"id":61,"week":12,"topic":"Risk Kontrol Yöntemleri","q":"6331 sayılı İş Sağlığı ve Güvenliği Kanunu'nun 5. maddesinde yer alan 'Risklerden Korunma İlkeleri'ne göre aşağıdakilerden hangisi işverenin temel ilkelerinden biridir?","o":["Kişisel korunma tedbirlerine toplu korunma tedbirlerinden önce yer vermek","Toplu korunma tedbirlerine, kişisel korunma tedbirlerine göre öncelik vermek","Riskleri kaynağında değil yalnızca alıcıda (çalışanda) kontrol etmek","Tehlikeli maddeleri mümkün olduğunca daha tehlikeli olanlarla değiştirmek","Teknik gelişmeleri takip etmeden eski yöntemleri sürdürmek"],"a":1,"w":"6331 md. 5'te risklerden kaçınmak, riskleri kaynağında mücadele etmek ve toplu korunma tedbirlerine kişisel korunma tedbirlerine göre öncelik vermek temel ilkeler olarak sayılır."},{"id":62,"week":12,"topic":"Risk Kontrol Yöntemleri","q":"Bir pres makinesinde operatörün ellerinin tehlikeli bölgeye girmesini önlemek için 'çift el kumanda' veya 'ışık perdesi' kurulması, kontrol hiyerarşisinin hangi kademesinde yer alır?","o":["Ortadan kaldırma","İkame","Mühendislik kontrolleri","İdari kontroller","Kişisel koruyucu donanım"],"a":2,"w":"Makine koruyucuları, kilitlemeli kapaklar, ışık perdeleri, çift el kumanda ve lokal havalandırma gibi fiziksel/teknik bariyerler mühendislik kontrolleridir."},{"id":63,"week":12,"topic":"Risk Kontrol Yöntemleri","q":"İş rotasyonu, maruziyet süresinin kısaltılması, çalışma talimatları, uyarı levhaları ve iş güvenliği eğitimleri kontrol hiyerarşisinin hangi basamağına girer?","o":["Ortadan kaldırma","İkame","Mühendislik kontrolleri","İdari (Yönetsel) kontroller","Kişisel koruyucu donanım"],"a":3,"w":"İşin yapılış biçimini ve çalışma düzenini organize eden talimatlar, rotasyon, eğitim, iş izni ve işaretler idari (yönetsel) kontrollerdir."},{"id":64,"week":12,"topic":"Risk Kontrol Yöntemleri","q":"Makine ve ekipmanların bakım-onarım çalışmaları sırasında beklenmedik enerji boşalmasını veya makinenin yanlışlıkla çalıştırılmasını önlemek amacıyla uygulanan 'EKED / LOTO' sisteminin açılımı nedir?","o":["Erken Kontrol – Erken Denetim – Eğitim – Değerlendirme","Etiketleme – Kilitleme – Emniyete Alma – Deneme","Elektrik Kesme – Kontrol – Eğitim – Dokümantasyon","Ergonomik Kontrol – Ekipman – Düzenleme – Denetim","Emniyetli Kaldırma – Etiketleme – Depolama – Denetim"],"a":1,"w":"EKED (Etiketleme-Kilitleme-Emniyete Alma-Deneme) veya uluslararası adıyla LOTO (Lockout/Tagout), bakım sırasında enerji kaynaklarının izole edilip kilitlenerek etiketlenmesini ve sıfır enerji doğrulamasını sağlar."},{"id":65,"week":12,"topic":"Risk Kontrol Yöntemleri","q":"Sıcak işler (kaynak/kesme), kapalı alanlara giriş, yüksekte çalışma ve kazı gibi yüksek riskli ve rutin dışı faaliyetlerde iş başlamadan önce tehlikelerin ve önlemlerin yazılı onaylandığı kontrol sistemi hangisidir?","o":["İş İzni Sistemi (Permit to Work – PTW)","Biyolojik İzleme Sistemi","Odyometrik Tarama Sistemi","Puantaj Takip Sistemi","Stok Envanter Sistemi"],"a":0,"w":"İş İzni Sistemi (PTW), yüksek riskli rutin dışı çalışmalarda risklerin önceden kontrol edilip yazılı yetkilendirme ile güvenli çalışmayı sağlayan kritik bir idari kontroldür."},{"id":66,"week":12,"topic":"Risk Kontrol Yöntemleri","q":"Kaynak dumanı veya taşlama tozunu doğrudan oluştuğu noktadan emerek çalışma ortamına yayılmasını engelleyen sistem aşağıdakilerden hangisidir?","o":["Doğal pencere havalandırması","Lokal egzoz (mevzi) havalandırma sistemi","Klima ile soğutma sistemi","Genel seyreltme havalandırması","Tavan vantilatörü"],"a":1,"w":"Lokal egzoz (mevzi) havalandırma, kirleticiyi kaynağında yakalayarak çalışanın solunum bölgesine ve ortama yayılmasını önleyen en etkili havalandırma yöntemidir."},{"id":67,"week":12,"topic":"Risk Kontrol Yöntemleri","q":"ISO 45001 İş Sağlığı ve Güvenliği Yönetim Sistemi'nin temelini oluşturan ve risk kontrollerinin sürekli iyileştirilmesini sağlayan 'PUKÖ' döngüsünün açılımı aşağıdakilerden hangisidir?","o":["Planla – Uygula – Kontrol Et – Önlem Al","Paylaş – Uyar – Koru – Ödüllendir","Planla – Uzaklaş – Kilitle – Onayla","Projelendir – Üret – Kullan – Ölç","Puanla – Uygula – Kaydet – Özetle"],"a":0,"w":"PUKÖ (PDCA) döngüsü: Planla, Uygula, Kontrol Et, Önlem Al (Plan-Do-Check-Act) adımlarından oluşan sürekli iyileştirme yaklaşımıdır."},{"id":68,"week":12,"topic":"Risk Kontrol Yöntemleri","q":"Risk kontrol yöntemleri 'kaynağında', 'ortamda' ve 'kişide (alıcıda)' alınan önlemler olarak üç gruba ayrıldığında, aşağıdakilerden hangisi 'ortamda' alınan bir koruma önlemine örnektir?","o":["Zehirli kimyasalın yerine zararsız madde kullanılması","Gürültülü makine ile çalışanlar arasına ses yalıtımlı akustik bariyer konulması","Çalışana kulak tıkacı verilmesi","Çalışana periyodik işitme testi yapılması","Tehlikeli sürecin tamamen iptal edilmesi"],"a":1,"w":"Akustik bariyer veya genel havalandırma etkenin kaynak ile çalışan arasındaki iletim yolunda (ortamda) kontrol edilmesine örnektir."},{"id":69,"week":12,"topic":"Risk Kontrol Yöntemleri","q":"Aşağıdakilerden hangisi risk kontrolünde Kişisel Koruyucu Donanımın (KKD) neden hiyerarşinin en son basamağında yer aldığını en iyi açıklar?","o":["KKD'lerin yasal olarak işyerlerinde kullanılması yasaktır.","KKD tehlikeyi ortadan kaldırmaz; yalnızca doğru seçilip eksiksiz takıldığı sürece tek bir kişiyi korur ve insan hatasına açıktır.","KKD'ler her zaman mühendislik çözümlerinden daha etkilidir.","KKD'ler yalnızca ziyaretçiler için üretilir.","KKD kullanıldığında risk değerlendirmesi yapılmasına gerek kalmaz."],"a":1,"w":"KKD, tehlikenin kendisini yok etmez; sadece çalışanın üzerinde bariyer oluşturur, yanlış kullanım/hasar halinde koruma başarısız olur ve yalnızca kullanan kişiyi korur."},{"id":70,"week":12,"topic":"Risk Kontrol Yöntemleri","q":"Bir makinenin hareketli aksamını kapatan kapağın açılması durumunda makinenin enerjisini otomatik olarak kesip durduran güvenlik düzeneğine ne ad verilir?","o":["Kilitlemeli (Interlock) koruyucu","Uyarı levhası","Genel havalandırma menfezi","İş rotasyonu çizelgesi","Acil çıkış yönlendirme lambası"],"a":0,"w":"Kilitlemeli (interlock) koruyucular, koruyucu kapak açıldığında makinenin çalışmasını otomatik olarak durdurur ve kapak kapanmadan yeniden çalışmasını engeller."},{"id":71,"week":12,"topic":"Risk Kontrol Yöntemleri","q":"İş kazaları ve meslek hastalıkları henüz meydana gelmeden önce tehlikeli durumları, ramak kala olayları ve güvenlik denetimi bulgularını izleyerek önlem alma yaklaşımı ne olarak adlandırılır?","o":["Reaktif (tepkisel) yaklaşım","Proaktif (önleyici) yaklaşım","Tazminat odaklı yaklaşım","Sadece cezalandırıcı yaklaşım","Pasif izleme yaklaşımı"],"a":1,"w":"Proaktif (önleyici) İSG yaklaşımı, kaza veya hastalık oluştuktan sonra değil (reaktif), henüz gerçekleşmeden önce riskleri ve ramak kala olayları analiz ederek önlem almayı esas alır."},{"id":72,"week":12,"topic":"Risk Kontrol Yöntemleri","q":"Yüksekte çalışma yapılan bir inşaat iskelesinde kenarlara standart korkuluk ve eteklik (topuk levhası) yapılması ile çalışana paraşüt tipi emniyet kemeri verilmesi karşılaştırıldığında doğru değerlendirme hangisidir?","o":["Emniyet kemeri toplu koruma, korkuluk ise kişisel korumadır.","Korkuluk ve eteklik toplu koruma önlemi olup kişisel koruyucu olan emniyet kemerine göre önceliklidir.","İkisi de idari kontrol sınıfındadır.","Emniyet kemeri varsa korkuluk yapılmasına hiçbir koşulda gerek yoktur.","Korkuluk yalnızca estetik amaçlı bir yapı elemanıdır."],"a":1,"w":"Korkuluk, güvenlik ağı ve eteklik alandaki herkesi koruyan toplu koruma (mühendislik) önlemleridir ve kişisel koruma olan emniyet kemerinden önceliklidir."},{"id":73,"week":13,"topic":"Sağlık ve Güvenlik İşaretleri","q":"Sağlık ve Güvenlik İşaretleri Yönetmeliği'ne göre 'kırmızı' güvenlik rengi aşağıdaki anlam ve amaçlardan hangisi için kullanılır?","o":["Zorunluluk (emredici) işaretleri ve kişisel koruyucu kullanım zorunluluğu","Yasak işareti, tehlike alarmı ve yangınla mücadele ekipmanı","Acil çıkış, kaçış yolları ve ilk yardım istasyonları","Dikkatli olunması gereken uyarı işaretleri","Yalnızca ofis yönlendirme tabelaları"],"a":1,"w":"Yönetmelik Ek-1'e göre kırmızı renk; yasak işareti, tehlike alarmı (dur/kapat/tahliye) ve yangınla mücadele ekipmanlarının belirlenmesi amacıyla kullanılır."},{"id":74,"week":13,"topic":"Sağlık ve Güvenlik İşaretleri","q":"Sağlık ve Güvenlik İşaretleri Yönetmeliği'ne göre 'uyarı işaretleri'nin (örneğin elektrik tehlikesi, kaygan zemin, parlayıcı madde) geometrik şekli ve renk özellikleri aşağıdakilerin hangisinde doğru verilmiştir?","o":["Daire biçiminde, kırmızı çerçeveli, beyaz zemin üzerine siyah piktogram (kırmızı kısım en az %35)","Üçgen biçiminde, sarı zemin üzerine siyah piktogram ve siyah çerçeve (sarı kısım en az %50)","Daire biçiminde, mavi zemin üzerine beyaz piktogram (mavi kısım en az %50)","Dikdörtgen veya kare biçiminde, yeşil zemin üzerine beyaz piktogram (yeşil kısım en az %50)","Dikdörtgen veya kare biçiminde, kırmızı zemin üzerine beyaz piktogram (kırmızı kısım en az %50)"],"a":1,"w":"Uyarı işaretleri üçgen şeklinde, sarı zemin üzerine siyah piktogram ve siyah çerçevelidir; sarı kısımlar işaret alanının en az %50'sini kapsar."},{"id":75,"week":13,"topic":"Sağlık ve Güvenlik İşaretleri","q":"'Baret Tak', 'Koruyucu Gözlük Kullan' ve 'Kulak Koruyucu Tak' gibi emredici (zorunluluk) işaretlerinin şekil ve renk standardı aşağıdakilerden hangisidir?","o":["Üçgen biçiminde, sarı zemin üzerine siyah piktogram","Daire biçiminde, mavi zemin üzerine beyaz piktogram (mavi alan en az %50)","Daire biçiminde, kırmızı çerçeveli ve diyagonal çizgili","Kare biçiminde, yeşil zemin üzerine beyaz piktogram","Kare biçiminde, kırmızı zemin üzerine beyaz piktogram"],"a":1,"w":"Emredici (zorunluluk) işaretleri daire şeklinde, mavi zemin üzerine beyaz piktogramlıdır ve mavi alan işaret yüzeyinin en az %50'sini kaplar."},{"id":76,"week":13,"topic":"Sağlık ve Güvenlik İşaretleri","q":"Sağlık ve Güvenlik İşaretleri Yönetmeliği'ne göre 'yasaklayıcı işaretler'de (örneğin sigara içilmez, yaya giremez) kırmızı renkli kısımlar işaret yüzey alanının en az yüzde kaçını kapsamalıdır?","o":["En az %15","En az %25","En az %35","En az %50","En az %75"],"a":2,"w":"Yasaklayıcı işaretler daire biçiminde, beyaz zemin üzerine siyah piktogram, kırmızı çerçeve ve diyagonal çizgilidir; kırmızı kısımlar işaret alanının en az %35'ini kapsar."},{"id":77,"week":13,"topic":"Sağlık ve Güvenlik İşaretleri","q":"Acil çıkış kapıları, kaçış yolları, göz duşu ve ilk yardım odalarını gösteren 'acil çıkış ve ilk yardım işaretleri'nin rengi ve şekli aşağıdakilerden hangisidir?","o":["Dikdörtgen veya kare biçiminde, yeşil zemin üzerine beyaz piktogram (yeşil alan en az %50)","Üçgen biçiminde, yeşil zemin üzerine siyah piktogram","Daire biçiminde, yeşil zemin üzerine beyaz piktogram","Dikdörtgen biçiminde, mavi zemin üzerine beyaz piktogram","Üçgen biçiminde, kırmızı zemin üzerine beyaz piktogram"],"a":0,"w":"Acil çıkış ve ilk yardım işaretleri dikdörtgen veya kare biçiminde, yeşil zemin üzerine beyaz piktogramlıdır (yeşil alan en az %50)."},{"id":78,"week":13,"topic":"Sağlık ve Güvenlik İşaretleri","q":"Yangın söndürme tüpü, yangın hortumu ve acil yangın telefonunun yerini gösteren 'yangınla mücadele işaretleri'nin geometrik şekli ve renk düzeni nedir?","o":["Daire biçiminde, kırmızı çerçeveli, beyaz zemin üzerine siyah piktogram","Dikdörtgen veya kare biçiminde, kırmızı zemin üzerine beyaz piktogram (kırmızı alan en az %50)","Üçgen biçiminde, kırmızı zemin üzerine sarı piktogram","Daire biçiminde, kırmızı zemin üzerine beyaz piktogram","Kare biçiminde, sarı zemin üzerine kırmızı piktogram"],"a":1,"w":"Yangınla mücadele işaretleri dikdörtgen veya kare şeklinde, kırmızı zemin üzerine beyaz piktogramlıdır ve kırmızı alan işaret yüzeyinin en az %50'sini kapsar."},{"id":79,"week":13,"topic":"Sağlık ve Güvenlik İşaretleri","q":"İşyerinde çarpma, düşme veya nesne düşmesi tehlikesi bulunan engeller ile tehlikeli yerlerin işaretlenmesinde hangi renk kombinasyonu ve şerit düzeni kullanılır?","o":["Mavi–beyaz dikey şeritler","Birbirini takip eden sarı–siyah ya da kırmızı–beyaz şeritler (yaklaşık 45° eğimli ve eşit genişlikte)","Yeşil–sarı yatay şeritler","Yalnızca düz gri boya","Mor–beyaz dairesel noktalar"],"a":1,"w":"Yönetmelik Ek-5'e göre engeller ve tehlikeli yerler birbirini takip eden sarı-siyah veya kırmızı-beyaz, yaklaşık 45° açılı ve birbirine yakın/eşit boyutlu şeritlerle işaretlenir."},{"id":80,"week":13,"topic":"Sağlık ve Güvenlik İşaretleri","q":"Sağlık ve Güvenlik İşaretleri Yönetmeliği'ne göre tahliye (boşaltma) amaçlı kullanılan sesli sinyallerin niteliği nasıl olmalıdır?","o":["Kısa aralıklarla kesikli çalan hafif bir melodi","Sürekli (kesintisiz) ve ortam gürültüsünden belirgin şekilde yüksek sesli sinyal","Yalnızca insan fısıltısı düzeyinde uyarı","Her 5 dakikada bir tek bip sesi","Sadece görsel işaret olduğu için sesli sinyal kullanılmaz"],"a":1,"w":"Yönetmelik Ek-7'ye göre tahliye amaçlı sesli sinyaller sürekli (kesintisiz) olmalı ve ortam gürültüsünün üstünde, ancak aşırı/zararlı olmayacak düzeyde kolayca duyulabilmelidir."},{"id":81,"week":13,"topic":"Sağlık ve Güvenlik İşaretleri","q":"Sağlık ve Güvenlik İşaretleri Yönetmeliği Ek-9'daki kodlanmış el işaretlerine göre, işaretçinin 'her iki kolunu avuç içleri öne bakacak şekilde yukarı kaldırması' ne anlama gelir?","o":["Başlat / Dikkat","Yavaşça yukarı kaldır","Acil dur","Sağa hareket et","İşlem tamamlandı"],"a":2,"w":"Sağlık ve Güvenlik İşaretleri Yönetmeliği Ek-9'a göre her iki kolun avuç içleri öne bakacak şekilde yukarı kaldırılması 'ACİL DUR' (hareketleri derhal durdur) anlamına gelir."},{"id":82,"week":13,"topic":"Sağlık ve Güvenlik İşaretleri","q":"Kodlanmış el işaretlerinde işaretçinin 'sağ kolunu avuç içi öne bakacak şekilde yukarı kaldırması' operatöre hangi komutu verir?","o":["Dur (Hareketi durdur / kes)","İşlem tamamlandı","Acil tahliye başlat","Aşağı indir","Geriye git"],"a":0,"w":"Yönetmelik Ek-9'da 'DUR' (kesinti/hareketin sonu) işareti, sağ kolun avuç içi öne bakacak şekilde yukarı kaldırılmasıdır; 'BAŞLAT/DİKKAT' ise her iki kolun yatay olarak yanlara açılmasıdır."},{"id":83,"week":13,"topic":"Sağlık ve Güvenlik İşaretleri","q":"Sağlık ve güvenlik işaretlerinin işyerinde kullanımıyla ilgili aşağıdaki ilkelerden hangisi yanlıştır?","o":["İşaretler çalışanların göz hizasına uygun, iyi aydınlatılmış ve kolay görünür yerlere yerleştirilmelidir.","Aynı veya birbirine yakın yerlere çok sayıda işaret levhası konulmasından kaçınılmalıdır.","İşaretin gerektirdiği tehlike ortadan kalktığında ilgili işaret levhası kaldırılmalıdır.","Sağlık ve güvenlik işaretleri yeterli olduğu sürece toplu koruma ve mühendislik önlemlerinin yerine geçer.","Işıklı işaretler ve sesli sinyaller devreye alınmadan önce ve sonrasında düzenli aralıklarla kontrol edilmelidir."],"a":3,"w":"Sağlık ve güvenlik işaretleri, risklerin toplu koruma yöntemleriyle veya teknik/organizasyonel önlemlerle yeterince azaltılamadığı durumlarda tamamlayıcı olarak kullanılır; asla teknik önlemlerin yerine geçmez."},{"id":84,"week":13,"topic":"Sağlık ve Güvenlik İşaretleri","q":"Boru hatları ve tehlikeli kimyasal içeren kapların işaretlenmesinde etiketlerin/işaretlerin yerleştirilmesiyle ilgili doğru uygulama hangisidir?","o":["Boru hatlarının yalnızca gizli bodrum geçişlerine tek bir etiket konulur.","İşaretler boruların görünür yüzeylerine, özellikle vana ve bağlantı noktaları gibi en tehlikeli kısımların yakınına uygun aralıklarla yerleştirilir.","Yalnızca borunun rengi yeterlidir; tehlike piktogramı konulmaz.","Etiketler yalnızca bakım sırasında geçici olarak yapıştırılıp sonra sökülür.","Yalnızca su boruları işaretlenir, asit ve gaz boruları işaretlenmez."],"a":1,"w":"Yönetmelik Ek-3 gereği tehlikeli madde taşıyan borularda işaretler görünür yüzeylere, özellikle vana ve bağlantı noktaları gibi tehlikeli yerlerin yakınına uygun aralıklarla yerleştirilir."},{"id":85,"week":13,"topic":"Sağlık ve Güvenlik İşaretleri","q":"Sağlık ve Güvenlik İşaretleri Yönetmeliği'ne göre ışıklı işaretlerde 'yanıp sönen (fasılalı)' ışık, 'sürekli yanan' ışığa kıyasla neyi ifade eder?","o":["Daha düşük tehlike derecesini","Daha yüksek bir tehlike derecesini veya acil müdahale/eylem gereksinimini","Elektrik arızasının bulunmadığını","Mola saatlerinin başladığını","Sadece gece vardiyasında geçerli olduğunu"],"a":1,"w":"Yönetmelik Ek-6'ya göre yanıp sönen ışıklı işaret, sürekli yanan ışıklı işarete göre daha yüksek bir tehlike derecesini veya acil müdahale/eylem gereksinimini belirtir."},{"id":86,"week":13,"topic":"Sağlık ve Güvenlik İşaretleri","q":"Aşağıdaki işaret türlerinden hangisi Sağlık ve Güvenlik İşaretleri Yönetmeliği kapsamında 'kalıcı (sabit) işaret' olarak değerlendirilir?","o":["Sesli tahliye alarmı","El işaretleri","Sözlü iletişim komutları","Yasak, uyarı, emredici ve acil çıkış levhaları","Fasılalı tepe lambası"],"a":3,"w":"Yasak, uyarı, emredici, acil çıkış, ilk yardım ve yangın ekipmanı levhaları ile engel/trafik şeritleri kalıcı işaretlerdir; ışıklı işaretler, sesli sinyaller, sözlü iletişim ve el işaretleri ise geçici işaretlerdir."},{"id":87,"week":14,"topic":"Kişisel Koruyucu Donanımlar (KKD)","q":"Kişisel Koruyucu Donanımların İşyerlerinde Kullanılması Hakkında Yönetmelik'e göre aşağıdakilerden hangisi KKD kapsamında değerlendirilmez?","o":["Çelik veya kompozit burunlu iş güvenlik ayakkabısı","Özel koruyucu özelliği bulunmayan genel iş elbiseleri ve üniformalar","Kimyasallara karşı koruyucu nitril eldiven","Yüksekte çalışmada kullanılan tam vücut paraşüt tipi emniyet kemeri","Gürültüye karşı kullanılan kulak koruyucu manşon"],"a":1,"w":"Yönetmelik md. 2 gereği çalışanı korumak için özel olarak tasarlanmamış sıradan iş elbiseleri/üniformalar, acil/kurtarma ekipmanları, asker/polis ekipmanı, spor malzemeleri ve taşınabilir tehlike algılama cihazları KKD sayılmaz."},{"id":88,"week":14,"topic":"Kişisel Koruyucu Donanımlar (KKD)","q":"Kişisel Koruyucu Donanım (KKD) Yönetmeliği'ne (AB 2016/425) göre ölüm veya sağlıkta geri dönüşü olmayan çok ciddi zararlara (yüksekten düşme, elektrik arkı, zehirli gaz soluma vb.) karşı koruma sağlayan KKD'ler hangi risk kategorisinde yer alır?","o":["Kategori I (Basit riskler)","Kategori II (Orta düzey riskler)","Kategori III (Ölümcül veya geri dönüşü olmayan ciddi riskler)","Kategori IV (Genel iş kıyafetleri)","Kategori 0 (Sertifikasız ürünler)"],"a":2,"w":"KKD Yönetmeliği'nde Kategori I basit yüzeysel riskleri, Kategori II orta riskleri, Kategori III ise ölüm veya kalıcı sağlık hasarı doğurabilecek en yüksek riskleri (solunum cihazları, düşme durdurucular, yüksek gerilim/kimyasal koruyucular) kapsar."},{"id":89,"week":14,"topic":"Kişisel Koruyucu Donanımlar (KKD)","q":"İşyerinde kullanılacak Kişisel Koruyucu Donanımların (KKD) üzerinde bulunması zorunlu olan ve ürünün ilgili Avrupa Birliği / ulusal teknik mevzuatına uygunluğunu gösteren işaret hangisidir?","o":["ISO 9001 logosu","CE işareti","Barkod etiketi","Geri dönüşüm sembolü","Enerji sınıfı etiketi"],"a":1,"w":"İşyerlerinde kullanılan tüm KKD'ler Kişisel Koruyucu Donanım Yönetmeliği hükümlerine uygun olarak tasarlanmış ve üretilmiş olmalı, üzerinde uygunluk göstergesi olan CE işaretini taşımalıdır."},{"id":90,"week":14,"topic":"Kişisel Koruyucu Donanımlar (KKD)","q":"İşyerinde Kişisel Koruyucu Donanımların (KKD) temini, bakımı ve çalışanlara verilmesi konusunda işverenin yasal yükümlülüğü aşağıdakilerden hangisidir?","o":["KKD bedelinin yarısı çalışandan, yarısı işverenden tahsil edilir.","İşveren, gerekli KKD'leri çalışanlara ücretsiz olarak verir; bakım, onarım ve hijyenik şartlarda muhafazasını sağlar.","KKD yalnızca deneme süresini dolduran çalışanlara ücretsiz verilir.","Çalışanlar kendi KKD'lerini piyasadan satın alıp faturasını yıl sonunda muhasebeye sunar.","İşveren yalnızca bareti ücretsiz verir; gözlük ve ayakkabı çalışana aittir."],"a":1,"w":"Yönetmelik md. 6 gereği KKD'ler işveren tarafından ücretsiz verilir, çalışanlara nasıl kullanılacağı konusunda uygulamalı eğitim sağlanır ve bakım/onarım/yenileme giderleri işverene aittir."},{"id":91,"week":14,"topic":"Kişisel Koruyucu Donanımlar (KKD)","q":"Toz maskelerinin (partikül filtreli yarım maskeler) Avrupa standardı EN 149'a göre koruma sınıfı en düşükten en yükseğe doğru sıralanışı ve minimum filtrasyon verimlilikleri hangisidir?","o":["FFP1 (%80) < FFP2 (%94) < FFP3 (%99)","FFP3 (%80) < FFP2 (%94) < FFP1 (%99)","FFP1 (%50) < FFP2 (%70) < FFP3 (%85)","FFP1 (%99) > FFP2 (%94) > FFP3 (%80)","FFP2 (%80) < FFP1 (%94) < FFP3 (%99)"],"a":0,"w":"EN 149 standardına göre FFP1 en az %80, FFP2 en az %94 ve FFP3 en az %99 partikül filtrasyon verimliliği sağlar."},{"id":92,"week":14,"topic":"Kişisel Koruyucu Donanımlar (KKD)","q":"Oksijen oranının %19,5'in altında olduğu bir kapalı alanda çalışma yapılması gerektiğinde solunum koruması için hangi ekipman kullanılmalıdır?","o":["FFP3 partikül filtreli yarım yüz maskesi","Aktif karbon filtreli yarım yüz maskesi","Temiz hava beslemeli veya bağımsız solunum cihazı","Cerrahi tıbbi maske veya bez maske","P2 sınıfı partikül filtreli tam yüz maskesi"],"a":2,"w":"Filtreli maskeler (FFP veya gaz filtreli) oksijen üretmez; oksijen düzeyi %19,5'in altındaki ortamlarda kesinlikle kullanılmaz, bunun yerine temiz hava beslemeli sistem veya bağımsız solunum cihazı (SCBA) gerekir."},{"id":93,"week":14,"topic":"Kişisel Koruyucu Donanımlar (KKD)","q":"Endüstriyel emniyet baretlerinin (EN 397) kullanımı ve değiştirilmesiyle ilgili aşağıdaki ifadelerden hangisi doğrudur?","o":["Baret sert bir darbe alsa bile dış yüzeyinde çatlak görünmüyorsa yıllarca kullanılmaya devam edilir.","Baret ağır bir darbe aldığında dışarıdan hasar görünmese bile koruyucu özelliğini yitirebileceğinden derhal yenisiyle değiştirilmelidir.","Baretin içine daha iyi oturması için havalandırma deliği matkapla sonradan açılabilir.","Baretin üretim tarihinin ve kullanım ömrünün güvenlik açısından önemi yoktur.","Baret üzerine solvent bazlı boya ve yapıştırıcı uygulanması dayanıklılığı artırır."],"a":1,"w":"Şiddetli darbe alan baretler mikro çatlak ve süspansiyon deformasyonu nedeniyle görünür hasar olmasa bile derhal değiştirilmelidir; ayrıca baret delinmemeli ve solventle boyanmamalıdır."},{"id":94,"week":14,"topic":"Kişisel Koruyucu Donanımlar (KKD)","q":"İşitme koruyucularının (kulak tıkacı veya manşonlu kulaklık) üzerindeki 'SNR (Single Number Rating)' değeri neyi ifade eder?","o":["Kulaklığın gram cinsinden ağırlığını","İşitme koruyucusunun ortam gürültüsünü ortalama kaç desibel (dB) azaltma kapasitesine sahip olduğunu","Kulaklığın üretim yılını","Ortamdaki izin verilen maksimum sıcaklığı","Kulaklığın yalnızca konuşma seslerini engelleme oranını"],"a":1,"w":"SNR (Tek Sayılı Azaltma Değeri), işitme koruyucunun ortam gürültü düzeyini ortalama kaç dB düşürdüğünü gösteren Avrupa standardı performans değeridir."},{"id":95,"week":14,"topic":"Kişisel Koruyucu Donanımlar (KKD)","q":"Yüksekte çalışma sırasında düşme riskine karşı çalışanın vücuduna etkiyen şok kuvvetini güvenli biçimde dağıtan ve standart olarak kullanılması gereken kişisel düşme durdurucu hangisidir?","o":["Yalnızca bel tipi kemer","Tam vücut (paraşüt tipi) emniyet kemeri ve enerji/şok emicili bağlantı halatı (lanyard)","Standart pamuklu halat","Yalnızca kaymaz tabanlı iş ayakkabısı","Sadece kol bandı"],"a":1,"w":"Bel tipi kemerler düşme durdurmada bel ve iç organlarda ciddi travma yaratır; düşme durdurma için mutlaka tam vücut (paraşüt tipi) emniyet kemeri, şok emicili lanyard ve uygun ankraj noktası kullanılmalıdır."},{"id":96,"week":14,"topic":"Kişisel Koruyucu Donanımlar (KKD)","q":"Mekanik risklere karşı koruyucu eldivenlerde kullanılan 'EN 388' standardı aşağıdaki tehlikelerden hangilerine karşı dayanım düzeyini gösterir?","o":["Yalnızca iyonlaştırıcı radyasyon ve lazer ışınları","Aşınma, kesilme, yırtılma ve delinme gibi mekanik riskler","Yalnızca yüksek voltajlı elektrik akımı","Yalnızca mikrobiyolojik ve viral etkenler","Yalnızca kriyojenik soğuk yanıkları"],"a":1,"w":"EN 388 standardı eldivenlerin aşınma, bıçakla kesilme, yırtılma ve delinme (ve opsiyonel darbe) gibi mekanik risklere karşı koruma performansını derecelendirir."},{"id":97,"week":14,"topic":"Kişisel Koruyucu Donanımlar (KKD)","q":"Ağır malzeme düşmesi ve tabana çivi/keskin cisim batması riski bulunan bir şantiyede kullanılacak iş güvenliği ayakkabısında bulunması gereken temel özellikler hangileridir?","o":["Yalnızca yumuşak bez saya ve düz kauçuk taban","Darbeye dayanıklı burun koruyucu (çelik/kompozit) ve delinmeye dirençli ara taban (ör. S3 sınıfı)","Yalnızca topuksuz açık terlik tasarımı","Sadece su geçiren gözenekli spor ayakkabı","Tabanı tamamen pürüzsüz kaygan deri ayakkabı"],"a":1,"w":"EN ISO 20345 S3 sınıfı iş ayakkabıları 200 Joule darbeye dayanıklı burun koruyucu, delinmeye dirençli ara taban, su direnci ve kaymaz/antistatik taban özelliklerini bir arada sunar."},{"id":98,"week":14,"topic":"Kişisel Koruyucu Donanımlar (KKD)","q":"Birden fazla riskin aynı anda bulunduğu bir çalışma ortamında birden fazla KKD'nin (örneğin baret, gözlük, kulaklık ve solunum maskesi) birlikte kullanılması gerektiğinde gözetilmesi gereken temel şart nedir?","o":["Yalnızca en ucuz olan KKD seçilip diğerlerinden vazgeçilir.","Kullanılan KKD'ler birbiriyle uyumlu olmalı ve her biri ilgili riske karşı koruyucu etkinliğini azaltmamalıdır.","Çalışan her gün bunlardan yalnızca birini sırayla takar.","Birden fazla KKD kullanımı yönetmelikle yasaklanmıştır.","Sadece kafa koruyucusu takılması diğer tüm riskleri de ortadan kaldırır."],"a":1,"w":"Yönetmelik md. 6/1-b'ye göre birden fazla riskin bulunduğu durumlarda kullanılan KKD'lerin birbiriyle uyumlu olması ve birbirinin koruyucu etkisini azaltmaması zorunludur."},{"id":99,"week":14,"topic":"Kişisel Koruyucu Donanımlar (KKD)","q":"Kişisel Koruyucu Donanımların birden fazla çalışan tarafından ortaklaşa kullanılması konusunda mevzuatın temel kuralı aşağıdakilerden hangisidir?","o":["Tüm KKD'ler vardiya değişiminde temizlenmeden doğrudan diğer çalışana devredilir.","KKD'ler kural olarak bir kişi tarafından kullanılır; zorunlu hallerde birden fazla kişi tarafından kullanılması gerekiyorsa sağlık ve hijyen problemi doğurmayacak gerekli tedbirler alınır.","Ortak kullanım her zaman kişisel kullanımdan daha sağlıklıdır.","Yalnızca kulak tıkaçları ve solunum maskeleri ortak kullanılmalıdır.","Ortak kullanımda dezenfeksiyon yapılmasına gerek yoktur."],"a":1,"w":"Yönetmelik md. 6/1-ç gereği KKD'ler esasen kişisel kullanıma yöneliktir; koşulların birden fazla kişi tarafından kullanımını gerektirdiği hallerde sağlık ve hijyen sorunu oluşmaması için her türlü önlem alınır."},{"id":100,"week":14,"topic":"Kişisel Koruyucu Donanımlar (KKD)","q":"Kişisel Koruyucu Donanımların (KKD) kullanımı konusunda çalışanların temel yükümlülüğü aşağıdakilerden hangisidir?","o":["Kendilerine verilen KKD'leri aldıkları eğitim ve talimatlara uygun olarak doğru biçimde kullanmak, korumak ve herhangi bir arıza veya eksikliği işverene bildirmek","KKD'leri yalnızca denetim geleceği günlerde takmak","KKD'leri işyerinden çıkarıp kişisel ev işlerinde kullanmak","KKD üzerindeki güvenlik parçalarını rahatlık amacıyla sökmek","KKD seçimini işyeri risk değerlendirmesinden bağımsız olarak tek başına değiştirmek"],"a":0,"w":"6331 sayılı Kanun md. 19 ve KKD Yönetmeliği md. 8 uyarınca çalışanlar kendilerine sağlanan KKD'leri talimatlara uygun kullanmak, korumak ve kusurları derhal bildirmekle yükümlüdür."}];
+    const LETTERS = ["A", "B", "C", "D", "E"];
+
+    const gStore = {
+      get(k, d) { try { const v = localStorage.getItem(CFG.globalNs + k); return v !== null ? JSON.parse(v) : d; } catch (e) { return d; } },
+      set(k, v) { try { localStorage.setItem(CFG.globalNs + k, JSON.stringify(v)); } catch (e) {} }
+    };
+    const pStore = {
+      get(k, d) { try { const v = localStorage.getItem(CFG.localNs + k); return v !== null ? JSON.parse(v) : d; } catch (e) { return d; } },
+      set(k, v) { try { localStorage.setItem(CFG.localNs + k, JSON.stringify(v)); } catch (e) {} }
+    };
+    const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+    function logActivity(eventType, detail, score = "") {
+      const s = gStore.get("active_student", null);
+      if (!s || !s.name) return;
+      const nowStr = new Date().toLocaleDateString("tr-TR") + " " + new Date().toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+      const rec = { date: nowStr, course: CFG.code, week: "Final Havuzu", studentNo: s.studentNo || "", name: s.name, eventType, detail, score: String(score || "") };
+      const logs = gStore.get("activity_log", []);
+      logs.unshift(rec);
+      if (logs.length > 1000) logs.length = 1000;
+      gStore.set("activity_log", logs);
+
+      const k = String(s.studentNo || s.name).trim().toLowerCase().replace(/\s+/g, "_");
+      const dos = gStore.get("student_dossiers", {});
+      if (dos[k]) {
+        dos[k].activities = dos[k].activities || [];
+        dos[k].activities.unshift(rec);
+        dos[k].lastVisit = nowStr;
+        gStore.set("student_dossiers", dos);
+      }
+      const cloudUrl = gStore.get("cloud_sync_url", "");
+      if (cloudUrl) {
+        fetch(cloudUrl, {
+          method: "POST", mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "activity_event", courseCode: CFG.code, week: "Final Havuzu", studentNo: s.studentNo || "", name: s.name, department: s.department || "", email: s.email || "", eventType, detail, score: String(score || "") })
+        }).catch(() => {});
+      }
+    }
+
+    let studyAns = pStore.get("study_ans", {});
+    let bestExam20 = pStore.get("best_exam20", 0);
+    let mode = "study";
+    let weekFilter = "all";
+    let curIdx = 0;
+
+    // 20 soruluk deneme durumu
+    let examList = [];
+    let examAns = {};
+    let examFinished = false;
+    let examSecs = 1800;
+    let timerId = null;
+
+    function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; } }
+
+    function updateHeaderAndKpis() {
+      const s = gStore.get("active_student", null);
+      document.getElementById("stuBadge").textContent = s && s.name ? ("👤 " + s.name + (s.studentNo ? " (" + s.studentNo + ")" : "")) : "Misafir Modu";
+      const answeredIds = Object.keys(studyAns);
+      const correctCnt = answeredIds.filter(id => {
+        const q = QUESTIONS.find(x => String(x.id) === String(id));
+        return q && studyAns[id] === q.a;
+      }).length;
+      const wrongCnt = answeredIds.length - correctCnt;
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi"><b>${answeredIds.length} / 100</b><span>Çözülen Havuz Sorusu</span></div>
+        <div class="kpi"><b style="color:var(--green)">${correctCnt}</b><span>Doğru Yanıt</span></div>
+        <div class="kpi"><b style="color:var(--red)">${wrongCnt}</b><span>Yanlış (Tekrar Listesi)</span></div>
+        <div class="kpi"><b style="color:var(--blue)">${bestExam20} / 20</b><span>En İyi Deneme Sınavı</span></div>
+      `;
+      ["mStudy", "mExam", "mWrong"].forEach(id => document.getElementById(id).classList.remove("primary"));
+      if (mode === "study") document.getElementById("mStudy").classList.add("primary");
+      else if (mode === "exam20") document.getElementById("mExam").classList.add("primary");
+      else if (mode === "wrong") document.getElementById("mWrong").classList.add("primary");
+    }
+
+    function getStudyList() {
+      if (mode === "wrong") {
+        return QUESTIONS.filter(q => (q.id in studyAns) && studyAns[q.id] !== q.a);
+      }
+      return weekFilter === "all" ? QUESTIONS : QUESTIONS.filter(q => q.week === weekFilter);
+    }
+
+    function startRandomExam20() {
+      stopTimer();
+      const shuffled = [...QUESTIONS].sort(() => Math.random() - 0.5);
+      examList = shuffled.slice(0, 20);
+      examAns = {};
+      examFinished = false;
+      curIdx = 0;
+      examSecs = 1800;
+      logActivity("DENEME_SINAVI_BASLAT", "100 Soruluk Havuzdan 20 Soruluk Deneme");
+      timerId = setInterval(() => {
+        examSecs--;
+        const el = document.getElementById("examTimer");
+        if (el) el.textContent = "⏱ " + String(Math.floor(examSecs / 60)).padStart(2, "0") + ":" + String(examSecs % 60).padStart(2, "0");
+        if (examSecs <= 0) finishExam20();
+      }, 1000);
+      render();
+    }
+
+    function finishExam20() {
+      stopTimer();
+      examFinished = true;
+      const c = examList.filter((q, i) => examAns[i] === q.a).length;
+      const pct = Math.round((c / examList.length) * 100);
+      if (c > bestExam20) { bestExam20 = c; pStore.set("best_exam20", bestExam20); }
+      // Yanlışları çalışma tekrar listesine de işle
+      examList.forEach((q, i) => {
+        if (examAns[i] !== undefined) studyAns[q.id] = examAns[i];
+      });
+      pStore.set("study_ans", studyAns);
+      logActivity("DENEME_SINAVI_TAMAMLA", "20 Soruluk Rastgele Final Denemesi", c + "/20 (%" + pct + ")");
+      render();
+    }
+
+    function setMode(m) {
+      mode = m;
+      curIdx = 0;
+      if (m === "exam20") { startRandomExam20(); return; }
+      stopTimer();
+      if (m === "study") logActivity("HAVUZ_CALISMA", "100 Soruluk Final Havuzu Çalışma Modu");
+      render();
+    }
+
+    function resetProgress() {
+      if (!confirm("100 soruluk havuzdaki tüm çalışma yanıtlarınız sıfırlansın mı?")) return;
+      studyAns = {};
+      pStore.set("study_ans", studyAns);
+      curIdx = 0;
+      render();
+    }
+
+    function pickStudy(qId, optIdx) {
+      studyAns[qId] = optIdx;
+      pStore.set("study_ans", studyAns);
+      render();
+    }
+
+    function pickExam(idx, optIdx) {
+      examAns[idx] = optIdx;
+      render();
+    }
+
+    function render() {
+      updateHeaderAndKpis();
+      const stage = document.getElementById("stageCard");
+
+      if (mode === "exam20") {
+        if (examFinished) {
+          const c = examList.filter((q, i) => examAns[i] === q.a).length;
+          const pct = Math.round((c / examList.length) * 100);
+          stage.innerHTML = `
+            <div style="text-align:center;padding:14px 0 20px;border-bottom:1px solid var(--border-l);">
+              <h2 style="margin:0;font-size:2rem;color:${pct>=70?"var(--green)":"var(--amber)"}">${c} / 20 (%${pct})</h2>
+              <p style="color:var(--muted);">${pct>=80?"Harika! Dönem sonu sınavına hazırsınız.":pct>=60?"İyi düzeyde; yanlış yaptığınız soruları aşağıdan inceleyip tekrar edin.":"Çalışma modunda 100 soruluk havuzu tekrar çözmeniz önerilir."}</p>
+              <button class="btn success" onclick="startRandomExam20()">🔄 Yeni 20 Soruluk Deneme Başlat</button>
+            </div>
+            <div style="margin-top:16px;display:grid;gap:10px;">
+              ${examList.map((q, i) => {
+                const ok = examAns[i] === q.a;
+                return `<div style="padding:12px 14px;border-radius:6px;background:#f8fafc;border-left:4px solid ${ok?"var(--green)":"var(--red)"}">
+                  <strong>${i+1}.</strong> ${esc(q.q)} <span style="font-size:12px;color:var(--muted);">(${q.week}. Hafta)</span><br>
+                  <div style="margin-top:4px;font-size:13px;">Doğru Cevap: <strong>${LETTERS[q.a]}) ${esc(q.o[q.a])}</strong>${!ok && examAns[i]!==undefined ? " · Sizin Cevabınız: " + LETTERS[examAns[i]] : ""}</div>
+                  ${q.w ? `<div style="margin-top:4px;font-size:12.5px;color:var(--muted);">${esc(q.w)}</div>` : ""}
+                </div>`;
+              }).join("")}
+            </div>
+          `;
+          return;
+        }
+        const q = examList[curIdx];
+        const answeredCount = Object.keys(examAns).length;
+        stage.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong>Deneme Sorusu ${curIdx+1} / 20 · (${q.week}. Hafta)</strong>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <span style="font-size:13px;color:var(--muted);">Yanıtlanan: ${answeredCount}/20</span>
+              <span class="timer-badge" id="examTimer">⏱ ${String(Math.floor(examSecs/60)).padStart(2,"0")}:${String(examSecs%60).padStart(2,"0")}</span>
+            </div>
+          </div>
+          <div class="prog-bar"><div class="prog-fill" style="width:${Math.round((answeredCount/20)*100)}%"></div></div>
+          <h3 style="margin:0 0 12px;font-size:17px;">${curIdx+1}. ${esc(q.q)}</h3>
+          <div>
+            ${q.o.map((opt, j) => `<button class="opt ${examAns[curIdx]===j?"sel":""}" onclick="pickExam(${curIdx},${j})"><b>${LETTERS[j]})</b><span>${esc(opt)}</span></button>`).join("")}
+          </div>
+          <div class="nav-row">
+            <button class="btn" onclick="curIdx=Math.max(0,curIdx-1);render()" ${curIdx===0?"disabled":""}>← Önceki</button>
+            <div style="display:flex;gap:8px;">
+              <button class="btn success" onclick="finishExam20()">✓ Sınavı Bitir &amp; Notumu Gör</button>
+              <button class="btn primary" onclick="curIdx=Math.min(19,curIdx+1);render()" ${curIdx===19?"disabled":""}>Sonraki →</button>
+            </div>
+          </div>
+          <div class="q-grid">
+            ${examList.map((_, i) => `<button class="q-dot ${i===curIdx?"cur":""} ${examAns[i]!==undefined?"sel":""}" onclick="curIdx=${i};render()">${i+1}</button>`).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      // ÇALIŞMA MODU & YANLIŞLARIM MODU
+      const list = getStudyList();
+      if (!list.length) {
+        stage.innerHTML = mode === "wrong"
+          ? '<p style="text-align:center;color:var(--green);font-weight:700;padding:24px;">🎉 Harika! Tekrar listenizde yanlış yaptığınız soru bulunmuyor.</p>'
+          : '<p>Bu filtrede soru bulunamadı.</p>';
+        return;
+      }
+      if (curIdx >= list.length) curIdx = 0;
+      const q = list[curIdx];
+      const chosen = studyAns[q.id];
+      const answered = chosen !== undefined;
+
+      const filterPills = mode === "study" ? `
+        <div class="pills">
+          <button class="pill ${weekFilter==="all"?"active":""}" onclick="weekFilter='all';curIdx=0;render()">Tümü (100)</button>
+          ${CFG.weeks.map(w => `<button class="pill ${weekFilter===w?"active":""}" onclick="weekFilter=${w};curIdx=0;render()">${w}. Hafta (${QUESTIONS.filter(x=>x.week===w).length})</button>`).join("")}
+        </div>` : '<div style="margin-bottom:10px;font-weight:700;color:var(--red);">❌ Yanlış Yaptığınız Sorular (' + list.length + ' Soru)</div>';
+
+      stage.innerHTML = `
+        ${filterPills}
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);">
+          <span><strong>Soru #${q.id}</strong> · ${q.week}. Hafta · ${esc(q.topic)}</span>
+          <span>Görünüm: ${curIdx+1} / ${list.length}</span>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" style="width:${Math.round(((curIdx+1)/list.length)*100)}%"></div></div>
+        <h3 style="margin:0 0 12px;font-size:17px;">${q.id}. ${esc(q.q)}</h3>
+        <div>
+          ${q.o.map((opt, j) => {
+            let cls = "";
+            if (answered) {
+              if (j === q.a) cls = "ok";
+              else if (j === chosen) cls = "bad";
+            }
+            return `<button class="opt ${cls}" onclick="pickStudy(${q.id},${j})"><b>${LETTERS[j]})</b><span>${esc(opt)}</span></button>`;
+          }).join("")}
+        </div>
+        ${answered ? `<div class="explain"><strong>${chosen===q.a?"✅ Doğru!":"❌ Yanlış · Doğru Cevap: " + LETTERS[q.a]}</strong>${q.w ? "<br>" + esc(q.w) : ""}</div>` : ""}
+        <div class="nav-row">
+          <button class="btn" onclick="curIdx=Math.max(0,curIdx-1);render()" ${curIdx===0?"disabled":""}>← Önceki Soru</button>
+          <button class="btn primary" onclick="curIdx=Math.min(${list.length-1},curIdx+1);render()" ${curIdx===list.length-1?"disabled":""}>Sonraki Soru →</button>
+        </div>
+        <div class="q-grid">
+          ${list.map((item, i) => {
+            const a = studyAns[item.id];
+            const st = a === undefined ? "" : (a === item.a ? "ok" : "bad");
+            return `<button class="q-dot ${i===curIdx?"cur":""} ${st}" onclick="curIdx=${i};render()">${item.id}</button>`;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    // URL ?mode=exam20 veya ?mode=wrong desteği
+    try {
+      const m = new URLSearchParams(window.location.search).get("mode");
+      if (m === "exam20") startRandomExam20();
+      else if (m === "wrong") { mode = "wrong"; render(); }
+      else { logActivity("HAVUZ_CALISMA", "100 Soruluk Final Havuzu Açıldı"); render(); }
+    } catch (e) { render(); }
+  </script>
+</body>
+</html>
